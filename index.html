@@ -20,6 +20,7 @@ button:disabled{opacity:.4;cursor:default;transform:none}
 .pri{background:var(--ac);color:#fff;font-weight:700}
 .pri:hover:not(:disabled){background:#ff7377}
 .ghost{background:transparent;border:1.5px solid var(--ln)}
+select{font:inherit;font-size:16px;color:var(--ink);background:#120716;border:1.5px solid var(--ln);border-radius:12px;padding:10px;min-height:44px}
 input{font:inherit;font-size:16px;color:var(--ink);background:#120716;border:1.5px solid var(--ln);border-radius:12px;padding:11px 14px;min-height:44px;width:100%}
 .hide{display:none!important}
 .mut{color:var(--mut)}
@@ -50,7 +51,7 @@ a{color:var(--mint)}
 .seat{opacity:.45;border:1.5px dashed var(--ln);background:transparent!important}
 
 /* ---------- 게임 ---------- */
-#game{display:grid;grid-template-rows:auto auto 1fr;min-height:100%}
+#game{min-height:100%}
 .hud{position:sticky;top:0;z-index:20;background:#1d0d25ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--ln);padding:10px max(16px,2vw)}
 .hud-in{display:flex;gap:14px;align-items:center;max-width:1400px;margin:auto}
 .phase{font-family:"Black Han Sans";font-size:24px;white-space:nowrap}
@@ -184,6 +185,9 @@ a{color:var(--mint)}
       <button class="pri" id="createBtn">방 만들기</button>
       <div class="row"><input id="codeIn" class="code" maxlength="4" placeholder="방 코드 4자리" autocomplete="off"><button id="joinBtn">입장</button></div>
       <div class="mut" style="font-size:14px">4~6명 · 약 20분 · 음성 통화를 켜고 하면 더 재밌어요</div>
+      <div class="row" style="border-top:1px solid var(--ln);padding-top:12px"><span style="font-size:15px">친구가 없을 땐</span>
+        <select id="botN" aria-label="봇 수"><option value="3">봇 3명 (4인)</option><option value="4">봇 4명 (5인)</option><option value="5">봇 5명 (6인)</option></select>
+        <button class="ghost" id="soloBtn">혼자 연습하기</button></div>
       <div id="modeNote" class="mut" style="font-size:13px"></div>
     </div>
   </div>
@@ -591,7 +595,7 @@ const MIN_P = ONLINE ? 4 : 1, MAX_P = 6;
 const perRound = n => n <= 5 ? 3 : 2;
 
 /* ---------- 상태 ---------- */
-let code = null, room = null, unsub = null, lastPhase = null, tab = 'role', openLoc = null, voteSel = null;
+let SOLO = false, code = null, room = null, unsub = null, lastPhase = null, tab = 'role', openLoc = null, voteSel = null;
 
 const players = () => Object.entries(room?.players || {}).map(([id, p]) => ({ id, ...p })).sort((a, b) => a.j - b.j);
 const meP = () => room?.players?.[PID];
@@ -732,7 +736,7 @@ async function join(raw){
 }
 function enter(c, joinName){
   code = c; ses.set('pz_room', c);
-  history.replaceState(null, '', location.pathname + '?r=' + c + (QS.has('local') ? '&local' : ''));
+  history.replaceState(null, '', location.pathname + '?r=' + c + (QS.has('local') || SOLO ? '&local' : ''));
   unsub && unsub();
   let first = true;
   unsub = BE.sub(c, r => {
@@ -762,6 +766,96 @@ $('#copyBtn').onclick = async () => {
   try { await navigator.clipboard.writeText(link()); toast('링크를 복사했어요. 친구에게 보내세요!'); } catch { toast('복사가 안 되면 옆의 주소를 직접 복사하세요'); }
 };
 const link = () => location.origin + location.pathname + '?r=' + code + (QS.has('local') ? '&local' : '');
+
+/* ---------- 혼자 연습 (봇) ---------- */
+const BOTN = ['봇 민지', '봇 준호', '봇 서연', '봇 태민', '봇 하늘'];
+$('#soloBtn').onclick = async () => {
+  const n = myName(); if (!n) return;
+  SOLO = true; BE = initLocal();
+  const c = genCode(), t = BE.now(), k = +$('#botN').value;
+  const ps = { [PID]: { name: n, j: t, seen: t } };
+  for (let i = 0; i < k; i++) ps['bot' + i] = { name: BOTN[i], j: t + i + 1, seen: 9e15, bot: 1 };
+  await BE.update(c, { host: PID, created: t, phase: 'lobby', solo: 1, players: ps });
+  enter(c);
+};
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const unq = s => String(s).replace(/["“”]/g, '');
+function claimLine(pid){
+  const R = roleOf(pid); const [t, x] = pick(R.claim);
+  return pick([`${t}요? ${unq(x)}.`, `분명히 말하는데, ${t}에는 ${unq(x)}.`, `제 알리바이는 확실해요. ${t}, ${unq(x)}.`]);
+}
+function botLine(b){
+  const others = players().filter(p => p.id !== b.id);
+  const o = charName(pick(others).id);
+  const pubs = CLUES.filter(c => clueState(c.id)?.pub).map(CT);
+  const opts = [
+    () => claimLine(b.id),
+    () => claimLine(b.id),
+    () => `${o} 씨, 22시 10분쯤 어디 계셨어요?`,
+    () => `${o} 씨는 정전 때 뭐 하고 있었어요?`,
+    () => '22시 25분 전에 기계실 근처에 누가 있었는지가 핵심이에요.',
+    () => '흉기에 이름이 새겨져 있다고 그 사람이 범인이란 법은 없죠.',
+    () => `${o} 씨 말이 아까랑 좀 다른데요?`,
+    () => '2부 공연이 늦게 시작했다던데, 그것도 이상하지 않아요?',
+    () => '금고 돈은 누가 가져간 거예요? 그것도 같은 사람일까요?',
+    () => `${J(o, '은', '는')} 왜 단서를 숨기고 있죠?`,
+    () => '정전은 우연이 아니에요. 누가 일부러 차단기를 내린 거예요.',
+    () => '저는 아니에요. 진짜로요.',
+    () => `솔직히 ${o} 씨가 제일 수상해요.`,
+    ...(pubs.length ? [() => `"${pick(pubs).t}" 이거 다들 어떻게 생각해요?`] : []),
+  ];
+  const recent = Object.values(room.chat || {}).sort((a, b) => b.t - a.t).slice(0, 14).map(m => m.m);
+  for (let i = 0; i < 8; i++) { const l = pick(opts)(); if (!recent.includes(l)) return l; }
+  return pick(opts)();
+}
+function botVote(b){
+  const others = players().filter(p => p.id !== b.id);
+  const cul = others.find(p => p.role === CASE.culprit);
+  if (roleOf(b.id).culprit) return (others.find(p => p.role === 'C') || pick(others)).id;
+  return cul && Math.random() < .55 ? cul.id : pick(others).id;
+}
+function botPublish(bid, id){
+  const st = clueState(id); if (!st || st.by !== bid || st.pub) return;
+  BE.update(code, { ['clues/' + id + '/pub']: true, ['clues/' + id + '/pt']: BE.now() });
+  BE.push(code, 'chat', { s: 1, m: `${J(charName(bid), '이', '가')} 단서 공개: ${CL(id).t}`, t: BE.now() });
+}
+const botNext = {}, botAns = {};
+function botTick(){
+  if (!room?.solo || !amHost() || room.phase === 'lobby' || room.phase === 'end') return;
+  const now = Date.now(), ph = room.phase;
+  for (const b of players().filter(p => p.bot)) {
+    if ((botNext[b.id] || 0) > now) continue;
+    botNext[b.id] = now + 2500 + Math.random() * 4500;
+    const R = roleOf(b.id); if (!R) continue;
+    if (ph === 'brief') {
+      if (b.skip !== 'brief' && Math.random() < .5) BE.update(code, { ['players/' + b.id + '/quiz']: 2 + Math.round(Math.random()), ['players/' + b.id + '/skip']: 'brief' });
+    } else if (isSearch(ph)) {
+      const rd = PH[ph].round;
+      if (Object.values(room.clues || {}).filter(c => c.by === b.id && c.rd === rd).length >= perRound(players().length)) continue;
+      const avail = CLUES.filter(c => c.r <= rd && !clueState(c.id)); if (!avail.length) continue;
+      const c = CT(pick(avail));
+      BE.claim(code, 'clues/' + c.id, { by: b.id, pub: false, t: BE.now(), rd }).then(ok => {
+        if (!ok) return;
+        BE.push(code, 'chat', { s: 1, m: `${J(charName(b.id), '이', '가')} ${LOCS.find(l => l.id === c.loc).name}에서 단서를 가져갔습니다`, t: BE.now() });
+        const hide = R.culprit ? (c.k || /류|반짝|코트|실크|손수건|지분/.test(c.t + c.x)) : Math.random() < .3;
+        if (!hide) setTimeout(() => botPublish(b.id, c.id), 1500);
+      });
+    } else if (isTalk(ph)) {
+      if (Math.random() < .4) BE.push(code, 'chat', { p: b.id, m: botLine(b), t: BE.now() });
+      if (ph === 'd2' && !R.culprit && Math.random() < .5) { const h = Object.entries(room.clues || {}).find(([, c]) => c.by === b.id && !c.pub); if (h) botPublish(b.id, h[0]); }
+      if (b.skip !== ph && room.ends && room.ends - BE.now() < PH[ph].dur * 1000 - 40000) BE.update(code, { ['players/' + b.id + '/skip']: ph });
+    } else if (ph === 'vote' && !room.votes?.[b.id] && Math.random() < .5) {
+      BE.update(code, { ['votes/' + b.id]: botVote(b) });
+    }
+  }
+  const s = room.spot;
+  if (s && s.until > BE.now() && isTalk(ph) && room.players?.[s.to]?.bot && !botAns[s.until]) {
+    botAns[s.until] = 1;
+    setTimeout(() => BE.push(code, 'chat', { p: s.to, m: claimLine(s.to), t: BE.now() }), 1800);
+    setTimeout(() => BE.push(code, 'chat', { p: s.to, m: pick(['더 물어볼 거 있어요?', '저 말고 다른 사람을 의심해 보세요.', '그 단서는 저랑 상관없어요.', '왜 저만 갖고 그래요!']), t: BE.now() }), 6000);
+  }
+}
+setInterval(botTick, 800);
 
 /* ---------- 게임 진행 (방장) ---------- */
 function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -832,8 +926,9 @@ function renderLobby(){
   show('lobby');
   $('#lobbyCode').textContent = code;
   $('#linkTxt').textContent = link();
+  $('#copyBtn').parentElement.classList.toggle('hide', !!room.solo);
   const ps = players();
-  let h = ps.map(p => `<div><span>${esc(p.name)}${p.id === PID ? ' <span class="mut">(나)</span>' : ''}</span><span class="mut">${p.id === room.host ? '방장' : ''}</span></div>`).join('');
+  let h = ps.map(p => `<div><span>${esc(p.name)}${p.id === PID ? ' <span class="mut">(나)</span>' : ''}</span><span class="mut">${p.id === room.host ? '방장' : p.bot ? '봇' : ''}</span></div>`).join('');
   for (let i = ps.length; i < MAX_P; i++) h += `<div class="seat"><span class="mut">빈 자리${i < 4 ? ' · 필수' : ''}</span></div>`;
   $('#plist').innerHTML = h;
   const host = amHost();
@@ -1003,7 +1098,7 @@ async function publish(id){
 function renderChat(){
   const pane = $('#pane');
   if (!pane.querySelector('.chat')) {
-    pane.innerHTML = `<div class="chat"><div class="msgs" id="msgs"></div><form class="chatin" id="chatF"><input id="chatIn" maxlength="200" placeholder="${esc(myRole()?.name || '')}(으)로 말하기" autocomplete="off"><button class="pri">보내기</button></form></div>`;
+    pane.innerHTML = `<div class="chat"><div class="msgs" id="msgs"></div><form class="chatin" id="chatF"><input id="chatIn" maxlength="200" placeholder="${esc(J(myRole()?.name || '나', '으로', '로'))} 말하기" autocomplete="off"><button class="pri">보내기</button></form></div>`;
     $('#chatIn').value = chatDraft;
     $('#chatIn').oninput = e => chatDraft = e.target.value;
     $('#chatF').onsubmit = e => {
