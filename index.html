@@ -4,33 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>폐장 전야 · 친구들과 하는 추리 게임</title>
-<meta name="description" content="4~6명이 각자 용의자가 되어 단서를 선착순으로 수색하고, 심문하고, 범인을 투표로 찾는 온라인 추리 게임.">
+<meta name="description" content="4~6명이 각자 용의자가 되어 알리바이를 외우고, 2D 유원지를 돌아다니며 단서를 찾고, 심문하고, 범인을 투표로 찾는 온라인 추리 게임.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#170a1c;--pn:#241030;--pn2:#2f1840;--ln:#45285a;--ink:#f7ecf3;--mut:#bfa8c6;--ac:#ff5a5f;--mint:#8ff0d0;--bulb:#ffd166;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.disp{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.15;margin:0}
 button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:10px 18px;background:var(--pn2);transition:transform .08s,background .15s}
 button:active{transform:scale(.97)}
-button:focus-visible,input:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
 button:disabled{opacity:.4;cursor:default;transform:none}
 .pri{background:var(--ac);color:#fff;font-weight:700}
 .pri:hover:not(:disabled){background:#ff7377}
 .ghost{background:transparent;border:1.5px solid var(--ln)}
-select{font:inherit;font-size:16px;color:var(--ink);background:#120716;border:1.5px solid var(--ln);border-radius:12px;padding:10px;min-height:44px}
-input{font:inherit;font-size:16px;color:var(--ink);background:#120716;border:1.5px solid var(--ln);border-radius:12px;padding:11px 14px;min-height:44px;width:100%}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:#120716;border:1.5px solid var(--ln);border-radius:12px;padding:10px 14px;min-height:44px}
+input{width:100%}
 .hide{display:none!important}
 .mut{color:var(--mut)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 a{color:var(--mint)}
+b{color:#fff}
 
-/* ---------- 타이틀 ---------- */
 #home{min-height:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:24px;padding:24px max(16px,4vw);max-width:1240px;margin:auto}
-#home .art svg{width:100%;height:auto;display:block}
-#home h1{font-size:clamp(52px,9vw,92px);color:var(--ink);letter-spacing:-.01em}
+#home h1{font-size:clamp(52px,9vw,92px)}
 #home h1 span{color:var(--ac)}
 #home .sub{font-size:18px;margin:10px 0 22px;color:var(--mut)}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 22px}
@@ -42,7 +41,6 @@ a{color:var(--mint)}
 .code{font-family:"Black Han Sans";letter-spacing:.12em;text-transform:uppercase}
 @media(max-width:820px){#home{grid-template-columns:1fr}#home .art{order:2}}
 
-/* ---------- 대기실 ---------- */
 #lobby{max-width:760px;margin:auto;padding:24px 16px}
 #lobby h2{font-size:34px}
 .bigcode{font-size:64px;color:var(--bulb);letter-spacing:.2em;font-family:"Black Han Sans";line-height:1}
@@ -50,26 +48,22 @@ a{color:var(--mint)}
 .plist div{background:var(--pn2);border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between}
 .seat{opacity:.45;border:1.5px dashed var(--ln);background:transparent!important}
 
-/* ---------- 게임 ---------- */
-#game{min-height:100%}
 .hud{position:sticky;top:0;z-index:20;background:#1d0d25ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--ln);padding:10px max(16px,2vw)}
 .hud-in{display:flex;gap:14px;align-items:center;max-width:1400px;margin:auto}
 .phase{font-family:"Black Han Sans";font-size:24px;white-space:nowrap}
 .todo{flex:1;font-size:15px;color:var(--mut)}
-.todo b{color:var(--ink)}
 .clock{font-family:"Black Han Sans";font-size:34px;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
 .clock.hot{color:var(--ac);animation:pulse .5s infinite alternate}
 @keyframes pulse{to{transform:scale(1.08)}}
 .bar{height:5px;background:var(--pn2);margin:8px auto 0;max-width:1400px;border-radius:3px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--mint);transition:width .5s linear}
 .bar.hot i{background:var(--ac)}
-.hud .hostctl{display:flex;gap:6px}
-.hud .hostctl button{min-height:36px;padding:6px 10px;font-size:13px}
+.hostctl{display:flex;gap:6px}
+.hostctl button{min-height:36px;padding:6px 10px;font-size:13px}
 @media(max-width:700px){.todo{display:none}.phase{font-size:20px}.clock{font-size:28px}}
-
-.cast{display:flex;gap:8px;overflow-x:auto;padding:10px max(16px,2vw);max-width:1400px;margin:auto;width:100%}
+.cast{display:flex;gap:8px;overflow-x:auto;padding:10px max(16px,2vw);max-width:1400px;margin:auto}
 .chip{flex:none;display:flex;gap:10px;align-items:center;background:var(--pn);border:1.5px solid var(--ln);border-radius:14px;padding:6px 10px 6px 6px}
-.chip .av{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-family:"Black Han Sans";color:#1b0b20;font-size:18px}
+.av{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-family:"Black Han Sans";color:#1b0b20;font-size:18px;flex:none}
 .chip .nm{font-weight:700;font-size:14px;line-height:1.2}
 .chip .pl{font-size:12px;color:var(--mut)}
 .chip .hid{font-size:12px;color:var(--bulb)}
@@ -77,41 +71,51 @@ a{color:var(--mint)}
 .chip.spot{border-color:var(--ac);box-shadow:0 0 0 3px #ff5a5f55}
 .chip button{min-height:34px;padding:4px 10px;font-size:13px}
 .chip .ok{font-size:12px;color:var(--mint)}
-
-.main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;padding:0 max(16px,2vw) 24px;max-width:1400px;margin:auto;width:100%}
+.main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;padding:0 max(16px,2vw) 24px;max-width:1400px;margin:auto}
 @media(max-width:900px){.main{grid-template-columns:1fr}}
+.seg{display:inline-flex;background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:3px;margin-bottom:8px}
+.seg button{min-height:36px;padding:6px 16px;font-size:14px;background:transparent;border-radius:9px;color:var(--mut)}
+.seg button.on{background:var(--pn2);color:var(--ink);font-weight:700}
 .mapwrap{position:relative;background:#10061a;border-radius:18px;overflow:hidden;border:1px solid var(--ln)}
 .mapwrap svg{display:block;width:100%;height:auto}
 .loc{cursor:pointer}
 .loc .hit{fill:transparent;stroke:transparent;stroke-width:3;transition:stroke .15s}
 .loc:hover .hit,.loc:focus .hit{stroke:var(--mint)}
-.loc.off{cursor:default}
-.loc.off:hover .hit{stroke:transparent}
-.badge{font-family:"Black Han Sans";font-size:20px}
-.searchinfo{position:absolute;left:12px;bottom:12px;background:#000a;border-radius:10px;padding:6px 12px;font-size:14px}
+.searchinfo{position:absolute;left:12px;bottom:12px;background:#000b;border-radius:10px;padding:6px 12px;font-size:14px}
 .searchinfo b{color:var(--bulb);font-size:18px}
-
-.side{display:flex;flex-direction:column;background:var(--pn);border:1px solid var(--ln);border-radius:18px;min-height:420px;max-height:calc(100vh - 240px);overflow:hidden}
+.walking{position:absolute;left:0;right:0;top:12px;text-align:center;font-weight:700;pointer-events:none}
+.walking span{background:#000c;padding:6px 14px;border-radius:10px}
+.side{display:flex;flex-direction:column;background:var(--pn);border:1px solid var(--ln);border-radius:18px;min-height:460px;max-height:calc(100vh - 230px);overflow:hidden}
 @media(max-width:900px){.side{max-height:none;min-height:0}}
 .tabs{display:flex;border-bottom:1px solid var(--ln)}
-.tabs button{flex:1;border-radius:0;background:transparent;font-size:14px;padding:10px 4px;color:var(--mut);border-bottom:3px solid transparent}
+.tabs button{flex:1;border-radius:0;background:transparent;font-size:14px;padding:10px 2px;color:var(--mut);border-bottom:3px solid transparent}
 .tabs button.on{color:var(--ink);border-bottom-color:var(--ac);font-weight:700}
-.tabs .dot{display:inline-block;min-width:20px;padding:0 5px;border-radius:10px;background:var(--ac);color:#fff;font-size:12px;margin-left:4px}
+.dot{display:inline-block;min-width:20px;padding:0 5px;border-radius:10px;background:var(--ac);color:#fff;font-size:12px;margin-left:4px;line-height:20px}
 .pane{flex:1;overflow-y:auto;padding:16px}
-.role h3{font-size:30px}
-.role .job{color:var(--mut);margin:4px 0 12px}
-.secret{background:#3a1030;border:1.5px solid var(--ac);border-radius:14px;padding:14px;margin:12px 0}
-.secret.inn{background:#11302a;border-color:var(--mint)}
-.secret .lab{font-family:"Black Han Sans";font-size:18px;margin-bottom:4px}
-.tl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px;margin:8px 0}
+.sec{margin-bottom:18px}
+.sec>h4{font-family:"Black Han Sans";font-weight:400;font-size:19px;margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sec>h4 .num{background:var(--ac);color:#fff;border-radius:8px;font-size:14px;padding:0 8px;font-family:"Noto Sans KR";font-weight:700}
+.sec>h4 small{font-family:"Noto Sans KR";font-size:13px;color:var(--mut)}
+.hero{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.hero .av{width:64px;height:64px;font-size:30px;border-radius:16px}
+.hero h3{font-size:32px}
+.box{background:var(--pn2);border-radius:14px;padding:12px 14px}
+.box.red{background:#3a1030;border:1.5px solid var(--ac)}
+.box.green{background:#11302a;border:1.5px solid var(--mint)}
+.box.yel{background:#3a3010;border:1.5px solid var(--bulb)}
+.tl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15px}
 .tl b{color:var(--bulb);font-variant-numeric:tabular-nums;white-space:nowrap}
-.facts{margin:0;padding-left:18px}
-.facts li{margin:4px 0}
-.clue{background:var(--pn2);border-radius:14px;padding:12px 14px;margin-bottom:10px;border-left:5px solid var(--mint)}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0}
+.facts dt{color:var(--mut);font-size:14px}
+.facts dd{margin:0}
+.person{display:flex;gap:12px;background:var(--pn2);border-radius:14px;padding:12px;margin-bottom:10px}
+.person .rel{margin-top:6px;padding:8px 10px;background:#00000040;border-radius:10px;font-size:14px}
+.rum{font-size:14px;color:var(--bulb);margin-top:4px}
+.clue{display:flex;gap:12px;background:var(--pn2);border-radius:14px;padding:12px 14px;margin-bottom:10px;border-left:5px solid var(--mint)}
 .clue.mine{border-left-color:var(--bulb)}
-.clue h4{margin:0 0 4px;font-size:16px}
-.clue .by{font-size:12px;color:var(--mut);margin-bottom:4px}
-.clue p{margin:0;font-size:15px}
+.clue h4{margin:0 0 2px;font-size:16px}
+.clue .by{font-size:12px;color:var(--mut)}
+.clue p{margin:4px 0 0;font-size:15px}
 .clue button{margin-top:8px;min-height:36px;padding:6px 12px;font-size:14px}
 .empty{color:var(--mut);text-align:center;padding:30px 10px}
 .chat{display:flex;flex-direction:column;height:100%}
@@ -119,37 +123,83 @@ a{color:var(--mint)}
 .msg{font-size:15px}
 .msg b{margin-right:6px}
 .msg.sys{color:var(--mut);font-size:13px;text-align:center}
+.msg.sys.hl{color:var(--bulb)}
 .chatin{display:flex;gap:8px;padding:10px;border-top:1px solid var(--ln)}
 .chatin button{flex:none}
 
-/* ---------- 오버레이 ---------- */
+.room{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#000}
+.room>svg{position:absolute;inset:0;width:100%;height:100%}
+.item{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;background:#000000b0;border:2px solid var(--bulb);border-radius:12px;padding:5px 7px;min-height:0;font-size:12px;font-weight:700;max-width:118px;text-align:center;line-height:1.25;animation:bob 2.4s ease-in-out infinite}
+.item:hover:not(:disabled){background:#000e;z-index:2}
+.item.rel{border-color:var(--ac);box-shadow:0 0 0 4px #ff5a5f66}
+.item .tag{background:var(--ac);color:#fff;border-radius:6px;padding:0 5px;font-size:11px}
+.item.free{border-color:var(--mint)}
+.item:disabled{opacity:.75}
+@keyframes bob{50%{margin-top:-4px}}
+@media(max-width:600px){.item span:not(.tag){display:none}.item{padding:3px}}
+.roomtok{position:absolute;bottom:8px;display:flex;gap:6px;left:10px}
+.roomtok .av{border:2px solid #000}
+.taken{font-size:13px;color:var(--mut);margin-top:8px}
+
+.phone{max-width:340px;margin:0 auto;background:#0d0d12;border:3px solid #444;border-radius:34px;padding:16px 12px 20px;min-height:380px}
+.phone .top{text-align:center;font-size:12px;color:#999;margin-bottom:8px}
+.phone .ci{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;background:#1c1c24;margin-bottom:6px;width:100%;text-align:left}
+.phone .ci .av{width:36px;height:36px;font-size:16px}
+.phone .ci small{display:block;color:#999;font-size:12px;font-weight:400}
+.bub{max-width:80%;width:fit-content;padding:8px 12px;border-radius:16px;margin:6px 0;font-size:15px;line-height:1.4}
+.bub.me{background:#3b82f6;color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.bub.them{background:#2a2a33;border-bottom-left-radius:4px}
+
+.wb{position:relative;background:#1b2a24;border-radius:18px;border:6px solid #6b4a32;overflow:hidden;touch-action:none}
+.wb canvas{display:block;width:100%;height:auto;cursor:crosshair}
+.wbtools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.wbtools button{min-height:38px;padding:6px 12px;font-size:14px}
+.wbtools .c{width:38px;padding:0;border-radius:50%;border:3px solid transparent}
+.wbtools .c.on{border-color:#fff;box-shadow:0 0 0 2px #000 inset}
+
 .ov{position:fixed;inset:0;z-index:50;background:#0b0410cc;display:grid;place-items:center;padding:16px}
-.modal{background:var(--pn);border:1px solid var(--ln);border-radius:20px;padding:22px;max-width:560px;width:100%;max-height:90vh;overflow-y:auto}
-.modal h3{font-size:28px;margin-bottom:6px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:14px 0}
-.fc{aspect-ratio:3/4;border-radius:14px;display:grid;place-items:center;text-align:center;padding:10px;font-size:14px;min-height:0}
-.fc.down{background:repeating-linear-gradient(45deg,#3a1d4d 0 10px,#2c1540 10px 20px);border:2px solid var(--bulb)}
-.fc.down .q{font-family:"Black Han Sans";font-size:46px;color:var(--bulb);display:block}
-.fc.down:hover:not(:disabled){transform:translateY(-3px) rotate(-1deg)}
-.fc.taken{background:#1a0d22;border:2px dashed var(--ln);color:var(--mut);cursor:default}
-.fc.locked{background:#1a0d22;border:2px solid #2a1838;color:#6f5a78;cursor:default}
-.reveal h3{color:var(--bulb)}
+.modal{background:var(--pn);border:1px solid var(--ln);border-radius:20px;padding:20px;max-width:560px;width:100%;max-height:92vh;overflow-y:auto}
+.modal.wide{max-width:940px}
+.modal h3{font-size:28px;margin-bottom:4px}
+.mhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.reveal .ico{display:grid;place-items:center;width:84px;height:84px;background:var(--pn2);border-radius:18px;margin-bottom:10px}
 .flip{animation:flip .45s ease-out}
 @keyframes flip{from{transform:rotateY(90deg) scale(.9);opacity:.2}to{transform:none;opacity:1}}
 .banner{position:fixed;inset:0;z-index:60;display:grid;place-items:center;pointer-events:none}
-.banner div{background:var(--ac);color:#fff;font-family:"Black Han Sans";font-size:clamp(40px,8vw,80px);padding:18px 40px;border-radius:20px;transform:rotate(-3deg);animation:pop 1.8s ease forwards;text-align:center;line-height:1.1}
+.banner div{background:var(--ac);color:#fff;font-family:"Black Han Sans";font-size:clamp(40px,8vw,80px);padding:18px 40px;border-radius:20px;transform:rotate(-3deg);animation:pop 2.6s ease forwards;text-align:center;line-height:1.1}
 .banner small{display:block;font-family:"Noto Sans KR";font-size:18px;font-weight:700;margin-top:8px}
-@keyframes pop{0%{transform:scale(.3) rotate(-10deg);opacity:0}15%{transform:scale(1.08) rotate(-3deg);opacity:1}80%{opacity:1;transform:scale(1) rotate(-3deg)}100%{opacity:0;transform:scale(1.05) rotate(-3deg)}}
-.spotbar{background:var(--ac);color:#fff;text-align:center;padding:8px 16px;font-weight:700}
+@keyframes pop{0%{transform:scale(.3) rotate(-10deg);opacity:0}12%{transform:scale(1.08) rotate(-3deg);opacity:1}85%{opacity:1;transform:scale(1) rotate(-3deg)}100%{opacity:0;transform:scale(1.05) rotate(-3deg)}}
+.spotbar{background:var(--ac);color:#fff;text-align:center;padding:8px 16px;font-weight:700;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+.spotbar button{min-height:32px;padding:4px 10px;font-size:13px;background:#0003}
 .spotbar.me{animation:pulse .6s infinite alternate}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#000d;padding:10px 18px;border-radius:12px;z-index:70;font-size:15px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#000e;padding:10px 18px;border-radius:12px;z-index:90;font-size:15px}
 .tut .pg{font-size:44px;font-family:"Black Han Sans";color:var(--ac)}
 .tut p{font-size:17px}
 .dots{display:flex;gap:6px;justify-content:center;margin:10px 0}
 .dots i{width:8px;height:8px;border-radius:4px;background:var(--ln)}
 .dots i.on{background:var(--ac);width:22px}
+.pick{display:grid;gap:8px}
+.pick button{display:flex;gap:10px;align-items:center;text-align:left;background:var(--pn2);border:2px solid transparent}
+.pick button:hover{border-color:var(--ac)}
 
-/* ---------- 결말 ---------- */
+.cut{position:fixed;inset:0;z-index:80;background:#000;display:flex;flex-direction:column}
+.cut .stage{position:relative;flex:1;overflow:hidden}
+.cut .stage>svg{position:absolute;inset:0;width:100%;height:100%;animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+.cut .stamp{position:absolute;left:24px;top:20px;font-family:"Black Han Sans";font-size:clamp(26px,5vw,44px);color:#fff;text-shadow:0 2px 10px #000}
+.cut .stamp small{display:block;font-family:"Noto Sans KR";font-size:16px;font-weight:700;color:var(--bulb)}
+.cut .say{position:absolute;left:50%;transform:translateX(-50%);top:14%;display:flex;flex-direction:column;gap:8px;width:min(680px,90%)}
+.cut .say div{background:#fffffff0;color:#111;border-radius:16px;padding:10px 16px;font-size:clamp(16px,2.4vw,20px);font-weight:700;animation:flip .35s}
+.cut .say b{color:#111;margin-right:8px}
+.cut .capbox{background:#000;padding:18px max(20px,6vw) 24px;min-height:130px}
+.cut .cap{font-size:clamp(17px,2.6vw,24px);line-height:1.5;max-width:900px;margin:auto;min-height:1.5em}
+.cut .ctl{display:flex;gap:10px;justify-content:flex-end;max-width:900px;margin:10px auto 0}
+.cut .ctl button{min-height:40px;padding:6px 14px;font-size:14px}
+.spk{animation:tw 1.2s infinite alternate}
+@keyframes tw{from{opacity:.1}to{opacity:1}}
+.flash{animation:fl .6s 3 alternate}
+@keyframes fl{to{opacity:.7}}
+
 .end{max-width:960px;margin:auto;padding:24px 16px 60px}
 .verdict{text-align:center;padding:30px 10px}
 .verdict .who{font-size:clamp(40px,8vw,72px);color:var(--ac)}
@@ -164,27 +214,27 @@ a{color:var(--mint)}
 .votepick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .votepick button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:12px;border:2px solid var(--ln);background:var(--pn2)}
 .votepick button.sel{border-color:var(--ac);background:#3a1030}
+.ingame .sound{display:none}
 .sound{position:fixed;left:12px;bottom:12px;z-index:30;min-height:40px;padding:6px 12px;font-size:13px;background:#000a}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<!-- ========== 타이틀 ========== -->
 <section id="home">
   <div>
     <h1>폐장 <span>전야</span></h1>
-    <p class="sub">내일 철거되는 유원지, 마지막 밤. 사장이 죽었고, 범인은 당신들 중에 있다.</p>
+    <p class="sub">내일 철거되는 유원지의 마지막 밤. 사장이 죽었고, 범인은 우리 중에 있다.</p>
     <div class="steps">
-      <div><b>1. 역할</b>각자 용의자 한 명이 된다. 범인은 본인만 안다.</div>
-      <div><b>2. 수색</b>단서는 선착순. 공개할지 숨길지 내가 정한다.</div>
-      <div><b>3. 투표</b>심문하고 토론해서 범인을 지목한다.</div>
+      <div><b>1. 외우기</b>내가 맡은 용의자의 알리바이를 외운다.</div>
+      <div><b>2. 수색</b>유원지를 돌아다니며 물건을 먼저 찾는다.</div>
+      <div><b>3. 추궁</b>증거를 들이밀고 심문한 뒤 범인을 뽑는다.</div>
     </div>
     <div class="card join">
       <input id="nameIn" maxlength="10" placeholder="내 이름 (친구들이 볼 이름)" autocomplete="off">
       <button class="pri" id="createBtn">방 만들기</button>
       <div class="row"><input id="codeIn" class="code" maxlength="4" placeholder="방 코드 4자리" autocomplete="off"><button id="joinBtn">입장</button></div>
-      <div class="mut" style="font-size:14px">4~6명 · 약 20분 · 음성 통화를 켜고 하면 더 재밌어요</div>
+      <div class="mut" style="font-size:14px">4~6명 · 약 25분 · 음성 통화를 켜고 하면 더 재밌어요</div>
       <div class="row" style="border-top:1px solid var(--ln);padding-top:12px"><span style="font-size:15px">친구가 없을 땐</span>
         <select id="botN" aria-label="봇 수"><option value="3">봇 3명 (4인)</option><option value="4">봇 4명 (5인)</option><option value="5">봇 5명 (6인)</option></select>
         <button class="ghost" id="soloBtn">혼자 연습하기</button></div>
@@ -194,7 +244,6 @@ a{color:var(--mint)}
   <div class="art" aria-hidden="true"></div>
 </section>
 
-<!-- ========== 대기실 ========== -->
 <section id="lobby" class="hide">
   <h2>대기실</h2>
   <p class="mut">친구에게 코드나 링크를 보내세요. 4명 이상 모이면 방장이 시작합니다.</p>
@@ -212,35 +261,35 @@ a{color:var(--mint)}
   <p class="mut" id="startHint" style="font-size:14px"></p>
 </section>
 
-<!-- ========== 게임 ========== -->
 <section id="game" class="hide">
   <div class="hud">
     <div class="hud-in">
       <div class="phase" id="phaseLbl"></div>
       <div class="todo" id="todoLbl"></div>
-      <div class="hostctl hide" id="hostCtl"><button id="plusBtn" title="1분 연장">+1분</button><button id="nextBtn">다음 단계</button></div>
-      <div class="clock" id="clock"></div>
+      <div class="hostctl hide" id="hostCtl"><button id="plusBtn">+1분</button><button id="nextBtn">다음 단계</button></div>
+      <button class="ghost" id="sndBtn2" style="min-height:36px;padding:4px 10px;font-size:13px"></button><div class="clock" id="clock"></div>
     </div>
     <div class="bar" id="bar"><i></i></div>
   </div>
   <div id="spot"></div>
-  <div style="display:flex;flex-direction:column">
-    <div class="cast" id="cast"></div>
-    <div class="main" id="main">
-      <div>
-        <div class="mapwrap" id="mapwrap"></div>
-        <div class="row" style="margin-top:10px" id="actRow"></div>
-      </div>
-      <div class="side">
-        <div class="tabs" id="tabs"></div>
-        <div class="pane" id="pane"></div>
-      </div>
+  <div class="cast" id="cast"></div>
+  <div class="main" id="main">
+    <div>
+      <div class="seg" id="viewSeg"><button data-view="map" class="on">유원지 지도</button><button data-view="wb">칠판</button></div>
+      <div id="mapView"><div class="mapwrap" id="mapwrap"></div></div>
+      <div id="wbView" class="hide"></div>
+      <div class="row" style="margin-top:10px" id="actRow"></div>
     </div>
-    <div class="end hide" id="endView"></div>
+    <div class="side">
+      <div class="tabs" id="tabs"></div>
+      <div class="pane" id="pane"></div>
+    </div>
   </div>
+  <div class="end hide" id="endView"></div>
 </section>
 
 <div id="ov"></div>
+<div id="cutHost"></div>
 <div id="bannerHost"></div>
 <button class="sound" id="sndBtn">소리 켬</button>
 
@@ -248,287 +297,460 @@ a{color:var(--mint)}
 /* =====================================================================
    사건 데이터: 폐장 전야 — 별빛랜드 사장 살인 사건 (오리지널 시나리오)
    인원에 따라 등장인물: 4인 A~D · 5인 +E · 6인 +F
-   함수로 된 값은 has('E') 처럼 "그 인물이 이번 판에 있는가"를 받아 글을 바꾼다.
+   함수로 된 값은 has('E')처럼 "그 인물이 이번 판에 있는가"를 받아 글을 바꾼다.
    ===================================================================== */
 const CASE = {
   title: '폐장 전야',
   sub: '별빛랜드 사장 살인 사건',
+  victim: { name: '도만석', age: 64, job: '별빛랜드 사장' },
   facts: [
-    '피해자 <b>도만석(64)</b>, 별빛랜드 사장. 내일 아침 유원지 철거가 시작되고, 땅은 개발회사에 팔린다.',
-    '<b>23:00</b> 대관람차 기계실에서 머리를 맞고 숨진 채 발견. 사망 추정 <b>22:05 ~ 22:35</b>.',
-    '<b>22:15 ~ 22:20</b> 유원지 전체 정전. 그 5분 동안 아무도 서로를 보지 못했다.',
+    ['누가', '별빛랜드 사장 <b>도만석(64)</b>'],
+    ['어디서', '<b>대관람차 기계실</b>'],
+    ['언제', '밤 <b>22:05 ~ 22:35</b> 사이 (23:00에 발견)'],
+    ['어떻게', '뒷머리를 무거운 물건에 맞음'],
+    ['특이사항', '<b>22:15 ~ 22:20</b> 유원지 전체 정전. 5분 동안 아무것도 안 보였다'],
   ],
+  background: '별빛랜드는 30년 된 동네 유원지입니다. 오늘이 마지막 영업일이고, 내일 아침 철거를 시작합니다. 땅은 개발회사에 30억에 팔립니다. 사장 도만석은 돈 문제로 거의 모든 사람과 사이가 나빴습니다.',
   culprit: 'A',
 };
 
+/* 시작 장면 */
+const INTRO = [
+  { bg: 'park', cap: '내일이면 사라질 유원지, 별빛랜드.' },
+  { bg: 'park', cap: '마지막 영업일 밤 23:00. 손님들이 모두 돌아간 뒤.' },
+  { bg: 'machine', body: 1, cap: '대관람차 기계실에서 사장 도만석이 쓰러진 채 발견됐다.' },
+  { bg: 'machine', body: 1, cap: '뒷머리에 큰 상처. 바닥엔 피 묻은 스패너가 떨어져 있었다.' },
+  { bg: 'dark', cap: '그날 밤 22:15, 유원지 전체가 5분 동안 정전됐다.' },
+  { bg: 'cast', cap: n => `그날 밤 유원지에 남아 있던 사람은 ${n}명. 범인은 이 안에 있다.` },
+];
+
 const ROLES = {
   A: {
-    name: '류지환', age: 41, job: '마술사 "미스터 류"', color: '#ff5a5f',
-    pub: '별빛랜드에서 25년째 공연해 온 마술사. 오늘 밤은 고별 공연이었다. 검은 롱코트가 트레이드마크.',
+    name: '류지환', age: 41, job: '마술사', color: '#ff5a5f',
+    pub: '25년째 별빛랜드에서 공연한 마술사. 오늘 밤 마지막 공연을 했다. 검은 긴 코트가 트레이드마크.',
+    rumor: '사장의 옛 동업자 아들이라는 소문이 있다.',
     culprit: true,
-    secret: '당신이 <b>범인</b>입니다. 돌아가신 아버지 류봉식은 별빛랜드 공동 창업자였습니다. 오늘 오후 사장실에서, 사장이 아버지 서명을 위조해 지분 50%를 빼앗은 서류를 발견했습니다. 내일 땅이 팔리면 아버지 몫은 영영 사라집니다.',
+    who: '별빛랜드 마술쇼 공연자',
+    motive: '사장이 돌아가신 아버지 몫의 유원지 지분(절반)을 가짜 서류로 빼앗았다는 걸 오늘 알게 됐다.',
+    secret: '당신이 <b>범인</b>입니다. 기계실에서 사장에게 따지다가, 비웃는 사장을 스패너로 내리쳤습니다.',
     truth: [
-      ['16:00', '사장실 서랍에서 위조된 지분 양도서를 발견하고 복사해 옴'],
-      ['22:00', '1부 공연 끝, 휴식 시간 시작'],
-      ['22:08', '기계실에서 사장에게 서류를 들이밀며 따짐. 사장은 "증거 있냐"며 비웃었다'],
-      ['22:12', '작업대 위 스패너로 내리침. 실크 손수건으로 손잡이를 닦음'],
-      ['22:15', '메인 차단기를 내리고 어둠 속에서 텐트로 도망. 코트의 반짝이 가루가 흩날림'],
-      ['22:25', '2부 공연 시작 (5분 늦음, 숨이 찼다). 손수건은 대기실 쓰레기통에'],
+      ['16:00', '사장실 서랍에서 아버지 서명이 가짜인 서류를 발견. 복사해 둠'],
+      ['22:00', '1부 공연 끝. 쉬는 시간 시작'],
+      ['22:08', '기계실로 가서 사장에게 서류를 보여 주며 따짐'],
+      ['22:12', '사장이 비웃자 작업대 위 스패너로 내리침. 실크 손수건으로 손잡이를 닦음'],
+      ['22:15', '전기 스위치를 내려 정전시킨 뒤 어둠 속에서 텐트로 돌아감. 코트에서 반짝이 가루가 떨어짐'],
+      ['22:25', '2부 공연 시작 (5분 늦음, 숨이 찼음). 손수건은 대기실 쓰레기통에 버림'],
     ],
     claim: [
-      ['16:00', '텐트에서 리허설'],
-      ['22:00~22:25', '텐트 대기실에서 2부 소품(비둘기, 카드) 준비. 아무도 안 들어왔다'],
-      ['22:15', '정전 때 대기실에서 손전등을 찾고 있었다'],
-      ['22:25', '정시에 2부 시작 (늦었다고 하면: 비둘기가 도망가서)'],
+      ['오후', '텐트에서 공연 연습'],
+      ['22:00~22:25', '텐트 대기실에서 2부 준비. 아무도 안 왔다'],
+      ['22:15 정전', '대기실에서 손전등을 찾고 있었다'],
+      ['2부가 늦은 이유', '비둘기가 도망가서 잡느라'],
     ],
-    tips: '위험한 단서: 반짝이 가루, 실크 손수건, 지분 양도서, 검은 코트를 본 목격 정보. 먼저 찾아서 숨기세요. 다른 사람의 비밀을 캐서 의심을 돌리는 것도 방법입니다.',
-    mission: '투표에서 최다 득표를 피하면 승리.',
+    tips: '위험한 물건: 반짝이 가루, 실크 손수건, 가짜 서류, 검은 코트를 봤다는 말. 먼저 찾아서 숨기세요. 다른 사람들의 비밀을 캐서 의심을 돌리세요.',
+    mission: '투표에서 가장 많은 표를 받지 않으면 승리.',
+    defend: ['저는 쉬는 시간 내내 대기실에 있었어요.', '반짝이는 공연 때 원래 쓰는 거예요. 유원지 어디에나 묻어 있어요.', '2부가 늦은 건 비둘기 때문이라니까요.', '저보다 그 사람이 더 수상하지 않아요?'],
     rel: {
-      B: '매일 공연 전 커피를 챙겨 주는 매표소 직원. 당신을 잘 따른다. 오늘은 눈을 못 마주쳤다.',
-      C: '아버지의 오랜 친구이자, 어릴 적 기계를 가르쳐 준 아저씨. 차단기 위치도 그에게 배웠다.',
-      D: '오늘 오후 당신에게 "이 땅 원래 동업자 있었죠?"라고 물었다. 그녀는 뭔가 알고 있다.',
-      E: '어릴 때부터 "지환 삼촌"이라 부르며 따라다닌 사장의 조카. 그녀에겐 죄책감이 든다.',
-      F: '작년에 당신 공연을 "망한 유원지의 망한 마술"이라며 조롱 영상을 올린 유튜버. 오늘 또 보였다.',
+      B: '공연 전마다 커피를 챙겨 주는 매표소 직원. 오늘은 눈을 못 마주쳤다.',
+      C: '아버지의 오랜 친구. 어릴 때 기계실 전기 스위치 위치까지 가르쳐 줬다.',
+      D: '오늘 오후 "이 땅, 원래 동업자 있었죠?"라고 물어봤다. 뭔가 아는 것 같다.',
+      E: '어릴 때부터 "지환 삼촌"이라 부르며 따르던 사장의 조카. 미안한 마음이 든다.',
+      F: '작년에 내 공연을 비웃는 영상을 올린 유튜버. 오늘 또 왔다.',
     },
     quiz: [
-      ['22:00~22:25에 어디 있었다고 말하나?', ['텐트 대기실에서 소품 준비', '매표소 앞에서 담배', '주차장 차 안'], 0],
-      ['2부가 늦었다는 말을 들으면?', ['비둘기가 도망가서', '정전 때문에', '늦지 않았다고 우긴다'], 0],
-      ['차단기 위치를 가르쳐 준 사람은?', ['강태오', '도만석', '오세라'], 0],
+      ['22:00~22:25에 어디 있었다고 말하나요?', ['텐트 대기실에서 2부 준비', '매표소 앞에서 담배', '주차장 차 안'], 0],
+      ['2부 공연이 늦은 이유는?', ['비둘기가 도망가서', '정전 때문에', '늦지 않았다고 우긴다'], 0],
+      ['나에게 전기 스위치 위치를 알려 준 사람은?', ['강태오', '도만석', '오세라'], 0],
     ],
   },
   B: {
     name: '한유리', age: 27, job: '매표소 직원', color: '#ffc857',
-    pub: '5년째 매표소를 지킨 직원. 마지막 날 매출 정산 중이었다. 매표소 창으로 기계실 입구가 보인다.',
-    secret: '당신은 범인이 아닙니다. 정전 틈(22:16)에 매표소 금고에서 오늘 매출 300만 원을 가져갔습니다. 6개월 밀린 월급 대신이라 생각했지만, 들키면 당신이 제일 의심받습니다.',
+    pub: '5년째 매표소에서 일한 직원. 오늘 마지막 매출을 정리하고 있었다.',
+    rumor: '사장에게 월급을 6개월째 못 받아서 크게 싸웠다는 소문이 있다.',
+    who: '매표소에서 표를 팔고 돈 계산을 하는 직원',
+    motive: '6개월치 월급 420만 원을 못 받았다. 사장은 "철거 끝나면 생각해 보지"라며 비웃었다.',
+    secret: '당신은 범인이 아닙니다. 하지만 정전된 틈(22:16)에 매표소 금고에서 오늘 번 돈 300만 원을 몰래 가져갔습니다. 들키면 가장 의심받습니다.',
     truth: [
-      ['20:30', '무단으로 들어온 유튜버가 사장에게 쫓겨나는 걸 봄'],
-      ['22:00', '매표소에서 정산 시작'],
-      ['22:10', '창밖으로 긴 검은 코트를 입은 사람이 기계실 쪽으로 가는 걸 봄. 근무일지 뒷장에 적어 둠'],
-      ['22:16', '정전 중 금고에서 현금 봉투를 꺼내 가방에 넣음'],
-      ['22:30', '정산 마감, 휴게실로'],
+      ['20:30', '표 없이 들어온 유튜버가 사장에게 쫓겨나는 걸 봄'],
+      ['22:00', '매표소에서 돈 계산 시작'],
+      ['22:10', '창밖으로 검은 긴 코트를 입은 사람이 기계실 쪽으로 가는 걸 봄. 업무 일지 뒷장에 적어 둠'],
+      ['22:16', '정전 중 금고에서 돈 봉투를 꺼내 가방에 넣음'],
+      ['22:30', '계산 끝. 휴게실로 감'],
     ],
     claim: [
-      ['22:00~22:30', '매표소에서 혼자 정산. 한 번도 안 나갔다'],
-      ['22:16', '정전돼서 포스기가 꺼졌고, 휴대폰 불빛으로 기다렸다'],
+      ['22:00~22:30', '매표소에서 혼자 돈 계산. 한 번도 안 나갔다'],
+      ['22:16 정전', '계산기가 꺼져서 휴대폰 불빛으로 기다렸다'],
       ['금고', '"마감 때 열어 보니 이미 비어 있었다"'],
     ],
-    tips: '돈 얘기는 숨기되, 22:10에 본 검은 코트는 범인을 잡는 열쇠일 수 있습니다. 그 메모를 공개하면 당신이 그 시간 매표소 창가에 있었다는 게 드러납니다. 타이밍을 고르세요.',
-    mission: '돈을 가져간 사실이 공개되지 않고 범인이 잡히면 완벽한 승리.',
+    tips: '돈 얘기는 숨기세요. 하지만 22:10에 본 검은 코트는 범인을 잡는 열쇠일 수 있어요. 그걸 말하면 그 시간에 매표소 창가에 있었다는 것도 알려집니다. 언제 말할지 잘 고르세요.',
+    mission: '돈을 가져간 게 안 들키고, 범인이 잡히면 승리.',
+    defend: ['저는 매표소에서 한 발짝도 안 나갔어요.', '금고는 제가 열었을 때 이미 비어 있었어요.', '월급 못 받은 사람이 저 하나예요?', '저 진짜 계산만 했어요.'],
     rel: {
-      A: '매일 커피를 챙겨 드리는 마술사 선생님. 오늘 휴식 시간엔 텐트에 없었던 것 같은데...',
-      C: '같이 밀린 월급 얘기로 사장에게 따지던 아버지 같은 정비 기사님.',
-      D: '오늘 오후 "내일부로 직원 전원 정리됩니다"라고 차갑게 통보한 개발회사 과장.',
-      E: '가장 친한 동료. 오늘이 끝나면 같이 그만두고 여행 가자고 약속했다.',
-      F: '20:30에 표도 없이 들어왔다가 사장에게 쫓겨난 유튜버. 그런데 왜 아직 여기 있지?',
+      A: '매일 커피를 챙겨 드리는 마술사 선생님. 근데 오늘 쉬는 시간엔 텐트에 없었던 것 같은데…',
+      C: '같이 밀린 월급 때문에 사장에게 따지던, 아빠 같은 정비 기사님.',
+      D: '오늘 "내일부터 직원 전원 해고"라고 차갑게 말한 개발회사 과장.',
+      E: '제일 친한 동료. 오늘 끝나면 같이 일 그만두고 여행 가기로 했다.',
+      F: '20:30에 표 없이 들어왔다가 쫓겨난 유튜버. 근데 왜 아직 여기 있지?',
     },
     quiz: [
-      ['22:00~22:30에 어디 있었다고 말하나?', ['매표소에서 혼자 정산', '휴게실에서 휴식', '광장에서 손님 배웅'], 0],
-      ['금고에 대해 물으면?', ['마감 때 열어 보니 이미 비어 있었다', '사장님이 가져갔다', '모른다, 비밀번호도 모른다'], 0],
-      ['22:10에 실제로 본 것은?', ['검은 코트 차림의 사람', '토끼 인형탈', '하이힐 신은 여자'], 0],
+      ['22:00~22:30에 어디 있었다고 말하나요?', ['매표소에서 혼자 돈 계산', '휴게실에서 휴식', '광장에서 손님 배웅'], 0],
+      ['금고에 대해 물으면?', ['열어 보니 이미 비어 있었다', '사장님이 가져갔다', '비밀번호도 모른다'], 0],
+      ['22:10에 진짜로 본 것은?', ['검은 긴 코트를 입은 사람', '토끼 인형탈', '하이힐 신은 여자'], 0],
     ],
   },
   C: {
-    name: '강태오', age: 52, job: '시설정비 기사', color: '#7bdff2',
-    pub: '20년째 놀이기구를 고쳐 온 정비 기사. 무뚝뚝하지만 안전에는 철저하다.',
-    secret: '당신은 범인이 아닙니다. 22:00에 기계실에서 사장과 크게 싸웠습니다. 녹슨 대관람차를 철거 직전까지 손님 태워 돌리라는 지시 때문이었죠. 화가 나서 공구 스패너를 작업대에 두고 나왔고, 그게 흉기가 됐습니다.',
+    name: '강태오', age: 52, job: '정비 기사', color: '#7bdff2',
+    pub: '20년째 놀이기구를 고쳐 온 정비 기사. 말수가 적지만 안전에는 엄격하다.',
+    rumor: '오늘 저녁 사장과 대관람차 문제로 큰 소리로 싸웠다는 소문이 있다.',
+    who: '놀이기구를 고치고 점검하는 사람',
+    motive: '사장이 고장 난 대관람차를 철거 직전까지 손님 태워 돌리라고 시켰다. 밀린 월급도 1,100만 원.',
+    secret: '당신은 범인이 아닙니다. 22:00에 기계실에서 사장과 크게 싸웠고, 화가 나서 내 스패너를 작업대에 두고 나왔습니다. 그 스패너가 흉기가 됐습니다.',
     truth: [
       ['21:50', '사장 전화: "기계실로 와"'],
-      ['22:00', '기계실에서 언성 높여 다툼 (허리의 무전기가 켜져 있었다)'],
-      ['22:05', '스패너를 작업대에 두고 나옴. 사장은 멀쩡했다'],
-      ['22:05~22:30', '정비동 창고에서 혼자 소주를 마심. 증인 없음'],
-      ['22:20', '정전이 자동 복구되는 소리를 들음. "누가 메인을 내렸네" 생각함'],
+      ['22:00', '기계실에서 크게 싸움 (허리에 찬 무전기가 켜져 있었음)'],
+      ['22:05', '스패너를 작업대에 두고 나옴. 이때 사장은 멀쩡했다'],
+      ['22:05~22:30', '정비동 창고에서 혼자 소주를 마심. 본 사람 없음'],
+      ['22:20', '전기가 다시 들어오는 소리를 듣고 "누가 스위치를 내렸네" 생각함'],
     ],
     claim: [
-      ['21:50~22:30', '정비동 창고에서 내일 철거 공구 정리'],
-      ['사장', '"오늘은 못 만났다. 전화만 받았다"'],
+      ['21:50~22:30', '정비동 창고에서 내일 철거할 공구 정리'],
+      ['사장', '"오늘은 전화만 했고 만나진 않았다"'],
       ['스패너', '"며칠 전에 잃어버렸다"'],
     ],
-    tips: '흉기에 당신 이름이 새겨져 있습니다. 싸운 걸 끝까지 숨기면 위험할 수도, 털어놓으면 더 위험할 수도. 당신이 나간 22:05 뒤에 누가 들어갔는지 밝혀내세요. 메인 차단기는 아무나 못 내립니다.',
-    mission: '당신이 최다 득표를 받지 않으면 승리.',
+    tips: '흉기에 내 이름이 새겨져 있습니다. 싸운 걸 끝까지 숨기면 위험할 수도, 털어놓으면 더 위험할 수도 있어요. 내가 나간 22:05 뒤에 누가 들어갔는지 밝혀내세요. 정전 스위치 위치는 아는 사람이 별로 없습니다.',
+    mission: '내가 가장 많은 표를 받지 않으면 승리.',
+    defend: ['그 스패너는 며칠 전에 잃어버렸다니까요.', '사장이랑은 전화만 했어요.', '난 창고에서 공구 정리했어요.', '전기 스위치 위치 아는 사람이 몇이나 된다고. 잘 생각해 봐요.'],
     rel: {
-      A: '먼저 간 친구 류봉식의 아들. 어릴 때 기계실에서 차단기 다루는 법까지 가르쳤다.',
+      A: '먼저 세상을 떠난 친구 류봉식의 아들. 어릴 때 기계실 전기 스위치 다루는 법도 가르쳐 줬다.',
       B: '같이 밀린 월급을 따지러 다닌 매표소 막내. 딸 같다.',
-      D: '안전점검 보고서에 "이상 없음"으로 사인하라고 압박한 개발회사 과장.',
+      D: '안전 점검표에 "문제없음"이라고 사인하라고 압박한 개발회사 과장.',
       E: '사장 조카. 사장과 달리 착한 아이라 늘 챙겨 줬다.',
       F: '지난달 회전목마 지붕에 올라가 있던 걸 붙잡아 쫓아낸 녀석.',
     },
     quiz: [
-      ['21:50~22:30에 어디 있었다고 말하나?', ['정비동 창고에서 공구 정리', '기계실에서 점검', '주차장에서 퇴근 준비'], 0],
-      ['사장과 만났냐고 물으면?', ['오늘은 못 만났다, 전화만 받았다', '22시에 기계실에서 만났다', '사무동에서 잠깐 봤다'], 0],
-      ['실제로 스패너를 둔 곳은?', ['기계실 작업대', '정비동 공구함', '매표소 뒤'], 0],
+      ['21:50~22:30에 어디 있었다고 말하나요?', ['정비동 창고에서 공구 정리', '기계실에서 점검', '주차장에서 퇴근 준비'], 0],
+      ['사장을 만났냐고 물으면?', ['전화만 했고 만나진 않았다', '22시에 기계실에서 만났다', '사무실에서 잠깐 봤다'], 0],
+      ['스패너를 진짜로 둔 곳은?', ['기계실 작업대', '정비동 공구함', '매표소 뒤'], 0],
     ],
   },
   D: {
-    name: '오세라', age: 34, job: '철거 시행사 과장', color: '#b8f2a5',
-    pub: '땅을 사들이는 한빛개발의 담당자. 내일 잔금 계약 때문에 와 있었다.',
-    secret: '당신은 범인이 아닙니다. 사장이 계약서 밖 뒷돈 2억을 요구했고, 22:30 기계실에서 만나기로 했습니다. 가 보니 사장은 이미 죽어 있었고, 이면계약이 드러날까 봐 신고하지 않고 도망쳤습니다. 또 하나: 계약서에는 "지분 분쟁이 생기면 계약 무효" 조항이 있어서, 오늘 오후 옛 동업자 소문을 확인하고 다녔습니다.',
+    name: '오세라', age: 34, job: '개발회사 과장', color: '#b8f2a5',
+    pub: '유원지 땅을 사는 개발회사 담당자. 내일 계약을 마무리하러 왔다.',
+    rumor: '사장이 계약을 깨겠다고 해서 오늘 낮에 크게 언성을 높였다는 소문이 있다.',
+    who: '유원지 땅을 사서 아파트를 지으려는 회사의 담당자',
+    motive: '사장이 계약서에 없는 뒷돈 2억을 더 달라고 했다. 안 주면 계약을 깨겠다고 협박했다. 계약이 깨지면 회사에서 잘린다.',
+    secret: '당신은 범인이 아닙니다. 22:30 기계실에서 사장을 만나기로 했는데, 가 보니 이미 죽어 있었습니다. 뒷돈 얘기가 들킬까 봐 신고하지 않고 도망쳤습니다.',
     truth: [
-      ['15:00', '사무동에서 옛 동업자 소문을 확인하고 다님'],
-      ['22:02', '사장에게 전화, 안 받음'],
-      ['22:10~22:28', '주차장 차 안에서 본사와 통화 (블랙박스가 켜져 있었다)'],
-      ['22:30', '기계실에서 시신 발견. 하이힐로 진흙을 밟으며 뛰쳐나옴'],
-      ['22:40', '차 안에서 떨리는 손으로 메모를 썼다 지웠다 함'],
+      ['15:00', '"옛날 동업자가 있었다"는 소문을 확인하고 다님 (그러면 계약이 무효가 될 수 있어서)'],
+      ['22:02', '사장에게 전화했지만 안 받음'],
+      ['22:10~22:28', '주차장 차 안에서 회사와 통화 (차 블랙박스가 켜져 있었음)'],
+      ['22:30', '기계실에서 시신을 발견. 하이힐로 진흙을 밟으며 도망'],
     ],
     claim: [
-      ['22:00~22:45', '주차장 차 안에서 본사와 긴 통화'],
-      ['사장', '"계약은 깔끔했다. 따로 만날 일은 없었다"'],
-      ['기계실', '"오늘 한 번도 가 본 적 없다"'],
+      ['22:00~22:45', '주차장 차 안에서 회사와 긴 통화'],
+      ['사장', '"계약은 깔끔했다. 따로 만날 일 없었다"'],
+      ['기계실', '"오늘 한 번도 안 가 봤다"'],
     ],
-    tips: '시신을 먼저 봤다는 게 드러나면 가장 의심받습니다. 하지만 당신은 이 땅에 "다른 주인"이 있었다는 소문을 알고 있습니다. 그걸 언제 꺼낼지가 승부처입니다.',
+    tips: '시신을 먼저 봤다는 게 들키면 가장 의심받아요. 대신 당신은 이 땅에 "다른 주인"이 있었다는 소문을 알고 있어요. 그걸 언제 꺼낼지가 승부입니다.',
     mission: '시신을 먼저 본 사실을 끝까지 숨기면 승리.',
+    defend: ['저는 계속 차 안에서 회사랑 통화했어요.', '기계실은 가 본 적도 없어요.', '계약은 아무 문제 없었어요.', '저보다 이 유원지 사람들이 사장이랑 더 사이가 나빴잖아요.'],
     rel: {
-      A: '오늘 오후 "이 땅 원래 동업자 있었죠?"라고 묻자 얼굴이 하얗게 질린 마술사.',
-      B: '직원 정리 통보를 하자 당신을 노려보던 매표소 직원.',
-      C: '안전점검 보고서 사인을 미루며 버틴 정비 기사.',
-      E: '오늘 몰래 "유언장이 바뀌면 땅 계약도 바뀌냐"고 물어 온 사장 조카.',
-      F: '"철거 전 마지막 인터뷰" 하자며 DM을 보낸 유튜버. 답장은 안 했다.',
+      A: '"이 땅 원래 동업자 있었죠?" 하고 물었더니 얼굴이 하얗게 질린 마술사.',
+      B: '해고 얘기를 하자 나를 노려보던 매표소 직원.',
+      C: '안전 점검표 사인을 끝까지 안 해 준 정비 기사.',
+      E: '오늘 몰래 "유언장 바뀌면 땅 계약도 바뀌어요?"라고 물어 온 사장 조카.',
+      F: '"철거 전 마지막 인터뷰" 하자고 연락 온 유튜버. 답장 안 했다.',
     },
     quiz: [
-      ['22:00~22:45에 어디 있었다고 말하나?', ['주차장 차 안에서 본사와 통화', '사장실에서 서류 검토', '마술쇼 관람'], 0],
-      ['기계실에 가 봤냐고 물으면?', ['오늘 한 번도 가 본 적 없다', '22:30에 잠깐 갔다', '정비 기사와 같이 갔다'], 0],
-      ['계약서의 위험한 특약은?', ['지분 분쟁 시 계약 무효', '철거 지연 시 위약금', '직원 고용 승계'], 0],
+      ['22:00~22:45에 어디 있었다고 말하나요?', ['주차장 차 안에서 회사와 통화', '사장실에서 서류 검토', '마술쇼 관람'], 0],
+      ['기계실에 가 봤냐고 물으면?', ['한 번도 안 가 봤다', '22:30에 잠깐 갔다', '정비 기사랑 같이 갔다'], 0],
+      ['계약서의 위험한 조항은?', ['땅 주인 다툼이 생기면 계약 무효', '철거가 늦으면 벌금', '직원 고용 유지'], 0],
     ],
   },
   E: {
-    name: '도은비', age: 24, job: '사장의 조카 · 토끼탈 알바', color: '#e0aaff',
-    pub: '삼촌의 유원지에서 주말마다 토끼 인형탈을 써 온 조카. 오늘도 탈을 쓰고 있었다.',
-    secret: has => '당신은 범인이 아닙니다. 어제 삼촌이 유언장을 바꿔 당신 몫을 전부 기부하기로 했다는 걸 알았습니다. 정전 틈에 탈을 쓴 채 사장실 서랍을 뒤졌고, 나오다 문에 걸려 탈 귀가 찢어졌습니다. 기계실엔 가지 않았습니다.' +
+    name: '도은비', age: 24, job: '사장 조카 · 인형탈 알바', color: '#e0aaff',
+    pub: '삼촌의 유원지에서 주말마다 토끼 인형탈을 쓰고 일한 조카. 오늘도 탈을 쓰고 있었다.',
+    rumor: '어제 사장과 유산 문제로 울면서 싸웠다는 소문이 있다.',
+    who: '사장의 조카이자 토끼 인형탈 아르바이트생',
+    motive: '삼촌이 어제 유언장을 바꿔서, 원래 나에게 주기로 한 재산을 전부 기부하기로 했다.',
+    secret: has => '당신은 범인이 아닙니다. 정전된 틈에 탈을 쓴 채 사장실 서랍을 뒤져 유언장을 찾았습니다. 나오다 문에 걸려 탈 귀가 찢어졌습니다. 기계실엔 가지 않았습니다.' +
       (has('F') ? ' 그리고 21:50, 좋아하는 유튜버 진상구를 뒷문으로 몰래 들여보내 줬습니다.' : ''),
     truth: has => [
-      ...(has('F') ? [['21:50', '뒷문 자물쇠를 열어 유튜버 진상구를 몰래 들여보냄']] : []),
+      ...(has('F') ? [['21:50', '뒷문을 열어 유튜버 진상구를 몰래 들여보냄']] : []),
       ['22:00~22:14', '탈을 쓰고 광장에서 손님 배웅'],
-      ['22:15', '정전되자 사장실로 들어가 서랍을 뒤짐. 유언장 초안은 못 찾음'],
-      ['22:20', '불이 들어오자 급히 나오다 탈 귀가 문에 걸려 찢어짐. 귀는 매표소 분실물 상자에 몰래 넣음'],
+      ['22:15', '정전되자 사장실에 들어가 서랍을 뒤짐. 유언장은 못 찾음'],
+      ['22:20', '불이 들어와서 급히 나오다 탈 귀가 찢어짐. 귀는 매표소 분실물 상자에 몰래 넣음'],
     ],
     claim: [
       ['22:00~22:30', '광장에서 탈 쓰고 손님 배웅. 다들 봤을 거다'],
-      ['22:15', '정전 때 광장 벤치에 앉아 있었다'],
-      ['유언장', '"그런 게 있는 줄도 몰랐다"'],
+      ['22:15 정전', '광장 벤치에 앉아 있었다'],
+      ['유언장', '"그런 게 있는지도 몰랐다"'],
     ],
-    tips: '탈을 써서 아무도 당신 얼굴을 못 봤습니다. 그건 알리바이도 되지만 의심거리도 됩니다. 삼촌을 죽일 동기가 있어 보이는 건 당신도 마찬가지입니다.',
-    mission: '사장실을 뒤진 사실을 숨기면 승리.',
+    tips: '탈을 써서 아무도 당신 얼굴을 못 봤어요. 그래서 알리바이가 되기도 하고, 의심거리가 되기도 해요.',
+    mission: '사장실을 뒤진 걸 숨기면 승리.',
+    defend: ['저는 계속 광장에서 탈 쓰고 있었어요.', '유언장이요? 처음 듣는데요.', '삼촌을 제가 왜요…', '탈 쓴 사람이 저 하나예요?'],
     rel: {
-      A: '어릴 때부터 "지환 삼촌"이라 부르며 따라다닌 마술사. 오늘 이상하게 당신을 피했다.',
-      B: '가장 친한 동료 언니. 오늘 끝나면 같이 그만두기로 했다.',
-      C: '늘 챙겨 주는 "태오 아저씨". 오늘 삼촌과 싸웠다는 소문을 들었다.',
+      A: '어릴 때부터 "지환 삼촌"이라 부른 마술사. 오늘따라 나를 피했다.',
+      B: '제일 친한 언니. 오늘 끝나면 같이 그만두기로 했다.',
+      C: '늘 챙겨 주는 "태오 아저씨". 오늘 삼촌이랑 싸웠다는 얘기를 들었다.',
       D: '유언장이 바뀌면 땅 계약도 바뀌는지 몰래 물어본 개발회사 과장.',
-      F: '당신이 구독하는 유튜버. 오늘 밤 촬영하게 몰래 뒷문을 열어 줬다.',
+      F: '내가 구독하는 유튜버. 오늘 밤 촬영하게 몰래 뒷문을 열어 줬다.',
     },
     quiz: [
-      ['22:00~22:30에 어디 있었다고 말하나?', ['광장에서 탈 쓰고 손님 배웅', '사장실에서 삼촌 기다림', '매표소에서 유리 언니와 수다'], 0],
-      ['유언장에 대해 물으면?', ['그런 게 있는 줄도 몰랐다', '삼촌이 보여 줬다', '변호사에게 들었다'], 0],
-      ['찢어진 탈 귀는 어디에 숨겼나?', ['매표소 분실물 상자', '사장실 서랍', '텐트 뒤'], 0],
+      ['22:00~22:30에 어디 있었다고 말하나요?', ['광장에서 탈 쓰고 손님 배웅', '사장실에서 삼촌 기다림', '매표소에서 수다'], 0],
+      ['유언장에 대해 물으면?', ['그런 게 있는지도 몰랐다', '삼촌이 보여 줬다', '변호사에게 들었다'], 0],
+      ['찢어진 탈 귀는 어디에 숨겼나요?', ['매표소 분실물 상자', '사장실 서랍', '텐트 뒤'], 0],
     ],
   },
   F: {
     name: '진상구', age: 33, job: '폐허 탐험 유튜버', color: '#f4a261',
     pub: '구독자 3만 명의 폐허 탐험 유튜버. 표를 사서 들어왔다고 말한다.',
-    secret: has => '당신은 범인이 아닙니다. 20:30에 무단 촬영하다 사장에게 쫓겨났지만, ' + (has('E') ? '21:50에 팬인 도은비가 뒷문을 열어 줘서' : '21:50에 담을 넘어') + ' 다시 들어와 회전목마 지붕 위에서 촬영했습니다. 22:14에 기계실 쪽으로 가는 검은 코트 실루엣을 찍었습니다. 사장에게 쫓겨날 때 "두고 보자"고 소리친 걸 여러 명이 들었습니다.',
+    rumor: '저녁에 사장에게 쫓겨나면서 "두고 보자!"고 소리쳤다는 소문이 있다.',
+    who: '문 닫는 곳을 찍으러 다니는 유튜버',
+    motive: '저녁에 몰래 찍다가 사장에게 멱살을 잡혀 쫓겨났고, 카메라도 망가졌다. 사장은 고소하겠다고 했다.',
+    secret: has => '당신은 범인이 아닙니다. 쫓겨난 뒤 ' + (has('E') ? '팬인 도은비가 뒷문을 열어 줘서' : '담을 넘어') + ' 다시 몰래 들어와 회전목마 지붕 위에서 촬영했습니다. 22:14에 기계실 쪽으로 가는 검은 코트를 입은 사람을 찍었습니다.',
     truth: has => [
-      ['20:30', '무단 촬영하다 사장에게 걸려 쫓겨남. "두고 보자!"'],
+      ['20:30', '몰래 찍다 사장에게 걸려 쫓겨남. "두고 보자!"'],
       ['21:50', has('E') ? '도은비가 열어 준 뒷문으로 다시 들어와 회전목마 지붕으로' : '담을 넘어 다시 들어와 회전목마 지붕으로'],
-      ['22:14', '기계실 쪽 검은 코트 실루엣 촬영'],
-      ['22:16', '어둠 속 금빛 반짝임 촬영. "이거 대박인데?"'],
+      ['22:14', '기계실 쪽으로 가는 검은 코트 입은 사람 촬영'],
+      ['22:16', '어둠 속에서 반짝이는 금빛 가루 촬영'],
       ['22:40', '지붕에서 내려와 숨어 있음'],
     ],
     claim: [
-      ['입장', '"21시쯤 정식으로 표 사서 들어왔다"'],
+      ['입장', '"21시쯤 표 사서 정식으로 들어왔다"'],
       ['22:00~22:40', '광장 벤치에서 야경 촬영'],
       ['사장', '"오늘 처음 봤다. 쫓겨난 적 없다"'],
     ],
-    tips: '당신의 영상은 결정적이지만, 공개하면 무단 침입과 거짓말이 들통납니다. 그리고 당신은 사장에게 원한이 있어 보입니다. 영상 공개 타이밍을 노리세요.',
-    mission: '범인이 잡히고, 무단 침입이 끝까지 드러나지 않으면 승리.',
+    tips: '당신의 영상은 결정적인 증거예요. 하지만 공개하면 몰래 들어온 것과 거짓말이 들통납니다. 그리고 당신은 사장에게 원한이 있어 보여요. 영상을 언제 꺼낼지 노리세요.',
+    mission: '범인이 잡히고, 몰래 들어온 게 안 들키면 승리.',
+    defend: ['저는 표 사서 들어왔어요.', '광장 벤치에서 야경만 찍었어요.', '쫓겨난 적 없다니까요?', '제 영상 보면 다 나와요. 아마도요.'],
     rel: {
-      A: '작년에 조롱 영상을 올렸던 그 마술사. 오늘 당신을 보자 표정이 굳었다.',
-      B: '20:30에 당신이 쫓겨나는 걸 본 매표소 직원. 들키면 곤란하다.',
-      C: '지난달 회전목마 지붕에서 당신을 끌어내린 정비 기사.',
-      D: '인터뷰하자고 DM을 보냈는데 읽고 무시한 개발회사 과장.',
-      E: '당신의 열성 구독자. 오늘 몰래 뒷문을 열어 준 고마운 사람.',
+      A: '작년에 비웃는 영상을 올렸던 그 마술사. 오늘 나를 보자 표정이 굳었다.',
+      B: '20:30에 내가 쫓겨나는 걸 본 매표소 직원. 들키면 곤란하다.',
+      C: '지난달 회전목마 지붕에서 나를 끌어내린 정비 기사.',
+      D: '인터뷰하자고 연락했는데 무시한 개발회사 과장.',
+      E: '열성 구독자. 오늘 몰래 뒷문을 열어 준 고마운 사람.',
     },
     quiz: [
-      ['어떻게 들어왔다고 말하나?', ['21시쯤 정식으로 표 사서', '직원 초대로', '공사 관계자로'], 0],
-      ['22:00~22:40에 어디 있었다고 말하나?', ['광장 벤치에서 야경 촬영', '회전목마 지붕 위', '주차장'], 0],
-      ['22:14에 실제로 찍힌 것은?', ['기계실 쪽 검은 코트 실루엣', '토끼 인형탈', '하이힐 신은 여자'], 0],
+      ['어떻게 들어왔다고 말하나요?', ['21시쯤 표 사서 정식으로', '직원 초대로', '공사 관계자로'], 0],
+      ['22:00~22:40에 어디 있었다고 말하나요?', ['광장 벤치에서 야경 촬영', '회전목마 지붕 위', '주차장'], 0],
+      ['22:14에 진짜로 찍힌 것은?', ['기계실 쪽으로 가는 검은 코트', '토끼 인형탈', '하이힐 신은 여자'], 0],
     ],
   },
 };
 const ROLE_ORDER = ['A', 'B', 'C', 'D', 'E', 'F'];
 
 const LOCS = [
-  { id: 'm', name: '대관람차 기계실' },
-  { id: 't', name: '마술쇼 텐트' },
-  { id: 'b', name: '매표소' },
-  { id: 'o', name: '사장실' },
-  { id: 'l', name: '휴게실·뒷마당' },
+  { id: 'm', name: '대관람차 기계실', desc: '시신이 발견된 곳. 기계 소리가 웅웅거린다.' },
+  { id: 't', name: '마술쇼 텐트', desc: '무대 뒤 대기실. 화장대와 소품 상자.' },
+  { id: 'b', name: '매표소', desc: '작은 창구. 창밖으로 기계실 입구가 보인다.' },
+  { id: 'o', name: '사장실', desc: '사무동 2층. 서류가 가득하다.' },
+  { id: 'l', name: '휴게실·뒷마당', desc: '직원 휴게실과 뒷문. 밖은 진흙탕.' },
 ];
 
-/* r: 등장 라운드 · k: 결정적 단서 · no: 그 인물이 없으면 alt로 바뀜 */
+/* 시신 조사 (누구나 볼 수 있음) */
+const BODY = {
+  items: [
+    { id: 'autopsy', ico: 'paper', t: '검시 메모', x: '뒷머리를 무거운 쇠붙이로 한 번 세게 맞았다. 거의 바로 숨졌다. 싸운 흔적이 별로 없다. <b>아는 사람이라 등을 보였던 것 같다.</b>' },
+    { id: 'watch', ico: 'watch', t: '깨진 손목시계', x: '쓰러질 때 바닥에 부딪혀 깨졌다. 시곗바늘이 <b>22:12</b>에 멈춰 있다.' },
+    { id: 'pocket', ico: 'key', t: '바지 주머니', x: '기계실 열쇠, 담배, 그리고 구겨진 메모: "류 씨 아들 조심. 서류 치울 것."' },
+    { id: 'phone', ico: 'phone', t: '사장의 휴대폰', phone: true, x: '잠금이 안 걸려 있다. 오늘 주고받은 메시지가 남아 있다.' },
+  ],
+  /* 휴대폰 대화: 인물이 있을 때만 보인다 */
+  chats: [
+    { r: 'C', time: '21:50', msgs: [['me', '기계실로 와. 관람차 내일 아침까지 돌린다.'], ['them', '안 됩니다. 저거 돌리다 사람 다쳐요.'], ['me', '시키는 대로 해. 월급 받고 싶으면.']] },
+    { r: 'D', time: '22:02', msgs: [['me', '2억 더 안 주면 계약 없던 걸로 하지.'], ['them', '그건 계약서에 없는 돈이잖아요.'], ['them', '22:30에 기계실에서 직접 얘기해요.'], ['them', '(부재중 전화 22:02)']] },
+    { r: 'B', time: '19:00', msgs: [['them', '사장님 밀린 월급 언제 주세요? 6개월째예요.'], ['me', '철거 끝나면 생각해 보지.'], ['them', '진짜 너무하세요.']] },
+    { r: 'A', time: '16:30', msgs: [['them', '사장님, 오늘 꼭 드릴 말씀이 있습니다. 아버지 일로요.'], ['me', '바쁘다. 공연이나 잘해.']] },
+    { r: 'E', time: '어제', msgs: [['them', '삼촌, 유언장 바꿨다는 거 진짜예요?'], ['me', '너한텐 한 푼도 없다. 기부할 거다.'], ['them', '어떻게 그래요…']] },
+    { r: 'F', time: '20:35', msgs: [['them', '카메라 망가뜨린 거 물어내세요.'], ['me', '또 오면 경찰 부르고 고소한다.'], ['them', '두고 보세요.']] },
+  ],
+};
+
+/* 단서(물건). r: 등장 라운드 · k: 결정적 · who: 관련 인물 · no: 그 인물이 없으면 alt로 바뀜
+   x,y: 방 그림 안 위치(800x450) */
 const CLUES = [
-  { id: 'm1', loc: 'm', r: 1, t: '흉기: 대형 스패너', x: '피해자 옆에 떨어진 40cm 스패너. 피가 묻었지만 손잡이만 깨끗하게 닦여 있다. 손잡이에 "강T" 각인.' },
-  { id: 'm2', loc: 'm', r: 1, k: 1, t: '금색 반짝이 가루', x: '차단기 패널 아래 바닥에 금색 반짝이 가루가 흩어져 있다. 기름때투성이 기계실에 어울리지 않는다.' },
-  { id: 'm3', loc: 'm', r: 1, t: '내려간 메인 차단기', x: '유원지 전체 메인 차단기가 이 방에 있다. 22:15에 누군가 직접 내렸고 22:20 자동 복구됐다. 위치를 아는 사람은 몇 안 된다. 레버에 하얀 실크 섬유 한 올.' },
-  { id: 'm4', loc: 'm', r: 2, k: 1, t: '피해자 손 안의 종잇조각', x: '피해자가 꽉 쥔 찢어진 서류 귀퉁이. "…공동 대표 류봉…"까지만 읽힌다.' },
-  { id: 'm5', loc: 'm', r: 2, t: '문틈의 메모', x: '기계실 문틈에 끼워진 메모. "22:30 기계실에서. 계약 얘기 마무리해요 - S"' },
+  { id: 'm1', loc: 'm', r: 1, x0: 520, y0: 300, ico: 'wrench', who: ['C'], t: '피 묻은 스패너', x: '시신 옆에 떨어져 있던 큰 스패너. 피가 묻어 있는데, <b>손잡이만 깨끗하게 닦여 있다.</b> 손잡이에 "강T"라고 새겨져 있다.' },
+  { id: 'm2', loc: 'm', r: 1, x0: 140, y0: 360, ico: 'sparkle', k: 1, who: ['A'], t: '바닥의 반짝이 가루', x: '전기 스위치 아래 바닥에 <b>금색 반짝이 가루</b>가 떨어져 있다. 기름때투성이 기계실에 어울리지 않는다.' },
+  { id: 'm3', loc: 'm', r: 1, x0: 130, y0: 170, ico: 'switch', who: ['A', 'C'], t: '전체 전기 스위치', x: '유원지 전체 전기를 끄는 스위치. 22:15에 누군가 <b>손으로 내렸다.</b> 위치를 아는 사람은 몇 명 안 된다. 손잡이에 하얀 실크 실 한 올.' },
+  { id: 'm4', loc: 'm', r: 2, x0: 380, y0: 250, ico: 'paper', k: 1, who: ['A'], t: '작업대 밑 찢어진 종이', x: '작업대 밑에 떨어진 찢어진 서류 조각. "…공동 대표 류봉…"까지만 읽힌다.' },
+  { id: 'm5', loc: 'm', r: 2, x0: 690, y0: 200, ico: 'note', who: ['D'], t: '문틈에 낀 쪽지', x: '기계실 문틈에 끼워진 쪽지. "22:30 기계실에서. 계약 얘기 마무리해요. - S"' },
 
-  { id: 't1', loc: 't', r: 1, t: '공연 순서표', x: '1부 21:30~22:00, 휴식 22:00~22:25, 2부 22:25~. 휴식 칸에 "마술사: 대기실에서 소품 준비".' },
-  { id: 't2', loc: 't', r: 1, t: '무대용 반짝이 통', x: '반쯤 빈 금색 반짝이 통. 라벨: "미스터 류 공연 전용 · 코트 안감에 뿌려 쓸 것".' },
-  { id: 't3', loc: 't', r: 1, t: '관객의 증언', x: '맨 앞줄 관객: "2부가 5분 늦게 시작했어요. 마술사가 엄청 숨이 차 보였고 코트 소매를 자꾸 감췄어요."' },
-  { id: 't4', loc: 't', r: 2, k: 1, t: '얼룩진 실크 손수건', x: '대기실 쓰레기통 바닥에서 나온 하얀 실크 손수건. 검붉은 얼룩과 검은 기계 기름으로 범벅이다.' },
-  { id: 't5', loc: 't', r: 2, t: '빛바랜 개장식 사진', x: '1988년 별빛랜드 개장식 사진. 도만석 옆에 류지환과 꼭 닮은 남자. 뒷면: "공동 창업자 류봉식과 함께".' },
+  { id: 't1', loc: 't', r: 1, x0: 620, y0: 130, ico: 'schedule', who: ['A'], t: '공연 시간표', x: '1부 21:30~22:00, <b>쉬는 시간 22:00~22:25</b>, 2부 22:25~. 쉬는 시간 칸에 "마술사: 대기실에서 준비".' },
+  { id: 't2', loc: 't', r: 1, x0: 300, y0: 230, ico: 'jar', who: ['A'], t: '반짝이 가루 통', x: '반쯤 빈 금색 반짝이 통. 라벨: "<b>마술사 코트 안감 전용</b>. 공연 때만 사용".' },
+  { id: 't3', loc: 't', r: 1, x0: 470, y0: 210, ico: 'book', who: ['D'], t: '텐트 방명록', x: '22:05에 쓴 글. "오세라 - 공연 잘 봤어요. 그런데 <b>기계실은 어디예요?</b>"' },
+  { id: 't4', loc: 't', r: 2, x0: 160, y0: 340, ico: 'cloth', k: 1, who: ['A'], t: '쓰레기통 속 실크 손수건', x: '대기실 쓰레기통 맨 밑에서 나온 하얀 실크 손수건. <b>피 얼룩과 검은 기계 기름</b>으로 범벅이다.' },
+  { id: 't5', loc: 't', r: 2, x0: 560, y0: 300, ico: 'person', who: ['A'], t: '맨 앞줄 관객의 쪽지', x: '"2부가 5분 늦게 시작했어요. 마술사가 <b>숨이 엄청 차 보였고</b>, 코트 소매를 자꾸 숨겼어요."' },
 
-  { id: 'b1', loc: 'b', r: 1, t: '텅 빈 금고', x: '매표소 금고가 비어 있다. 오늘 매출 약 300만 원이 사라졌다. 억지로 연 흔적은 없다. 비밀번호를 아는 사람의 짓.' },
-  { id: 'b2', loc: 'b', r: 1, t: '매표소 근무일지', x: '"22:00~22:30 한유리 정산." 아래에 급한 글씨로 "22:16 정전, 포스기 꺼짐".' },
-  { id: 'b3', loc: 'b', r: 1, no: 'E', t: '분실물 상자', x: '찢어진 토끼 인형탈의 한쪽 귀가 들어 있다. 오늘 밤 누군가 몰래 넣었다.',
-    alt: { t: '매표소 CCTV', x: '22:15 정전으로 녹화 중단. 22:20 재개된 화면에서 금고 문이 살짝 열려 있다. 그 전엔 닫혀 있었다.' } },
-  { id: 'b4', loc: 'b', r: 2, t: '체불 임금 내역', x: '직원 전원 6개월치 월급이 밀려 있다. 한유리 미지급액 420만 원, 강태오 미지급액 1,100만 원.' },
-  { id: 'b5', loc: 'b', r: 2, k: 1, t: '근무일지 뒷장', x: '매표소 창으로 기계실 입구가 보인다. 뒷장 메모: "22:10쯤 검은 롱코트 입은 사람이 기계실 쪽으로. 공연팀인가?"' },
+  { id: 'b1', loc: 'b', r: 1, x0: 160, y0: 300, ico: 'safe', who: ['B'], t: '텅 빈 금고', x: '매표소 금고가 비었다. 오늘 번 돈 300만 원이 사라졌다. 억지로 연 흔적은 없다. <b>비밀번호를 아는 사람</b>의 짓.' },
+  { id: 'b2', loc: 'b', r: 1, x0: 420, y0: 240, ico: 'book', who: ['B'], t: '매표소 업무 일지', x: '"22:00~22:30 한유리 계산." 아래에 급한 글씨로 "22:16 정전, 계산기 꺼짐".' },
+  { id: 'b3', loc: 'b', r: 1, x0: 640, y0: 320, ico: 'box', no: 'E', who: ['E'], t: '분실물 상자', x: '<b>찢어진 토끼 인형탈 귀</b> 한쪽이 들어 있다. 오늘 밤 누가 몰래 넣었다.',
+    alt: { ico: 'camera', who: ['B'], t: '매표소 CCTV', x: '22:15 정전으로 녹화가 멈췄다. 22:20 다시 켜진 화면에선 <b>금고 문이 살짝 열려 있다.</b> 그 전엔 닫혀 있었다.' } },
+  { id: 'b4', loc: 'b', r: 2, x0: 300, y0: 160, ico: 'money', who: ['B', 'C'], t: '밀린 월급 장부', x: '직원 모두 6개월치 월급을 못 받았다. 한유리 420만 원, 강태오 1,100만 원.' },
+  { id: 'b5', loc: 'b', r: 2, x0: 540, y0: 200, ico: 'note', k: 1, who: ['A', 'B'], t: '업무 일지 뒷장', x: '매표소 창으로 기계실 입구가 보인다. 뒷장 메모: "<b>22:10쯤 검은 긴 코트 입은 사람이 기계실 쪽으로.</b> 공연팀인가?"' },
 
-  { id: 'o1', loc: 'o', r: 1, t: '토지 매각 계약서', x: '내일 잔금 30억. 매수: 한빛개발(담당 오세라). 특약: "토지 지분에 분쟁이 생기면 계약은 무효로 한다."' },
-  { id: 'o2', loc: 'o', r: 1, no: 'E', t: '새 유언장 초안', x: '어제 날짜. 조카 도은비에게 주기로 한 상속분을 "전액 사회 환원"으로 고쳤다.',
-    alt: { t: '사장의 수첩', x: '오늘 날짜 메모: "류 씨 건, 내일 잔금만 넘기면 끝. 오세라한테 2억 더 받을 것."' } },
-  { id: 'o3', loc: 'o', r: 1, t: '사장 휴대폰 통화 기록', x: '21:50 발신 → 강태오. 22:02 부재중 ← 오세라. 그 뒤로 기록 없음.' },
-  { id: 'o4', loc: 'o', r: 2, k: 1, t: '지분 양도서 원본', x: '1999년 류봉식 지분 50%를 도만석에게 넘긴다는 서류. 서명 필체가 다른 서류의 류봉식 서명과 전혀 다르다. 오늘 오후 누군가 복사기로 복사한 흔적이 남아 있다.' },
-  { id: 'o5', loc: 'o', r: 2, no: 'E', t: '헤집어진 서랍', x: '누군가 정전 무렵 급하게 서랍을 뒤졌다. 손잡이에 하얀 토끼털 뭉치가 걸려 있다.',
-    alt: { t: '복사기 기록', x: '사무동 복사기 사용 기록: 오늘 16:02, 2장. 복사기 위에 금색 반짝이 몇 알.' } },
+  { id: 'o1', loc: 'o', r: 1, x0: 400, y0: 260, ico: 'contract', who: ['D', 'A'], t: '땅 매매 계약서', x: '내일 잔금 30억. 사는 쪽: 개발회사(담당 오세라). 특별 조항: "<b>땅 주인이 따로 있다는 다툼이 생기면 계약은 무효.</b>"' },
+  { id: 'o2', loc: 'o', r: 1, x0: 620, y0: 290, ico: 'paper', no: 'E', who: ['E'], t: '새 유언장', x: '어제 날짜. 조카 도은비에게 주기로 한 재산을 "<b>전부 기부</b>"로 고쳤다.',
+    alt: { ico: 'book', who: ['A', 'D'], t: '사장의 수첩', x: '오늘 메모: "류 씨 건, 내일 잔금만 받으면 끝. 오세라한테 <b>2억 더</b> 받을 것."' } },
+  { id: 'o3', loc: 'o', r: 1, x0: 160, y0: 120, ico: 'photo', who: ['A', 'C'], t: '벽에 걸린 개장식 사진', x: '1988년 개장식 사진. 사장 옆에 <b>류지환과 꼭 닮은 남자</b>와 젊은 강태오가 서 있다. 뒷면: "공동 창업자 류봉식과 함께".' },
+  { id: 'o4', loc: 'o', r: 2, x0: 250, y0: 300, ico: 'contract', k: 1, who: ['A'], t: '지분 넘김 서류', x: '1999년 "류봉식의 몫 절반을 도만석에게 넘긴다"는 서류. <b>서명 글씨가 다른 서류의 류봉식 서명과 전혀 다르다.</b> 가짜로 보인다. 오늘 오후 누가 복사한 흔적.' },
+  { id: 'o5', loc: 'o', r: 2, x0: 620, y0: 180, ico: 'drawer', no: 'E', who: ['E'], t: '헤집어진 서랍', x: '누군가 정전 무렵 급하게 서랍을 뒤졌다. 손잡이에 <b>하얀 토끼털</b>이 걸려 있다.',
+    alt: { ico: 'paper', who: ['A'], t: '복사기 기록', x: '사무동 복사기 기록: 오늘 16:02, 2장. 복사기 위에 <b>금색 반짝이</b> 몇 알.' } },
 
-  { id: 'l1', loc: 'l', r: 1, t: '정비 무전 녹음', x: '22:03 강태오: "그 고물 대관람차 내일까지 돌리면 사람 죽어요! 난 빠집니다!" 22:05 무전 종료.' },
-  { id: 'l2', loc: 'l', r: 1, no: 'F', t: '회전목마 지붕 위 흔적', x: '회전목마 지붕에 운동화 발자국과 셀카봉 받침 자국. 누군가 오늘 밤 올라가 있었다.',
-    alt: { t: '휴게실 화이트보드', x: '"고별 공연 2부 22:25 정시! 류 선생 늦지 말 것" 옆에 누군가 빨간 펜으로 "5분 지연"이라고 적어 놓았다.' } },
-  { id: 'l3', loc: 'l', r: 1, t: '하이힐 자국', x: '기계실 뒤 진흙에 하이힐 굽 자국. 22:20 이후 비가 그친 뒤 찍혔다. 출구 쪽으로 급히 뛴 방향이다.' },
-  { id: 'l4', loc: 'l', r: 2, k: 1, no: 'F', t: '유튜버 카메라 영상', x: '회전목마 지붕에서 찍힌 22:14 촬영분: 긴 검은 코트 실루엣이 기계실 차단기 쪽으로. 22:15 화면 깜깜. 22:16 어둠 속에 금빛 가루가 반짝이며 날린다.',
-    alt: { t: '주차장 블랙박스', x: '오세라 차 블랙박스. 22:14 기계실 쪽으로 가는 긴 검은 코트 실루엣. 22:16 어둠 속 금빛 반짝임. 22:28 운전석 문이 열리고 오세라가 기계실 쪽으로 걸어간다.' } },
-  { id: 'l5', loc: 'l', r: 2, t: '강태오의 공구함', x: '스패너 자리만 비어 있다. 뚜껑 안쪽 메모: "스패너 기계실 작업대에 두고 옴 22:05". 작업 장갑은 그대로 있다.' },
+  { id: 'l1', loc: 'l', r: 1, x0: 200, y0: 250, ico: 'radio', who: ['C'], t: '정비 무전기', x: '22:03 녹음: 강태오 "그 고물 관람차 내일까지 돌리면 <b>사람 죽어요!</b> 난 빠집니다!" 22:05 무전 끝.' },
+  { id: 'l2', loc: 'l', r: 1, x0: 640, y0: 110, ico: 'foot', no: 'F', who: ['F'], t: '회전목마 지붕 위 발자국', x: '회전목마 지붕 위에 운동화 발자국과 셀카봉 자국. 누군가 <b>오늘 밤 지붕에 올라가 있었다.</b>',
+    alt: { ico: 'board', who: ['A'], t: '휴게실 칠판', x: '"마지막 공연 2부 22:25 정시! 늦지 말 것" 옆에 누가 빨간 펜으로 "<b>5분 늦음</b>"이라고 써 놓았다.' } },
+  { id: 'l3', loc: 'l', r: 1, x0: 560, y0: 360, ico: 'shoe', who: ['D'], t: '진흙 위 하이힐 자국', x: '기계실 뒤 진흙에 <b>하이힐 자국</b>. 22:20 비가 그친 뒤 찍혔다. 출구 쪽으로 뛰어간 방향이다.' },
+  { id: 'l4', loc: 'l', r: 2, x0: 430, y0: 180, ico: 'camera', k: 1, no: 'F', who: ['F', 'A'], t: '떨어진 카메라 메모리', x: '회전목마 아래 떨어진 메모리 카드. 22:14 영상: <b>검은 긴 코트를 입은 사람</b>이 기계실 쪽으로. 22:15 화면 깜깜. 22:16 어둠 속에 <b>금빛 가루가 반짝인다.</b>',
+    alt: { ico: 'camera', who: ['D', 'A'], t: '주차장 블랙박스', x: '오세라 차 블랙박스. 22:14 <b>검은 긴 코트를 입은 사람</b>이 기계실 쪽으로. 22:16 어둠 속 금빛 반짝임. 22:28 오세라가 차에서 내려 기계실 쪽으로 걸어간다.' } },
+  { id: 'l5', loc: 'l', r: 2, x0: 320, y0: 330, ico: 'toolbox', who: ['C'], t: '강태오의 공구함', x: '스패너 자리만 비어 있다. 뚜껑 안쪽 메모: "<b>스패너, 기계실 작업대에 두고 옴 22:05</b>". 작업 장갑은 그대로 있다.' },
 ];
 
-const TRUTH = [
-  ['16:00', '류지환이 사장실에서 아버지 지분을 빼앗은 위조 서류를 발견하고 복사한다.'],
-  ['22:00', '강태오가 기계실에서 사장과 다투고 22:05 스패너를 두고 나간다.'],
-  ['22:08', '공연 휴식 중이던 류지환이 서류를 들고 기계실로 간다.'],
-  ['22:10', '매표소의 한유리가 기계실로 가는 검은 롱코트를 본다.'],
-  ['22:12', '사장이 비웃자 류지환이 스패너로 내리친다. 실크 손수건으로 손잡이를 닦는다.'],
-  [has => has('F') ? ['22:14', '회전목마 지붕의 진상구 카메라에 검은 코트 실루엣이 찍힌다.'] : ['22:14', '주차장 오세라의 블랙박스에 검은 코트 실루엣이 찍힌다.']],
-  ['22:15', '류지환이 메인 차단기를 내린다. 코트 안감의 반짝이 가루가 흩날린다.'],
-  [has => has('E') ? ['22:16', '정전 틈에 한유리는 금고를, 도은비는 사장실 서랍을 턴다.'] : ['22:16', '정전 틈에 한유리가 금고를 턴다.']],
-  ['22:25', '류지환은 숨을 헐떡이며 5분 늦게 2부 공연을 시작한다.'],
-  ['22:30', '약속 장소에 온 오세라가 시신을 발견하고 신고 없이 도망친다.'],
+/* 마지막 전말 드라마 */
+const ENDING = [
+  { bg: 'office', who: ['A'], time: '16:00', place: '사장실', cap: '류지환은 사장실 서랍에서 서류 한 장을 발견했다.', say: [['A', '아버지 서명이… 아니야. 이건 가짜야.']] },
+  { bg: 'machine', who: ['C', 'V'], time: '22:00', place: '기계실', cap: '강태오와 사장의 말다툼.', say: [['C', '이 고물 내일까지 돌리면 사람 죽어요!'], ['V', '월급 받고 싶으면 시키는 대로 해!'], ['C', '…난 빠집니다.']] },
+  { bg: 'machine', who: ['V'], time: '22:05', place: '기계실', cap: '강태오는 스패너를 작업대에 던져 두고 나갔다. 사장은 멀쩡했다.' },
+  { bg: 'machine', who: ['A', 'V'], time: '22:08', place: '기계실', cap: '공연 쉬는 시간. 류지환이 기계실 문을 열었다.', say: [['A', '이 서류, 우리 아버지 서명 가짜죠?'], ['V', '증거 있어? 내일이면 땅은 팔려. 늦었어.']] },
+  { bg: 'booth', who: ['B'], need: 'B', time: '22:10', place: '매표소', cap: '창밖으로 검은 코트가 기계실 쪽으로 지나갔다.', say: [['B', '공연팀인가…?']] },
+  { bg: 'red', who: ['A'], time: '22:12', place: '기계실', cap: '등을 돌린 사장. 류지환은 작업대 위 스패너를 집어 들었다. 시계가 22:12에 멈췄다.' },
+  { bg: 'machine', who: ['A'], time: '22:13', place: '기계실', cap: '실크 손수건으로 스패너 손잡이를 닦았다.' },
+  { bg: has => has('F') ? 'roof' : 'lot', who: has => has('F') ? ['F'] : ['D'], time: '22:14', place: has => has('F') ? '회전목마 지붕' : '주차장', cap: has => has('F') ? '지붕 위 진상구의 카메라에 검은 코트가 찍혔다.' : '오세라 차의 블랙박스에 검은 코트가 찍혔다.' },
+  { bg: 'dark', who: ['A'], time: '22:15', place: '기계실', cap: '류지환이 전기 스위치를 내렸다. 유원지 전체가 깜깜해졌다. 코트에서 반짝이 가루가 흩날렸다.' },
+  { bg: 'dark', who: has => has('E') ? ['B', 'E'] : ['B'], time: '22:16', place: '어둠 속', cap: has => has('E') ? '그 어둠을 틈타 한유리는 금고를, 도은비는 사장실 서랍을 열었다.' : '그 어둠을 틈타 한유리는 금고를 열었다.' },
+  { bg: 'tent', who: ['A'], time: '22:25', place: '마술쇼 텐트', cap: '5분 늦게 시작한 2부 공연. 손수건은 대기실 쓰레기통 밑에.', say: [['A', '늦어서 죄송합니다. 비둘기가 도망가서요.']] },
+  { bg: 'machine', body: 1, who: ['D'], time: '22:30', place: '기계실', cap: '약속 장소에 온 오세라는 시신을 보고, 신고하지 않고 도망쳤다.', say: [['D', '안 돼… 나랑은 상관없어.']] },
+  { bg: 'cast', who: ['A'], time: '23:00', place: '별빛랜드', cap: '마지막 영업일 밤. 범인은 아버지의 이름을 되찾고 싶었던 마술사, 류지환이었다.' },
 ];
 
 </script>
 <script>
+/* =====================================================================
+   그림: 방 배경, 물건 아이콘, 인물 실루엣 (모두 SVG, 800x450 기준)
+   ===================================================================== */
+const ART = (() => {
+  const floor = (c1, c2) => `<rect y="330" width="800" height="120" fill="${c1}"/><path d="M0 330 H800" stroke="${c2}" stroke-width="3"/>`;
+  const BG = {
+    machine: () => `<rect width="800" height="450" fill="#22182c"/>
+      <g opacity=".35" stroke="#7c6a8e" stroke-width="10" fill="none"><circle cx="300" cy="110" r="60"/><circle cx="430" cy="80" r="38"/><circle cx="520" cy="140" r="48"/></g>
+      <g fill="#3a2c48"><circle cx="300" cy="110" r="22"/><circle cx="430" cy="80" r="14"/><circle cx="520" cy="140" r="18"/></g>
+      ${floor('#1a1220', '#3a2c48')}
+      <rect x="85" y="110" width="95" height="130" rx="6" fill="#3d3350" stroke="#8a7aa0" stroke-width="3"/><rect x="118" y="135" width="28" height="60" rx="4" fill="#ffd166"/><rect x="113" y="185" width="38" height="14" fill="#c6463a"/>
+      <text x="132" y="232" text-anchor="middle" font-size="12" fill="#cfc2dc" font-family="Noto Sans KR" font-weight="700">전체 전기</text>
+      <rect x="300" y="250" width="260" height="20" fill="#5a4a3a"/><rect x="315" y="270" width="14" height="70" fill="#4a3a2c"/><rect x="530" y="270" width="14" height="70" fill="#4a3a2c"/>
+      <rect x="660" y="110" width="90" height="225" fill="#2e2438" stroke="#5c4c70" stroke-width="4"/><circle cx="672" cy="225" r="5" fill="#ffd166"/>
+      <rect x="0" y="0" width="800" height="450" fill="url(#vig)"/>`,
+    tent: () => `<rect width="800" height="450" fill="#3a0f1c"/>
+      ${Array.from({ length: 10 }, (_, i) => `<path d="M${i * 80} 0 h40 l-10 330 h-20z" fill="#d6404a" opacity=".55"/>`).join('')}
+      ${floor('#24101a', '#5a2030')}
+      <rect x="540" y="90" width="170" height="120" rx="8" fill="#e9dcc9" opacity=".2" stroke="#ffd166" stroke-width="4"/>
+      ${Array.from({ length: 6 }, (_, i) => `<circle cx="${552 + i * 30}" cy="84" r="5" fill="#ffd166"/>`).join('')}
+      <rect x="520" y="210" width="210" height="18" fill="#6b3a2a"/><rect x="530" y="228" width="12" height="105" fill="#4a2a1e"/><rect x="708" y="228" width="12" height="105" fill="#4a2a1e"/>
+      <rect x="240" y="250" width="150" height="85" rx="6" fill="#5a3020" stroke="#c08a3e" stroke-width="3"/>
+      <path d="M120 300 h80 l-8 75 h-64z" fill="#4c4652"/><path d="M114 300 h92" stroke="#77707e" stroke-width="6"/>
+      <path d="M420 120 q30 -40 60 0 v140 h-60z" fill="#111"/><rect x="410" y="110" width="80" height="12" fill="#111"/>
+      <rect x="0" y="0" width="800" height="450" fill="url(#vig)"/>`,
+    booth: () => `<rect width="800" height="450" fill="#1f3a36"/>
+      <rect x="380" y="60" width="300" height="150" fill="#130a1d" stroke="#8ff0d0" stroke-width="6"/>
+      <g opacity=".7"><circle cx="560" cy="150" r="60" fill="none" stroke="#8e6aa5" stroke-width="3"/><path d="M560 150 L530 215 M560 150 L590 215" stroke="#8e6aa5" stroke-width="3"/></g>
+      <rect x="600" y="180" width="24" height="26" fill="#3d3350"/>
+      ${floor('#16302c', '#2f5a52')}
+      <rect x="250" y="230" width="500" height="30" fill="#b98b55"/>
+      <rect x="100" y="250" width="130" height="110" rx="6" fill="#5b6270" stroke="#9aa3b3" stroke-width="4"/><circle cx="165" cy="305" r="18" fill="none" stroke="#cfd5df" stroke-width="5"/>
+      <rect x="230" y="110" width="140" height="10" fill="#b98b55"/><rect x="250" y="80" width="40" height="30" fill="#ffd166"/><rect x="300" y="88" width="50" height="22" fill="#e0aaff"/>
+      <rect x="590" y="290" width="110" height="70" fill="#a77a48"/><text x="645" y="332" text-anchor="middle" font-size="13" font-weight="700" fill="#2b1810" font-family="Noto Sans KR">분실물</text>
+      <rect x="0" y="0" width="800" height="450" fill="url(#vig)"/>`,
+    office: () => `<rect width="800" height="450" fill="#2c2238"/>
+      <rect x="110" y="70" width="110" height="90" fill="#c9b48a" stroke="#6b5530" stroke-width="6"/><g fill="#6b5530" opacity=".6"><circle cx="140" cy="105" r="9"/><circle cx="165" cy="100" r="9"/><circle cx="190" cy="105" r="9"/><rect x="130" y="115" width="70" height="30"/></g>
+      <rect x="300" y="50" width="200" height="130" fill="#120a1a" stroke="#4a3c5a" stroke-width="6"/><circle cx="460" cy="90" r="14" fill="#fff6e0"/>
+      ${floor('#1c1424', '#3a2c48')}
+      <rect x="200" y="250" width="360" height="22" fill="#6b4a32"/><rect x="215" y="272" width="80" height="80" fill="#5a3c28"/><rect x="480" y="272" width="16" height="80" fill="#5a3c28"/>
+      <rect x="580" y="140" width="100" height="210" fill="#5d5470" stroke="#8a7aa0" stroke-width="3"/>${[0, 1, 2].map(i => `<rect x="592" y="${155 + i * 65}" width="76" height="52" fill="#4a4260"/><rect x="618" y="${175 + i * 65}" width="24" height="6" fill="#cfc2dc"/>`).join('')}
+      <rect x="380" y="226" width="70" height="24" fill="#e7e3ee"/>
+      <rect x="0" y="0" width="800" height="450" fill="url(#vig)"/>`,
+    lounge: () => `<rect width="800" height="450" fill="#2a2030"/>
+      <rect x="520" y="40" width="230" height="140" fill="#130a1d" stroke="#5c4c70" stroke-width="6"/>
+      <ellipse cx="640" cy="120" rx="80" ry="12" fill="#ffd166" opacity=".9"/><path d="M560 120 L640 75 L720 120Z" fill="#ff5a5f"/>
+      <rect x="60" y="60" width="200" height="110" fill="#e7e3ee" opacity=".85"/><path d="M80 90 h120 M80 115 h150 M80 140 h90" stroke="#555" stroke-width="3"/>
+      ${floor('#1a1420', '#3a2c48')}
+      <rect x="130" y="270" width="200" height="16" fill="#6b4a32"/><rect x="145" y="286" width="12" height="60" fill="#4a3a2c"/><rect x="305" y="286" width="12" height="60" fill="#4a3a2c"/>
+      <rect x="440" y="200" width="100" height="150" fill="#3b2f2a" stroke="#5c4c40" stroke-width="4"/><path d="M450 350 Q560 360 760 400 V450 H430Z" fill="#3a2c1e"/>
+      <rect x="0" y="0" width="800" height="450" fill="url(#vig)"/>`,
+    lot: () => `<rect width="800" height="450" fill="#140c1e"/>
+      <path d="M120 40 v300" stroke="#555" stroke-width="8"/><path d="M90 40 h60" stroke="#555" stroke-width="8"/><path d="M80 50 L160 50 L200 340 L40 340Z" fill="#fff6c0" opacity=".08"/>
+      ${floor('#1d1724', '#3a2c48')}
+      <path d="M300 320 q20 -70 90 -75 h150 q60 5 90 75z" fill="#b8f2a5" opacity=".85"/><rect x="290" y="310" width="350" height="40" rx="12" fill="#8fc97f"/><circle cx="350" cy="352" r="24" fill="#111"/><circle cx="580" cy="352" r="24" fill="#111"/>
+      <rect x="400" y="258" width="120" height="40" fill="#1a2430"/><circle cx="505" cy="270" r="4" fill="#ff5a5f"/>
+      <g opacity=".6"><circle cx="700" cy="140" r="60" fill="none" stroke="#8e6aa5" stroke-width="3"/></g>`,
+    roof: () => `<rect width="800" height="450" fill="#140a22"/>${Array.from({ length: 30 }, (_, i) => `<circle cx="${(i * 97) % 800}" cy="${(i * 41) % 200}" r="1.5" fill="#fff" opacity=".6"/>`).join('')}
+      <path d="M0 450 L0 330 L400 250 L800 330 L800 450Z" fill="#ff5a5f"/><path d="M0 330 L400 250 L800 330" stroke="#ffd166" stroke-width="6" fill="none"/>
+      <g opacity=".7"><circle cx="160" cy="150" r="90" fill="none" stroke="#8e6aa5" stroke-width="4"/><rect x="130" y="230" width="60" height="30" fill="#2b1838"/></g>`,
+    dark: () => `<rect width="800" height="450" fill="#050308"/>${Array.from({ length: 40 }, (_, i) => `<circle class="spk" style="animation-delay:${(i % 10) * .15}s" cx="${(i * 131) % 800}" cy="${(i * 67) % 450}" r="${1 + (i % 3)}" fill="#ffd166"/>`).join('')}`,
+    red: () => `<rect width="800" height="450" fill="#3a0008"/><g transform="translate(250,90) rotate(-35)"><rect x="-8" y="0" width="16" height="150" rx="6" fill="#cfd5df"/><path d="M-26 -10 a26 26 0 1 1 52 0 l-12 0 0 14 -28 0 0 -14z" fill="#cfd5df"/></g><rect width="800" height="450" fill="#ff0020" class="flash" opacity=".25"/>
+      <g transform="translate(560,120)"><circle r="70" fill="#e7e3ee"/><circle r="62" fill="#fff"/><path d="M0 0 L-24 -18 M0 0 L44 -14" stroke="#111" stroke-width="6" stroke-linecap="round"/><path d="M-30 -40 L20 30 M10 -50 L-20 20" stroke="#888" stroke-width="2"/><text y="100" text-anchor="middle" fill="#fff" font-size="26" font-family="Black Han Sans">22:12</text></g>`,
+  };
+  const ROOMBG = { m: 'machine', t: 'tent', b: 'booth', o: 'office', l: 'lounge' };
+  const body = `<g transform="translate(400,385)" fill="none" stroke="#f7f2ff" stroke-width="5" stroke-dasharray="9 6" stroke-linecap="round" opacity=".92">
+    <ellipse cx="-150" cy="40" rx="55" ry="13" fill="#7a0010" stroke="none" opacity=".6"/>
+    <circle cx="-135" cy="0" r="24"/><rect x="-108" y="-24" width="120" height="48" rx="20"/>
+    <path d="M-90 -22 L-50 -62 L-20 -70"/><path d="M-80 24 L-40 56 L-10 60"/>
+    <path d="M12 -14 L80 -34 L120 -26"/><path d="M12 14 L76 36 L112 58"/></g>`;
+  const defs = `<defs><radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".65"/></radialGradient></defs>`;
+  function scene(key, opts = {}){
+    return `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">${defs}${(BG[key] || BG.dark)()}${opts.body ? body : ''}${opts.extra || ''}</svg>`;
+  }
+  /* 인물 실루엣 */
+  function figure(color, label, x, y, s = 1){
+    return `<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="118" rx="44" ry="8" fill="#000" opacity=".4"/>
+      <path d="M-40 118 q0 -70 40 -74 q40 4 40 74z" fill="${color}"/><circle cy="18" r="26" fill="${color}"/>
+      <rect x="${-Math.max(30, label.length * 9)}" y="126" width="${Math.max(60, label.length * 18)}" height="26" rx="8" fill="#000" opacity=".7"/>
+      <text y="145" text-anchor="middle" fill="#fff" font-size="16" font-weight="700" font-family="Noto Sans KR">${label}</text></g>`;
+  }
+  /* 물건 아이콘 (40x40) */
+  const I = {
+    wrench: '<path d="M8 32 L24 16 M24 16 a7 7 0 1 1 6 -10 l-4 4 2 4 4 2 4 -4 a7 7 0 0 1 -10 6" stroke="#cfd5df" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="10" cy="30" r="3" fill="#c6463a"/>',
+    sparkle: '<g fill="#ffd166"><path d="M12 6 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/><path d="M28 18 l1.5 4.5 4.5 1.5 -4.5 1.5 -1.5 4.5 -1.5 -4.5 -4.5 -1.5 4.5 -1.5z"/><circle cx="14" cy="30" r="2"/><circle cx="30" cy="8" r="1.6"/></g>',
+    switch: '<rect x="10" y="4" width="20" height="32" rx="3" fill="#3d3350" stroke="#cfc2dc" stroke-width="2"/><rect x="16" y="9" width="8" height="12" rx="2" fill="#ffd166"/><rect x="14" y="22" width="12" height="4" fill="#c6463a"/>',
+    paper: '<path d="M9 4 h16 l7 7 v25 h-23z" fill="#f0e8dc"/><path d="M13 16 h14 M13 22 h14 M13 28 h9" stroke="#8a7a6a" stroke-width="2"/><path d="M25 4 v7 h7" fill="#d8cdbd"/>',
+    note: '<path d="M7 8 l24 -3 3 26 -24 3z" fill="#ffe28a"/><path d="M12 15 l15 -2 M13 21 l15 -2 M13 27 l10 -1" stroke="#8a6a2a" stroke-width="2"/>',
+    schedule: '<rect x="6" y="6" width="28" height="28" rx="3" fill="#f0e8dc"/><rect x="6" y="6" width="28" height="8" fill="#ff5a5f"/><path d="M11 20 h18 M11 26 h18" stroke="#555" stroke-width="2"/>',
+    jar: '<rect x="11" y="12" width="18" height="24" rx="4" fill="#ffd166" opacity=".85"/><rect x="10" y="7" width="20" height="7" rx="2" fill="#8a7aa0"/><g fill="#fff"><circle cx="16" cy="22" r="1.5"/><circle cx="23" cy="28" r="1.5"/><circle cx="21" cy="19" r="1"/></g>',
+    book: '<path d="M6 8 q7 -3 14 1 q7 -4 14 -1 v25 q-7 -3 -14 1 q-7 -4 -14 -1z" fill="#8ff0d0"/><path d="M20 9 v25" stroke="#1f6b52" stroke-width="2"/>',
+    cloth: '<path d="M6 10 q10 -6 28 0 q-4 10 0 22 q-14 6 -28 0 q4 -12 0 -22z" fill="#fff"/><circle cx="17" cy="20" r="5" fill="#7a0010" opacity=".7"/><path d="M22 26 q5 -2 8 2" stroke="#222" stroke-width="3" fill="none"/>',
+    person: '<circle cx="20" cy="13" r="7" fill="#cfc2dc"/><path d="M7 36 q0 -14 13 -14 q13 0 13 14z" fill="#cfc2dc"/><path d="M27 6 h9 v7 h-5 l-3 3 v-3 h-1z" fill="#ffd166"/>',
+    safe: '<rect x="6" y="6" width="28" height="28" rx="3" fill="#5b6270" stroke="#cfd5df" stroke-width="2"/><circle cx="20" cy="20" r="7" fill="none" stroke="#cfd5df" stroke-width="2.5"/><path d="M20 20 l4 -3" stroke="#cfd5df" stroke-width="2"/>',
+    box: '<path d="M5 14 l15 -7 15 7 v17 l-15 7 -15 -7z" fill="#a77a48"/><path d="M5 14 l15 7 15 -7 M20 21 v17" stroke="#6b4a28" stroke-width="2" fill="none"/><path d="M14 4 q-6 2 -4 9 q6 -1 7 -6z" fill="#fff"/>',
+    camera: '<rect x="5" y="12" width="30" height="20" rx="4" fill="#3d3350" stroke="#cfc2dc" stroke-width="2"/><circle cx="20" cy="22" r="6" fill="#8ff0d0"/><rect x="12" y="8" width="10" height="5" rx="1" fill="#cfc2dc"/><circle cx="30" cy="16" r="1.6" fill="#ff5a5f"/>',
+    money: '<rect x="5" y="10" width="30" height="20" rx="2" fill="#8fc97f"/><circle cx="20" cy="20" r="5" fill="none" stroke="#2f5a2a" stroke-width="2"/><rect x="8" y="14" width="30" height="20" rx="2" fill="#a8e090" opacity=".6"/>',
+    contract: '<path d="M9 4 h22 v32 h-22z" fill="#f0e8dc"/><path d="M13 12 h14 M13 17 h14 M13 22 h10" stroke="#8a7a6a" stroke-width="2"/><path d="M13 30 q4 -5 6 0 q3 4 8 -2" stroke="#2b5bd8" stroke-width="2" fill="none"/>',
+    photo: '<rect x="5" y="8" width="30" height="24" fill="#c9b48a" stroke="#6b5530" stroke-width="3"/><circle cx="15" cy="18" r="3" fill="#6b5530"/><circle cx="25" cy="18" r="3" fill="#6b5530"/><rect x="11" y="22" width="18" height="7" fill="#6b5530"/>',
+    drawer: '<rect x="6" y="8" width="28" height="26" fill="#5d5470" stroke="#cfc2dc" stroke-width="2"/><rect x="10" y="14" width="20" height="8" fill="#4a4260"/><rect x="17" y="17" width="6" height="2" fill="#cfc2dc"/><path d="M28 6 q4 -2 6 2" stroke="#fff" stroke-width="3"/>',
+    radio: '<rect x="10" y="10" width="20" height="26" rx="4" fill="#3d3350" stroke="#7bdff2" stroke-width="2"/><path d="M14 10 v-7" stroke="#7bdff2" stroke-width="3"/><rect x="14" y="15" width="12" height="7" fill="#7bdff2" opacity=".6"/><circle cx="20" cy="29" r="3" fill="#7bdff2"/>',
+    foot: '<g fill="#cfc2dc"><ellipse cx="13" cy="14" rx="5" ry="8"/><ellipse cx="27" cy="26" rx="5" ry="8"/></g>',
+    shoe: '<path d="M5 28 q12 2 16 -6 l8 -12 q4 0 4 4 l-4 18 h-24z" fill="#b8f2a5"/><path d="M29 32 v6" stroke="#b8f2a5" stroke-width="3"/>',
+    toolbox: '<rect x="4" y="14" width="32" height="20" rx="2" fill="#c6463a"/><path d="M13 14 v-5 h14 v5" stroke="#cfd5df" stroke-width="3" fill="none"/><rect x="4" y="21" width="32" height="3" fill="#8a2a22"/>',
+    board: '<rect x="4" y="6" width="32" height="24" fill="#e7e3ee"/><path d="M8 13 h18 M8 19 h12" stroke="#555" stroke-width="2"/><path d="M24 22 h9" stroke="#ff5a5f" stroke-width="3"/><path d="M10 30 v6 M30 30 v6" stroke="#888" stroke-width="2"/>',
+    watch: '<circle cx="20" cy="20" r="11" fill="#e7e3ee" stroke="#cfc2dc" stroke-width="3"/><path d="M20 20 v-7 M20 20 l4 2" stroke="#111" stroke-width="2"/><path d="M13 12 l14 16" stroke="#888" stroke-width="1"/><rect x="16" y="3" width="8" height="6" fill="#6b5530"/><rect x="16" y="31" width="8" height="6" fill="#6b5530"/>',
+    key: '<circle cx="13" cy="20" r="7" fill="none" stroke="#ffd166" stroke-width="4"/><path d="M20 20 h15 M30 20 v6 M35 20 v5" stroke="#ffd166" stroke-width="4"/>',
+    phone: '<rect x="11" y="3" width="18" height="34" rx="4" fill="#222" stroke="#cfc2dc" stroke-width="2"/><rect x="14" y="8" width="12" height="22" fill="#8ff0d0" opacity=".7"/><path d="M14 13 l8 -2 M15 19 h8" stroke="#123" stroke-width="2"/>',
+  };
+  const icon = (k, sz = 40) => `<svg viewBox="0 0 40 40" width="${sz}" height="${sz}" aria-hidden="true">${I[k] || I.paper}</svg>`;
+  return { scene, figure, icon, ROOMBG, BG };
+})();
+
+</script>
+<script>
 {
-/* =========================================================
-   설정: Firebase 웹 앱 설정을 여기에 붙여넣으면 온라인 모드가 된다.
-   비워 두면(null) 같은 브라우저 여러 탭으로 해볼 수 있는 테스트 모드.
-   ========================================================= */
+/* Firebase 웹 앱 설정. null이면 같은 브라우저 여러 탭으로 하는 테스트 모드 */
 const FIREBASE_CONFIG = { databaseURL: 'https://crime-scene-b0410-default-rtdb.asia-southeast1.firebasedatabase.app' };
 
 const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const QS = new URLSearchParams(location.search);
 const ONLINE = !!FIREBASE_CONFIG && !QS.has('local');
-const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-/* ---------- 저장소 (Firebase 또는 로컬 탭 공유) ---------- */
+/* ---------- 저장소 ---------- */
 let BE;
 function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 async function initFirebase(){
@@ -552,7 +774,7 @@ async function initFirebase(){
 function initLocal(){
   const K = 'pz_db', bc = 'BroadcastChannel' in window ? new BroadcastChannel('pz') : null, subs = new Set();
   const read = () => { try { return JSON.parse(localStorage.getItem(K)) || {} } catch { return {} } };
-  const fire = () => subs.forEach(f => f());
+  let q = 0; const fire = () => { if (q) return; q = 1; setTimeout(() => { q = 0; subs.forEach(f => f()); }); };
   const write = d => { localStorage.setItem(K, JSON.stringify(d)); bc && bc.postMessage(1); fire(); };
   bc && (bc.onmessage = fire);
   addEventListener('storage', e => e.key === K && fire());
@@ -570,23 +792,21 @@ function initLocal(){
   };
 }
 
-/* ---------- 나 ---------- */
 const store = { get: k => { try { return localStorage.getItem(k) } catch { return null } }, set: (k, v) => { try { localStorage.setItem(k, v) } catch {} } };
 const ses = { get: k => { try { return sessionStorage.getItem(k) } catch { return null } }, set: (k, v) => { try { sessionStorage.setItem(k, v) } catch {} } };
-/* 탭마다 다른 사람이 될 수 있도록 pid는 탭(session) 단위, 새로고침해도 유지 */
 let PID = ses.get('pz_pid');
 if (!PID) { PID = 'p' + Math.random().toString(36).slice(2, 10); ses.set('pz_pid', PID); }
 
-/* ---------- 게임 규칙 ---------- */
+/* ---------- 규칙 ---------- */
 const PH = {
   lobby: { label: '대기실' },
-  brief: { label: '역할 암기', dur: 150, todo: '<b>내 알리바이</b>를 외우고 <b>암기 테스트</b>를 통과하세요.' },
-  s1: { label: '1차 수색', dur: 150, round: 1, todo: '지도에서 장소를 눌러 <b>단서를 선착순</b>으로 가져가세요!' },
-  d1: { label: '1차 토론', dur: 180, todo: '단서를 공개하고, 수상한 사람을 <b>심문</b>하세요.' },
-  s2: { label: '2차 수색', dur: 120, round: 2, todo: '<b>새 단서</b>가 나타났습니다. 결정적 증거를 먼저 잡으세요!' },
-  d2: { label: '최종 토론', dur: 180, todo: '마지막 기회. <b>숨긴 단서</b>를 꺼낼 때입니다.' },
-  vote: { label: '범인 투표', dur: 60, todo: '범인이라고 생각하는 사람을 <b>지목</b>하세요.' },
-  end: { label: '진실 공개' },
+  brief: { label: '역할 외우기', dur: 270, todo: '<b>내 역할</b> 탭에서 알리바이를 외우고 <b>암기 테스트</b>를 보세요.' },
+  s1: { label: '1차 수색', dur: 240, round: 1, todo: '지도에서 장소를 눌러 <b>이동</b>한 뒤, 방 안의 <b>물건</b>을 먼저 가져가세요.' },
+  d1: { label: '1차 토론', dur: 300, todo: '단서를 공개하고, 사람을 골라 <b>증거로 심문</b>하세요. 칠판도 써 보세요.' },
+  s2: { label: '2차 수색', dur: 210, round: 2, todo: '<b>새 물건</b>이 나타났어요. 결정적 증거를 먼저 잡으세요!' },
+  d2: { label: '최종 토론', dur: 300, todo: '마지막 기회. <b>숨긴 단서</b>를 꺼낼 때입니다.' },
+  vote: { label: '범인 투표', dur: 90, todo: '범인이라고 생각하는 사람을 <b>지목</b>하세요.' },
+  end: { label: '사건의 전말' },
 };
 const SEQ = ['lobby', 'brief', 's1', 'd1', 's2', 'd2', 'vote', 'end'];
 const isSearch = p => p === 's1' || p === 's2';
@@ -595,27 +815,31 @@ const MIN_P = ONLINE ? 4 : 1, MAX_P = 6;
 const perRound = n => n <= 5 ? 3 : 2;
 
 /* ---------- 상태 ---------- */
-let SOLO = false, code = null, room = null, unsub = null, lastPhase = null, tab = 'role', openLoc = null, voteSel = null;
+let SOLO = false, code = null, room = null, unsub = null, lastPhase = null, tab = 'role', view = 'map', openRoom = null, clueFilter = 'pub';
 
 const players = () => Object.entries(room?.players || {}).map(([id, p]) => ({ id, ...p })).sort((a, b) => a.j - b.j);
+const humans = () => players().filter(p => !p.bot);
 const meP = () => room?.players?.[PID];
 const myRole = () => ROLES[meP()?.role];
 const roleOf = pid => ROLES[room?.players?.[pid]?.role];
 const charName = pid => roleOf(pid)?.name || room?.players?.[pid]?.name || '누군가';
-const clueState = id => room?.clues?.[id];
-const curRound = () => PH[room?.phase]?.round || (['brief', 'd1', 'lobby'].includes(room?.phase) || !room ? 1 : 2);
-const myClaimsThisRound = () => Object.values(room?.clues || {}).filter(c => c.by === PID && c.rd === PH[room.phase]?.round).length;
-const hiddenCount = pid => Object.values(room?.clues || {}).filter(c => c.by === pid && !c.pub).length;
 const J = (w, a, b) => { w = String(w); const c = w.charCodeAt(w.length - 1) - 0xAC00; return w + (c >= 0 && c < 11172 && c % 28 ? a : b); };
 const has = r => players().some(p => p.role === r);
 const V = f => typeof f === 'function' ? f(has) : f;
 const CT = C => (C.no && !has(C.no)) ? { ...C, ...C.alt } : C;
 const CL = id => CT(CLUES.find(c => c.id === id));
+const clueState = id => room?.clues?.[id];
+const curRound = () => PH[room?.phase]?.round || (['brief', 'd1', 'lobby'].includes(room?.phase) || !room ? 1 : 2);
+const myClaimsThisRound = () => Object.values(room?.clues || {}).filter(c => c.by === PID && c.rd === PH[room.phase]?.round).length;
+const searchesLeft = () => Math.max(0, perRound(players().length) - myClaimsThisRound());
+const hiddenCount = pid => Object.values(room?.clues || {}).filter(c => c.by === pid && !c.pub).length;
 const fresh = p => p && BE.now() - (p.seen || 0) < 25000;
+const locName = id => LOCS.find(l => l.id === id)?.name || '';
+const isMine = C => !!(C.who && C.who.includes(meP()?.role));
 function effHost(){
   if (!room) return null;
   if (fresh(room.players?.[room.host])) return room.host;
-  const f = players().find(fresh);
+  const f = humans().find(fresh);
   return f ? f.id : room.host;
 }
 const amHost = () => effHost() === PID;
@@ -635,60 +859,73 @@ function beep(f = 660, d = .12, type = 'sine', vol = .15){
 }
 const chime = () => { beep(523, .15); setTimeout(() => beep(784, .25), 140); };
 const grab = () => { beep(880, .08, 'square', .08); setTimeout(() => beep(1320, .12, 'square', .08), 70); };
-function setSnd(){ $('#sndBtn').textContent = sndOn ? '소리 켬' : '소리 끔'; }
-$('#sndBtn').onclick = () => { sndOn = !sndOn; store.set('pz_snd', sndOn ? '1' : '0'); setSnd(); beep(); };
+const thud = () => beep(90, .5, 'sawtooth', .2);
+function setSnd(){ $('#sndBtn').textContent = $('#sndBtn2').textContent = sndOn ? '소리 켬' : '소리 끔'; }
+$('#sndBtn').onclick = $('#sndBtn2').onclick = () => { sndOn = !sndOn; store.set('pz_snd', sndOn ? '1' : '0'); setSnd(); beep(); };
 setSnd();
 
 /* ---------- UI 도우미 ---------- */
-function toast(t){ const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
+function toast(t){ const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2800); }
 function banner(big, small){
   const h = $('#bannerHost');
   h.innerHTML = `<div class="banner"><div>${esc(big)}${small ? `<small>${esc(small)}</small>` : ''}</div></div>`;
-  setTimeout(() => h.innerHTML = '', 1900);
+  setTimeout(() => h.innerHTML = '', 2700);
 }
-function modal(html, onClose){
-  $('#ov').innerHTML = `<div class="ov"><div class="modal">${html}</div></div>`;
+function modal(html, cls = ''){
+  $('#ov').innerHTML = `<div class="ov"><div class="modal ${cls}">${html}</div></div>`;
   const ov = $('#ov .ov');
   ov.addEventListener('click', e => { if (e.target === ov) closeModal(); });
-  modal.onClose = onClose;
   return $('#ov .modal');
 }
-function closeModal(){ $('#ov').innerHTML = ''; openLoc = null; modal.onClose && modal.onClose(); modal.onClose = null; }
+function closeModal(){ $('#ov').innerHTML = ''; openRoom = null; }
 addEventListener('keydown', e => { if (e.key === 'Escape' && $('#ov').innerHTML) closeModal(); });
-function show(id){ for (const s of ['home', 'lobby', 'game']) $('#' + s).classList.toggle('hide', s !== id); }
+function show(id){ for (const s of ['home', 'lobby', 'game']) $('#' + s).classList.toggle('hide', s !== id); document.body.classList.toggle('ingame', id === 'game'); }
+const avatar = (pid, sz) => { const R = roleOf(pid); return `<div class="av" style="background:${R?.color || '#888'}${sz ? `;width:${sz}px;height:${sz}px;font-size:${sz / 2.2}px` : ''}">${esc((R?.name || '?')[0])}</div>`; };
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const unq = s => String(s).replace(/["“”]/g, '');
 
-/* ---------- 지도 SVG ---------- */
+/* ---------- 지도 ---------- */
+const ANCH = { m: [180, 400], t: [440, 405], b: [617, 410], o: [660, 245], l: [420, 200], body: [258, 395], plaza: [520, 470] };
 function mapSVG(interactive){
   const counts = {};
   for (const L of LOCS) counts[L.id] = CLUES.filter(c => c.loc === L.id && c.r <= curRound() && !clueState(c.id)).length;
-  const on = interactive && isSearch(room?.phase);
-  const badge = (id, x, y) => interactive ? `<g transform="translate(${x},${y})"><circle r="17" fill="${counts[id] ? '#ffd166' : '#45285a'}"/><text class="badge" text-anchor="middle" dy="7" fill="#1b0b20">${counts[id]}</text></g>` : '';
+  const sr = interactive && isSearch(room?.phase);
+  const badge = (id, x, y) => sr ? `<g transform="translate(${x},${y})"><circle r="17" fill="${counts[id] ? '#ffd166' : '#45285a'}"/><text font-family="Black Han Sans" font-size="20" text-anchor="middle" dy="7" fill="#1b0b20">${counts[id]}</text></g>` : '';
   const lbl = (x, y, t) => `<g transform="translate(${x},${y})"><rect x="${-t.length * 8 - 10}" y="-15" width="${t.length * 16 + 20}" height="28" rx="8" fill="#170a1c" opacity=".85"/><text text-anchor="middle" dy="5" fill="#f7ecf3" font-size="15" font-weight="700" font-family="Noto Sans KR">${t}</text></g>`;
   const loc = (id, body, hit, lx, ly, name, bx, by) =>
-    `<g class="loc ${on ? '' : 'off'}" data-loc="${id}" ${on ? 'tabindex="0" role="button" aria-label="' + name + ' 수색"' : ''}>${body}<path class="hit" d="${hit}"/>${lbl(lx, ly, name)}${badge(id, bx, by)}</g>`;
-  // 별
+    `<g class="loc" data-loc="${id}" ${interactive ? 'tabindex="0" role="button" aria-label="' + name + '(으)로 이동"' : ''}>${body}<path class="hit" d="${hit}"/>${lbl(lx, ly, name)}${badge(id, bx, by)}</g>`;
   let stars = ''; for (let i = 0; i < 46; i++) { const x = (i * 137) % 800, y = (i * 53) % 230; stars += `<circle cx="${x}" cy="${y}" r="${i % 5 ? 1 : 1.8}" fill="#fff" opacity="${.25 + (i % 4) * .15}"/>`; }
-  // 관람차
-  let spokes = '', cabs = '';
+  let spokes = '', cabs = '', bulbs = '';
   for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6, x = 180 + 120 * Math.cos(a), y = 190 + 120 * Math.sin(a);
     spokes += `<line x1="180" y1="190" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#6b4a80" stroke-width="2"/>`;
     cabs += `<rect x="${(x - 11).toFixed(1)}" y="${(y - 6).toFixed(1)}" width="22" height="18" rx="4" fill="${['#ff5a5f', '#8ff0d0', '#ffd166'][i % 3]}" opacity=".85"/>`; }
-  let bulbs = ''; for (let i = 0; i < 24; i++) { const a = i * Math.PI / 12; bulbs += `<circle cx="${(180 + 120 * Math.cos(a)).toFixed(1)}" cy="${(190 + 120 * Math.sin(a)).toFixed(1)}" r="2.6" fill="#ffd166"/>`; }
+  for (let i = 0; i < 24; i++) { const a = i * Math.PI / 12; bulbs += `<circle cx="${(180 + 120 * Math.cos(a)).toFixed(1)}" cy="${(190 + 120 * Math.sin(a)).toFixed(1)}" r="2.6" fill="#ffd166"/>`; }
+  let toks = '';
+  if (interactive) {
+    const byLoc = {};
+    players().forEach(p => { const at = p.at || 'plaza'; (byLoc[at] = byLoc[at] || []).push(p); });
+    for (const [at, ps] of Object.entries(byLoc)) {
+      const [ax, ay] = ANCH[at] || ANCH.plaza;
+      ps.forEach((p, i) => {
+        const R = roleOf(p.id); const x = ax - (ps.length - 1) * 14 + i * 28, y = ay - 40;
+        toks += `<g transform="translate(${x},${y})"><circle r="13" fill="${R?.color || '#888'}" stroke="${p.id === PID ? '#fff' : '#000'}" stroke-width="3"/><text text-anchor="middle" dy="5" font-size="13" font-family="Black Han Sans" fill="#1b0b20">${esc((R?.name || '?')[0])}</text></g>`;
+      });
+    }
+  }
   return `<svg viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg">
   <defs><radialGradient id="moon" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6e0"/><stop offset="1" stop-color="#fff6e0" stop-opacity="0"/></radialGradient>
   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0b28"/><stop offset="1" stop-color="#3a1640"/></linearGradient></defs>
   <rect width="800" height="520" fill="url(#sky)"/>${stars}
   <circle cx="700" cy="70" r="60" fill="url(#moon)" opacity=".5"/><circle cx="700" cy="70" r="26" fill="#fff6e0"/>
-  <rect y="410" width="800" height="110" fill="#14081a"/>
-  <path d="M0 410 Q200 395 400 412 T800 405 V520 H0Z" fill="#1d0d25"/>
+  <rect y="410" width="800" height="110" fill="#14081a"/><path d="M0 410 Q200 395 400 412 T800 405 V520 H0Z" fill="#1d0d25"/>
   ${loc('m', `<circle cx="180" cy="190" r="120" fill="none" stroke="#8e6aa5" stroke-width="5"/>${spokes}${bulbs}${cabs}<circle cx="180" cy="190" r="14" fill="#8e6aa5"/>
      <path d="M180 190 L120 400 M180 190 L240 400" stroke="#6b4a80" stroke-width="8"/>
      <rect x="125" y="355" width="110" height="60" rx="4" fill="#2b1838" stroke="#6b4a80" stroke-width="2"/><rect x="168" y="378" width="24" height="37" fill="#ff5a5f" opacity=".7"/>
      <path d="M200 365 l8 0 -5 10 7 0 -12 16 4 -11 -6 0z" fill="#ffd166"/>`,
      'M50 60 H310 V420 H50Z', 180, 440, '대관람차 기계실', 290, 80)}
   ${loc('t', `<path d="M360 400 L440 250 L520 400Z" fill="#ff5a5f"/><path d="M400 400 L440 250 L480 400Z" fill="#f7ecf3"/><path d="M420 400 L440 250 L460 400Z" fill="#ff5a5f"/>
-     <path d="M440 250 v-22" stroke="#f7ecf3" stroke-width="3"/><path d="M440 228 l20 6 -20 6z" fill="#ffd166"/>
-     <path d="M425 400 q15 -40 30 0z" fill="#170a1c"/>
+     <path d="M440 250 v-22" stroke="#f7ecf3" stroke-width="3"/><path d="M440 228 l20 6 -20 6z" fill="#ffd166"/><path d="M425 400 q15 -40 30 0z" fill="#170a1c"/>
      <circle cx="440" cy="300" r="9" fill="#170a1c"/><rect x="430" y="283" width="20" height="10" fill="#170a1c"/><rect x="425" y="292" width="30" height="3" fill="#170a1c"/>`,
      'M345 215 H535 V410 H345Z', 440, 440, '마술쇼 텐트', 525, 230)}
   ${loc('b', `<rect x="575" y="320" width="85" height="90" fill="#8ff0d0" opacity=".85"/><path d="M565 322 L617 285 L670 322Z" fill="#ffd166"/><rect x="590" y="340" width="55" height="32" fill="#170a1c"/>
@@ -698,19 +935,20 @@ function mapSVG(interactive){
      <rect x="605" y="148" width="30" height="26" fill="#ffd166" opacity=".8"/><rect x="645" y="148" width="30" height="26" fill="#170a1c"/><rect x="685" y="148" width="30" height="26" fill="#ffd166" opacity=".4"/>
      <rect x="605" y="190" width="30" height="26" fill="#170a1c"/><rect x="645" y="190" width="30" height="50" fill="#2b1838"/><rect x="685" y="190" width="30" height="26" fill="#170a1c"/>
      <rect x="600" y="112" width="120" height="18" fill="#170a1c"/><text x="660" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#ff5a5f" font-family="Noto Sans KR">별빛랜드 사무동</text>`,
-     'M580 100 H745 V250 H580Z', 660, 266, '사장실', 740, 110)}
+     'M580 100 H745 V250 H580Z', 660, 262, '사장실', 740, 110)}
   ${loc('l', `<ellipse cx="420" cy="140" rx="75" ry="14" fill="#ffd166" opacity=".9"/><path d="M345 140 L420 90 L495 140Z" fill="#ff5a5f"/>
      <rect x="355" y="140" width="130" height="50" fill="#2b1838"/><g fill="#f7ecf3"><rect x="372" y="150" width="6" height="40"/><rect x="417" y="150" width="6" height="40"/><rect x="462" y="150" width="6" height="40"/></g>
      <ellipse cx="420" cy="190" rx="75" ry="10" fill="#8ff0d0" opacity=".7"/>`,
      'M335 80 H505 V205 H335Z', 420, 60, '휴게실·뒷마당', 500, 92)}
-  <text x="20" y="500" fill="#bfa8c6" font-size="13" font-family="Noto Sans KR">별빛랜드 · 폐장 전야 22:00</text>
+  ${interactive ? `<g class="loc" data-loc="body" tabindex="0" role="button" aria-label="시신 조사"><rect x="226" y="300" width="64" height="40" rx="8" fill="#000" opacity=".8" stroke="#fff" stroke-dasharray="5 4"/><text x="258" y="326" text-anchor="middle" fill="#fff" font-size="14" font-weight="700" font-family="Noto Sans KR">시신</text><path class="hit" d="M226 300 h64 v40 h-64z"/></g>` : ''}
+  ${toks}
+  <text x="20" y="505" fill="#bfa8c6" font-size="13" font-family="Noto Sans KR">별빛랜드 · 폐장 전야</text>
 </svg>`;
 }
-
-/* ---------- 타이틀 장면 ---------- */
+ART.BG.park = () => mapSVG(false).replace(/^<svg[^>]*>/, '<g transform="translate(0,-40)">').replace(/<\/svg>\s*$/, '</g>');
 function homeArt(){ $('#home .art').innerHTML = `<div class="mapwrap">${mapSVG(false)}</div>`; }
 
-/* ---------- 입장/생성 ---------- */
+/* ---------- 입장 ---------- */
 const CODECH = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
 const genCode = () => Array.from({ length: 4 }, () => CODECH[Math.floor(Math.random() * CODECH.length)]).join('');
 function myName(){
@@ -756,16 +994,14 @@ function enter(c, joinName){
   });
 }
 function leave(){
-  if (code && room?.phase === 'lobby' && room.players?.[PID]) BE.update(code, { ['players/' + PID]: null });
-  unsub && unsub(); unsub = null; code = null; room = null; lastPhase = null; ses.set('pz_room', '');
+  if (code && room?.phase === 'lobby' && room.players?.[PID] && !room.solo) BE.update(code, { ['players/' + PID]: null });
+  unsub && unsub(); unsub = null; code = null; room = null; lastPhase = null; ses.set('pz_room', ''); closeCut(); closeModal();
   history.replaceState(null, '', location.pathname + (QS.has('local') ? '?local' : ''));
   show('home');
 }
 $('#leaveBtn').onclick = leave;
-$('#copyBtn').onclick = async () => {
-  try { await navigator.clipboard.writeText(link()); toast('링크를 복사했어요. 친구에게 보내세요!'); } catch { toast('복사가 안 되면 옆의 주소를 직접 복사하세요'); }
-};
 const link = () => location.origin + location.pathname + '?r=' + code + (QS.has('local') ? '&local' : '');
+$('#copyBtn').onclick = async () => { try { await navigator.clipboard.writeText(link()); toast('링크를 복사했어요. 친구에게 보내세요!'); } catch { toast('옆의 주소를 직접 복사하세요'); } };
 
 /* ---------- 혼자 연습 (봇) ---------- */
 const BOTN = ['봇 민지', '봇 준호', '봇 서연', '봇 태민', '봇 하늘'];
@@ -778,30 +1014,21 @@ $('#soloBtn').onclick = async () => {
   await BE.update(c, { host: PID, created: t, phase: 'lobby', solo: 1, players: ps });
   enter(c);
 };
-const pick = a => a[Math.floor(Math.random() * a.length)];
-const unq = s => String(s).replace(/["“”]/g, '');
-function claimLine(pid){
-  const R = roleOf(pid); const [t, x] = pick(R.claim);
-  return pick([`${t}요? ${unq(x)}.`, `분명히 말하는데, ${t}에는 ${unq(x)}.`, `제 알리바이는 확실해요. ${t}, ${unq(x)}.`]);
-}
+function claimLine(pid){ const R = roleOf(pid); const [t, x] = pick(R.claim); return pick([`${t}요? ${unq(x)}.`, `분명히 말하는데, ${t}: ${unq(x)}.`, `제 알리바이는 확실해요. ${t}, ${unq(x)}.`]); }
 function botLine(b){
   const others = players().filter(p => p.id !== b.id);
   const o = charName(pick(others).id);
   const pubs = CLUES.filter(c => clueState(c.id)?.pub).map(CT);
   const opts = [
-    () => claimLine(b.id),
-    () => claimLine(b.id),
-    () => `${o} 씨, 22시 10분쯤 어디 계셨어요?`,
+    () => claimLine(b.id), () => claimLine(b.id), () => pick(roleOf(b.id).defend),
+    () => `${o} 씨, 22시 10분쯤 어디 있었어요?`,
     () => `${o} 씨는 정전 때 뭐 하고 있었어요?`,
-    () => '22시 25분 전에 기계실 근처에 누가 있었는지가 핵심이에요.',
-    () => '흉기에 이름이 새겨져 있다고 그 사람이 범인이란 법은 없죠.',
-    () => `${o} 씨 말이 아까랑 좀 다른데요?`,
-    () => '2부 공연이 늦게 시작했다던데, 그것도 이상하지 않아요?',
-    () => '금고 돈은 누가 가져간 거예요? 그것도 같은 사람일까요?',
     () => `${J(o, '은', '는')} 왜 단서를 숨기고 있죠?`,
-    () => '정전은 우연이 아니에요. 누가 일부러 차단기를 내린 거예요.',
-    () => '저는 아니에요. 진짜로요.',
-    () => `솔직히 ${o} 씨가 제일 수상해요.`,
+    () => '정전은 우연이 아니에요. 누가 일부러 스위치를 내린 거예요.',
+    () => '전기 스위치 위치 아는 사람이 몇 명이나 될까요?',
+    () => '시계가 22:12에 멈췄대요. 그때 어디 있었는지가 중요해요.',
+    () => `${o} 씨 말이 아까랑 좀 다른데요?`,
+    () => '흉기에 이름이 있다고 그 사람이 범인이란 법은 없죠.',
     ...(pubs.length ? [() => `"${pick(pubs).t}" 이거 다들 어떻게 생각해요?`] : []),
   ];
   const recent = Object.values(room.chat || {}).sort((a, b) => b.t - a.t).slice(0, 14).map(m => m.m);
@@ -814,113 +1041,114 @@ function botVote(b){
   if (roleOf(b.id).culprit) return (others.find(p => p.role === 'C') || pick(others)).id;
   return cul && Math.random() < .55 ? cul.id : pick(others).id;
 }
-function botPublish(bid, id){
-  const st = clueState(id); if (!st || st.by !== bid || st.pub) return;
+function publishAs(pid, id){
+  const st = clueState(id); if (!st || st.by !== pid || st.pub) return;
   BE.update(code, { ['clues/' + id + '/pub']: true, ['clues/' + id + '/pt']: BE.now() });
-  BE.push(code, 'chat', { s: 1, m: `${J(charName(bid), '이', '가')} 단서 공개: ${CL(id).t}`, t: BE.now() });
+  BE.push(code, 'chat', { s: 1, hl: 1, m: `${J(charName(pid), '이', '가')} 단서 공개: ${CL(id).t}`, t: BE.now() });
 }
 const botNext = {}, botAns = {};
 function botTick(){
-  if (!room?.solo || !amHost() || room.phase === 'lobby' || room.phase === 'end') return;
+  if (!room?.solo || !amHost() || ['lobby', 'end'].includes(room.phase)) return;
+  if ($('.cut')) return;
   const now = Date.now(), ph = room.phase;
   for (const b of players().filter(p => p.bot)) {
-    if ((botNext[b.id] || 0) > now) continue;
-    botNext[b.id] = now + 2500 + Math.random() * 4500;
+    if (!botNext[b.id]) botNext[b.id] = now + 6000 + Math.random() * 8000;
+    if (botNext[b.id] > now) continue;
+    botNext[b.id] = now + (isTalk(ph) ? 14000 : 11000) + Math.random() * 12000;
     const R = roleOf(b.id); if (!R) continue;
     if (ph === 'brief') {
-      if (b.skip !== 'brief' && Math.random() < .5) BE.update(code, { ['players/' + b.id + '/quiz']: 2 + Math.round(Math.random()), ['players/' + b.id + '/skip']: 'brief' });
+      if (b.quiz == null) BE.update(code, { ['players/' + b.id + '/quiz']: 2 + Math.round(Math.random()) });
     } else if (isSearch(ph)) {
       const rd = PH[ph].round;
       if (Object.values(room.clues || {}).filter(c => c.by === b.id && c.rd === rd).length >= perRound(players().length)) continue;
-      const avail = CLUES.filter(c => c.r <= rd && !clueState(c.id)); if (!avail.length) continue;
-      const c = CT(pick(avail));
-      BE.claim(code, 'clues/' + c.id, { by: b.id, pub: false, t: BE.now(), rd }).then(ok => {
+      const avail = CLUES.filter(c => c.r <= rd && !clueState(c.id)).map(CT); if (!avail.length) continue;
+      const risky = avail.filter(c => c.who?.includes(b.role));
+      const c = risky.length && Math.random() < .5 ? pick(risky) : pick(avail);
+      BE.update(code, { ['players/' + b.id + '/at']: c.loc });
+      setTimeout(() => BE.claim(code, 'clues/' + c.id, { by: b.id, pub: false, t: BE.now(), rd }).then(ok => {
         if (!ok) return;
-        BE.push(code, 'chat', { s: 1, m: `${J(charName(b.id), '이', '가')} ${LOCS.find(l => l.id === c.loc).name}에서 단서를 가져갔습니다`, t: BE.now() });
-        const hide = R.culprit ? (c.k || /류|반짝|코트|실크|손수건|지분/.test(c.t + c.x)) : Math.random() < .3;
-        if (!hide) setTimeout(() => botPublish(b.id, c.id), 1500);
-      });
+        BE.push(code, 'chat', { s: 1, m: `${J(charName(b.id), '이', '가')} ${locName(c.loc)}에서 물건을 가져갔습니다`, t: BE.now() });
+        const hide = c.who?.includes(b.role) || (R.culprit && /코트|반짝|실크|류|서류/.test(c.t + c.x)) || Math.random() < .25;
+        if (!hide) setTimeout(() => publishAs(b.id, c.id), 4000);
+      }), 1600);
     } else if (isTalk(ph)) {
-      if (Math.random() < .4) BE.push(code, 'chat', { p: b.id, m: botLine(b), t: BE.now() });
-      if (ph === 'd2' && !R.culprit && Math.random() < .5) { const h = Object.entries(room.clues || {}).find(([, c]) => c.by === b.id && !c.pub); if (h) botPublish(b.id, h[0]); }
-      if (b.skip !== ph && room.ends && room.ends - BE.now() < PH[ph].dur * 1000 - 40000) BE.update(code, { ['players/' + b.id + '/skip']: ph });
-    } else if (ph === 'vote' && !room.votes?.[b.id] && Math.random() < .5) {
+      if (Math.random() < .55) BE.push(code, 'chat', { p: b.id, m: botLine(b), t: BE.now() });
+      if (ph === 'd2' && Math.random() < .4) { const h = Object.entries(room.clues || {}).find(([id, c]) => c.by === b.id && !c.pub && !CL(id).who?.includes(b.role)); if (h) publishAs(b.id, h[0]); }
+    } else if (ph === 'vote' && !room.votes?.[b.id]) {
       BE.update(code, { ['votes/' + b.id]: botVote(b) });
     }
   }
   const s = room.spot;
   if (s && s.until > BE.now() && isTalk(ph) && room.players?.[s.to]?.bot && !botAns[s.until]) {
     botAns[s.until] = 1;
-    setTimeout(() => BE.push(code, 'chat', { p: s.to, m: claimLine(s.to), t: BE.now() }), 1800);
-    setTimeout(() => BE.push(code, 'chat', { p: s.to, m: pick(['더 물어볼 거 있어요?', '저 말고 다른 사람을 의심해 보세요.', '그 단서는 저랑 상관없어요.', '왜 저만 갖고 그래요!']), t: BE.now() }), 6000);
+    const R = roleOf(s.to), C = s.clue ? CL(s.clue) : null;
+    const first = C ? (C.who?.includes(room.players[s.to].role) ? pick(R.defend) : pick(['그건 저랑 상관없는 물건이에요.', `${C.t}요? 저는 처음 봐요.`, '그걸로 왜 저를 의심해요?'])) : claimLine(s.to);
+    setTimeout(() => BE.push(code, 'chat', { p: s.to, m: first, t: BE.now() }), 2500);
+    setTimeout(() => BE.push(code, 'chat', { p: s.to, m: Math.random() < .5 ? claimLine(s.to) : pick(['더 물어볼 거 있어요?', '저 말고 다른 사람을 의심해 보세요.', '왜 저만 갖고 그래요!']), t: BE.now() }), 9000);
   }
 }
-setInterval(botTick, 800);
+setInterval(botTick, 1000);
 
-/* ---------- 게임 진행 (방장) ---------- */
-function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+/* ---------- 진행 (방장) ---------- */
 $('#startBtn').onclick = async () => {
   const ps = players(); if (ps.length < MIN_P) return;
   const roles = shuffle(ROLE_ORDER.slice(0, ps.length));
-  const p = { phase: 'brief', ends: BE.now() + PH.brief.dur * 1000, n: ps.length, clues: null, votes: null, spot: null, chat: null };
-  ps.forEach((pl, i) => { p['players/' + pl.id + '/role'] = roles[i]; p['players/' + pl.id + '/skip'] = null; p['players/' + pl.id + '/quiz'] = null; });
+  const p = { phase: 'brief', ends: BE.now() + PH.brief.dur * 1000, n: ps.length, clues: null, votes: null, spot: null, chat: null, board: null };
+  ps.forEach((pl, i) => { for (const k of ['skip', 'quiz', 'at']) p[`players/${pl.id}/${k}`] = null; p[`players/${pl.id}/role`] = roles[i]; });
   await BE.update(code, p);
-  BE.push(code, 'chat', { s: 1, m: '사건 발생. 역할 카드를 확인하세요.', t: BE.now() });
+  BE.push(code, 'chat', { s: 1, m: '사건 발생. 내 역할을 확인하세요.', t: BE.now() });
 };
 function advance(){
-  const i = SEQ.indexOf(room.phase); const nx = SEQ[i + 1]; if (!nx) return;
-  const p = { phase: nx, ends: PH[nx].dur ? BE.now() + PH[nx].dur * 1000 : null, spot: null };
-  BE.update(code, p);
+  const nx = SEQ[SEQ.indexOf(room.phase) + 1]; if (!nx) return;
+  BE.update(code, { phase: nx, ends: PH[nx].dur ? BE.now() + PH[nx].dur * 1000 : null, spot: null });
   BE.push(code, 'chat', { s: 1, m: '— ' + PH[nx].label + ' 시작 —', t: BE.now() });
 }
-$('#nextBtn').onclick = () => advance();
+$('#nextBtn').onclick = advance;
 $('#plusBtn').onclick = () => room.ends && BE.update(code, { ends: Math.max(room.ends, BE.now()) + 60000 });
 let advancing = 0;
 function hostTick(){
   if (!room || !amHost() || room.phase === 'lobby' || room.phase === 'end') return;
-  if (Date.now() - advancing < 2500) return;
-  const ps = players(), ph = room.phase;
+  if (Date.now() - advancing < 3000) return;
+  const ph = room.phase, H = humans();
   let go = room.ends && BE.now() > room.ends;
-  if (!go && (ph === 'brief' || isTalk(ph))) go = ps.every(p => p.skip === ph);
+  if (!go && (ph === 'brief' || isTalk(ph))) go = H.every(p => p.skip === ph);
   if (!go && isSearch(ph)) {
-    const rd = PH[ph].round, lim = perRound(ps.length);
+    const rd = PH[ph].round, lim = perRound(players().length), cl = Object.values(room.clues || {});
     const left = CLUES.filter(c => c.r <= rd && !clueState(c.id)).length;
-    const cl = Object.values(room.clues || {});
-    go = left === 0 || ps.every(p => cl.filter(c => c.by === p.id && c.rd === rd).length >= lim);
+    go = left === 0 || players().every(p => cl.filter(c => c.by === p.id && c.rd === rd).length >= lim);
   }
-  if (!go && ph === 'vote') go = ps.every(p => room.votes?.[p.id]);
+  if (!go && ph === 'vote') go = players().every(p => room.votes?.[p.id]);
   if (go) { advancing = Date.now(); advance(); }
 }
-setInterval(hostTick, 500);
+setInterval(hostTick, 600);
 setInterval(() => { if (code && room?.players?.[PID]) BE.update(code, { ['players/' + PID + '/seen']: BE.now() }); }, 10000);
 
 /* ---------- 렌더 ---------- */
 function render(){
   if (!room) return;
-  if (room.phase === 'lobby') { renderLobby(); lastPhase = 'lobby'; return; }
+  if (room.phase === 'lobby') { renderLobby(); lastPhase = 'lobby'; closeCut(); return; }
   show('game');
   const ph = room.phase;
-  if (ph !== lastPhase) onPhase(ph, lastPhase);
-  lastPhase = ph;
+  if (ph !== lastPhase) { const prev = lastPhase; lastPhase = ph; onPhase(ph, prev); }
   renderHud(); renderCast(); renderSpot();
   const ended = ph === 'end';
   $('#main').classList.toggle('hide', ended);
   $('#endView').classList.toggle('hide', !ended);
   if (ended) { renderEnd(); return; }
-  $('#mapwrap').innerHTML = mapSVG(true) + (isSearch(ph) ? `<div class="searchinfo">남은 수색 <b>${Math.max(0, perRound(players().length) - myClaimsThisRound())}</b>회</div>` : '');
+  if (view === 'map') renderMap(); else renderWB();
   renderActs(); renderTabs(); renderPane();
-  if (openLoc) openLocation(openLoc, true);
+  if (openRoom) openRoomView(openRoom, true);
 }
 function onPhase(ph, prev){
-  if (!prev || prev === 'lobby') { tab = 'role'; if (!store.get('pz_tut')) tutorial(); }
-  if (prev) {
-    chime();
-    const sm = { brief: '당신은 누구인가', s1: '단서는 선착순!', d1: '심문 시작', s2: '새 단서 등장', d2: '마지막 토론', vote: '범인을 지목하라', end: '' }[ph];
-    banner(PH[ph].label, sm);
-    if (isSearch(ph) && tab !== 'mine') tab = 'board';
-    if (ph === 'vote') tab = 'vote';
-    if ($('#ov .locm')) closeModal();
-  }
+  const firstSeen = !prev || prev === 'lobby';
+  if (ph === 'end') { closeModal(); playCut(ENDING, null, true); return; }
+  if (firstSeen && ph === 'brief') { tab = 'role'; playCut(INTRO, () => { if (!store.get('pz_tut')) tutorial(); }); return; }
+  if (firstSeen) { tab = 'role'; return; }
+  chime();
+  const sm = { s1: '유원지를 돌아다니며 물건을 찾으세요', d1: '증거를 들고 심문하세요', s2: '새 물건이 나타났다', d2: '마지막 토론', vote: '범인을 지목하라' }[ph];
+  banner(PH[ph].label, sm);
+  if (isSearch(ph)) { tab = 'clue'; view = 'map'; syncSeg(); }
+  if (ph === 'vote') { tab = 'vote'; closeModal(); }
 }
 function renderLobby(){
   show('lobby');
@@ -964,11 +1192,10 @@ function renderCast(){
   $('#cast').innerHTML = players().map(p => {
     const R = ROLES[p.role] || {}; const me = p.id === PID, hc = hiddenCount(p.id);
     const ready = (ph === 'brief' || talk) && p.skip === ph;
-    const voted = ph === 'vote' && room.votes?.[p.id];
-    return `<div class="chip ${me ? 'me' : ''} ${spot && spot.to === p.id ? 'spot' : ''}">
-      <div class="av" style="background:${R.color || '#888'}">${esc((R.name || '?')[0])}</div>
-      <div><div class="nm">${esc(R.name || '?')}</div><div class="pl">${esc(p.name)}${me ? ' (나)' : ''}${fresh(p) ? '' : ' · 연결 끊김'}</div>
-      ${hc ? `<div class="hid">숨긴 단서 ${hc}</div>` : ''}${ready ? '<div class="ok">넘어가기 OK</div>' : ''}${ph === 'brief' && p.quiz != null ? `<div class="ok">암기 ${p.quiz}/3</div>` : ''}${voted ? '<div class="ok">투표함</div>' : ''}</div>
+    const where = p.at && p.at !== 'plaza' ? ' · ' + (p.at === 'body' ? '시신 곁' : locName(p.at)) : '';
+    return `<div class="chip ${me ? 'me' : ''} ${spot && spot.to === p.id ? 'spot' : ''}">${avatar(p.id)}
+      <div><div class="nm">${esc(R.name || '?')}</div><div class="pl">${esc(p.name)}${me ? ' (나)' : ''}${where}</div>
+      ${hc ? `<div class="hid">숨긴 단서 ${hc}</div>` : ''}${ready ? '<div class="ok">넘어가기 OK</div>' : ''}${ph === 'brief' && p.quiz != null ? `<div class="ok">암기 ${p.quiz}/3</div>` : ''}${ph === 'vote' && room.votes?.[p.id] ? '<div class="ok">투표함</div>' : ''}</div>
       ${talk && !me ? `<button data-int="${p.id}">심문</button>` : ''}</div>`;
   }).join('');
 }
@@ -976,28 +1203,173 @@ function renderSpot(){
   const s = room?.spot, on = s && s.until > BE.now() && isTalk(room.phase);
   const el = $('#spot');
   if (!on) { if (el.innerHTML) { el.innerHTML = ''; renderCast(); } return; }
-  const left = Math.ceil((s.until - BE.now()) / 1000);
-  const me = s.to === PID;
-  el.innerHTML = `<div class="spotbar ${me ? 'me' : ''}">${me ? '당신이 심문받고 있습니다! 해명하세요' : '심문 중'} · ${esc(charName(s.from))} → ${esc(charName(s.to))} · ${left}초</div>`;
+  const left = Math.ceil((s.until - BE.now()) / 1000), me = s.to === PID, C = s.clue ? CL(s.clue) : null;
+  el.innerHTML = `<div class="spotbar ${me ? 'me' : ''}"><span>${me ? '당신이 심문받고 있어요! 해명하세요 ·' : '심문 중 ·'} ${esc(charName(s.from))} → ${esc(charName(s.to))}${C ? ` · 증거: ${esc(C.t)}` : ''} · ${left}초</span>${C ? `<button data-showclue="${s.clue}">증거 보기</button>` : ''}</div>`;
 }
-document.addEventListener('click', e => {
-  const b = e.target.closest('[data-int]'); if (!b) return;
-  const to = b.dataset.int;
-  BE.update(code, { spot: { from: PID, to, until: BE.now() + 45000 } });
-  BE.push(code, 'chat', { s: 1, m: `${J(charName(PID),'이','가')} ${J(charName(to),'을','를')} 심문합니다! (45초)`, t: BE.now() });
-  beep(330, .3, 'sawtooth', .08);
-});
+function interrogate(to){
+  const avail = CLUES.filter(c => { const st = clueState(c.id); return st && (st.pub || st.by === PID); }).map(CT);
+  const m = modal(`<div class="mhead"><h3>${esc(J(charName(to), '을', '를'))} 심문하기</h3><button class="ghost" id="mx">닫기</button></div>
+    <p class="mut">들이밀 증거를 고르세요. 숨겨 둔 내 단서를 고르면 모두에게 공개됩니다.</p>
+    <div class="pick">${avail.map(c => `<button data-ev="${c.id}">${ART.icon(c.ico, 34)}<span><b>${esc(c.t)}</b><br><span class="mut" style="font-size:13px">${clueState(c.id).pub ? '공개됨' : '내가 숨긴 단서'}</span></span></button>`).join('') || '<div class="empty">아직 증거가 없어요</div>'}
+    <button data-ev="">증거 없이 그냥 물어보기</button></div>`);
+  $('#mx').onclick = closeModal;
+  m.querySelectorAll('[data-ev]').forEach(b => b.onclick = () => {
+    const id = b.dataset.ev;
+    if (id && !clueState(id).pub) publishAs(PID, id);
+    BE.update(code, { spot: { from: PID, to, clue: id || null, until: BE.now() + 60000 } });
+    BE.push(code, 'chat', { s: 1, hl: 1, m: `${J(charName(PID), '이', '가')} ${J(charName(to), '을', '를')} 심문합니다${id ? ` · 증거: ${CL(id).t}` : ''} (60초)`, t: BE.now() });
+    thud(); closeModal();
+  });
+}
+
+/* 지도 / 이동 */
+let walking = null;
+function renderMap(){
+  $('#mapwrap').innerHTML = mapSVG(true) + (isSearch(room.phase) ? `<div class="searchinfo">남은 수색 <b>${searchesLeft()}</b>회</div>` : '') + (walking ? `<div class="walking"><span>${esc(J(walking, '으로', '로'))} 이동 중…</span></div>` : '');
+}
+$('#mapwrap').addEventListener('click', e => { const g = e.target.closest('.loc'); if (g) goTo(g.dataset.loc); });
+$('#mapwrap').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const g = e.target.closest('.loc'); if (g) { e.preventDefault(); goTo(g.dataset.loc); } } });
+function goTo(id){
+  if (walking) return;
+  const open = () => id === 'body' ? openBody() : openRoomView(id);
+  if (meP()?.at === id) { open(); return; }
+  walking = id === 'body' ? '시신 곁' : locName(id);
+  BE.update(code, { ['players/' + PID + '/at']: id });
+  renderMap();
+  beep(300, .05); setTimeout(() => beep(340, .05), 250); setTimeout(() => beep(300, .05), 500);
+  setTimeout(() => { walking = null; if (room) { renderMap(); open(); } }, 1200);
+}
+function openRoomView(id, refresh){
+  if (refresh && !$('#ov .roomv')) return;
+  openRoom = id;
+  const L = LOCS.find(l => l.id === id), sr = isSearch(room.phase), rd = curRound(), left = searchesLeft();
+  const items = CLUES.filter(c => c.loc === id && c.r <= rd).map(CT);
+  const here = players().filter(p => p.at === id);
+  const btns = items.filter(c => !clueState(c.id)).map(c => {
+    const mine = isMine(c);
+    return `<button class="item ${mine ? 'rel' : ''}" style="left:${c.x0 / 8}%;top:${c.y0 / 4.5}%" data-claim="${c.id}" ${!sr || left <= 0 ? 'disabled' : ''} aria-label="${esc(c.t)}">${ART.icon(c.ico, 34)}<span>${esc(c.t)}</span>${mine ? '<span class="tag">나와 관련</span>' : ''}</button>`;
+  }).join('');
+  const taken = items.filter(c => clueState(c.id)).map(c => `${esc(c.t)} (${clueState(c.id).by === PID ? '나' : esc(charName(clueState(c.id).by))})`);
+  const m = modal(`<div class="roomv"><div class="mhead"><div><h3>${L.name}</h3><div class="mut" style="font-size:14px">${L.desc}</div></div><button class="ghost" id="rx">지도로</button></div>
+    <div class="room">${ART.scene(ART.ROOMBG[id], { body: id === 'm' })}${btns}<div class="roomtok">${here.map(p => avatar(p.id, 30)).join('')}</div></div>
+    <div class="row" style="margin-top:10px"><span style="flex:1">${sr ? `남은 수색 <b style="color:var(--bulb)">${left}</b>회 · 물건을 누르면 가져갑니다. <span style="color:var(--ac)">빨간 테두리</span>는 나와 관련된 물건이에요.` : '<span class="mut">지금은 수색 시간이 아니라서 둘러보기만 할 수 있어요.</span>'}</span>${id === 'm' ? '<button class="ghost" id="toBody">시신 조사</button>' : ''}</div>
+    ${taken.length ? `<div class="taken">이미 가져간 물건: ${taken.join(', ')}</div>` : ''}
+    ${rd === 1 && CLUES.some(c => c.loc === id && c.r === 2) ? '<div class="taken">2차 수색 때 이 방에서 새 물건이 더 나옵니다.</div>' : ''}</div>`, 'wide');
+  $('#rx').onclick = closeModal;
+  const tb = $('#toBody'); if (tb) tb.onclick = openBody;
+  m.querySelectorAll('[data-claim]').forEach(b => b.onclick = () => claim(b.dataset.claim));
+}
+let claiming = false;
+async function claim(id){
+  if (claiming) return; claiming = true;
+  try {
+    const rd = PH[room.phase]?.round;
+    if (!rd || searchesLeft() <= 0) { toast('이번 수색 횟수를 다 썼어요'); return; }
+    const ok = await BE.claim(code, 'clues/' + id, { by: PID, pub: false, t: BE.now(), rd });
+    if (!ok) { toast('한발 늦었어요! 누가 먼저 가져갔어요'); beep(200, .25, 'sawtooth', .08); return; }
+    grab();
+    const C = CL(id);
+    BE.push(code, 'chat', { s: 1, m: `${J(charName(PID), '이', '가')} ${locName(C.loc)}에서 물건을 가져갔습니다`, t: BE.now() });
+    openRoom = null;
+    modal(`<div class="reveal flip"><div class="ico">${ART.icon(C.ico, 64)}</div><div class="mut">${locName(C.loc)}에서 발견${isMine(C) ? ' · <span style="color:var(--ac)">나와 관련된 물건</span>' : ''}</div><h3>${C.t}</h3><p style="font-size:17px">${C.x}</p>
+      <div class="row" style="margin-top:16px"><button class="pri" id="rvPub">모두에게 공개</button><button class="ghost" id="rvHide">일단 숨기기</button></div>
+      <p class="mut" style="font-size:13px">숨겨도 나중에 [단서] 탭에서 공개할 수 있어요. 숨긴 개수는 모두에게 보입니다.</p></div>`);
+    $('#rvPub').onclick = () => { publishAs(PID, id); closeModal(); };
+    $('#rvHide').onclick = closeModal;
+  } finally { claiming = false; }
+}
+function showClue(id){
+  const C = CL(id);
+  modal(`<div class="reveal"><div class="ico">${ART.icon(C.ico, 64)}</div><div class="mut">${locName(C.loc)}</div><h3>${C.t}</h3><p style="font-size:17px">${C.x}</p><button class="ghost" id="cx">닫기</button></div>`);
+  $('#cx').onclick = closeModal;
+}
+
+/* 시신 조사 */
+function openBody(){
+  openRoom = null;
+  const m = modal(`<div class="mhead"><div><h3>시신 조사</h3><div class="mut" style="font-size:14px">${CASE.victim.name}(${CASE.victim.age}) · ${CASE.victim.job}. 누구나 언제든 볼 수 있고, 수색 횟수를 쓰지 않아요.</div></div><button class="ghost" id="bx">닫기</button></div>
+    <div class="room">${ART.scene('machine', { body: 1 })}
+    ${BODY.items.map((it, i) => `<button class="item free" style="left:${[30, 52, 68, 44][i]}%;top:${[62, 88, 70, 52][i]}%" data-body="${it.id}">${ART.icon(it.ico, 34)}<span>${it.t}</span></button>`).join('')}</div>
+    <div id="bodyOut" style="margin-top:12px"><p class="mut">물건을 눌러 자세히 보세요. 휴대폰에는 사장이 오늘 주고받은 메시지가 있어요.</p></div>`, 'wide');
+  $('#bx').onclick = closeModal;
+  m.querySelectorAll('[data-body]').forEach(b => b.onclick = () => {
+    const it = BODY.items.find(x => x.id === b.dataset.body);
+    if (it.phone) { phoneView(); return; }
+    $('#bodyOut').innerHTML = `<div class="clue"><div>${ART.icon(it.ico, 40)}</div><div><h4>${it.t}</h4><p>${it.x}</p></div></div>`;
+  });
+}
+const phoneChats = () => BODY.chats.filter(c => has(c.r));
+function phoneView(sel){
+  const chats = phoneChats(), out = $('#bodyOut');
+  if (!out) return;
+  if (sel == null) {
+    out.innerHTML = `<div class="phone"><div class="top">사장의 휴대폰 · 메시지<br>파란 말풍선이 사장이 보낸 것</div>${chats.map((c, i) => { const R = ROLES[c.r]; return `<button class="ci" data-chat="${i}"><div class="av" style="background:${R.color}">${R.name[0]}</div><span><b>${R.name}</b><small>${esc(c.msgs[c.msgs.length - 1][1].slice(0, 22))}… · ${c.time}</small></span></button>`; }).join('')}</div>`;
+  } else {
+    const c = chats[sel], R = ROLES[c.r];
+    out.innerHTML = `<div class="phone"><div class="top"><button class="ghost" data-chat="back" style="min-height:30px;padding:2px 10px;font-size:12px">← 목록</button> ${R.name} · ${c.time}</div>${c.msgs.map(([w, t]) => `<div class="bub ${w}">${esc(t)}</div>`).join('')}</div>`;
+  }
+  out.querySelectorAll('[data-chat]').forEach(b => b.onclick = () => phoneView(b.dataset.chat === 'back' ? null : +b.dataset.chat));
+  out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+/* 칠판 */
+const WBC = ['#ffffff', '#ffd166', '#ff5a5f', '#8ff0d0'];
+let wbColor = WBC[0], wbW = 4;
+function syncSeg(){ $$('#viewSeg button').forEach(b => b.classList.toggle('on', b.dataset.view === view)); $('#mapView').classList.toggle('hide', view !== 'map'); $('#wbView').classList.toggle('hide', view !== 'wb'); }
+$('#viewSeg').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (!b) return; view = b.dataset.view; syncSeg(); render(); });
+function wbNodes(){
+  const ps = players(), n = ps.length;
+  const nodes = ps.map((p, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return { x: 400 + 300 * Math.cos(a), y: 250 + 190 * Math.sin(a), name: charName(p.id), color: roleOf(p.id)?.color || '#888' }; });
+  nodes.push({ x: 400, y: 250, name: CASE.victim.name + ' (피해자)', color: '#cccccc' });
+  return nodes;
+}
+function renderWB(){
+  const host = $('#wbView');
+  if (!host.querySelector('canvas')) {
+    host.innerHTML = `<div class="wb"><canvas width="800" height="500" id="wbc"></canvas></div>
+      <div class="wbtools">${WBC.map(c => `<button class="c ${c === wbColor ? 'on' : ''}" data-c="${c}" style="background:${c}" aria-label="펜 색"></button>`).join('')}
+      <button class="ghost" id="wbThick">굵게</button><button class="ghost" id="wbUndo">되돌리기</button><button class="ghost" id="wbMine">내 그림 지우기</button><button class="ghost" id="wbAll">전부 지우기</button></div>
+      <p class="mut" style="font-size:13px;margin:6px 0 0">모두 같은 칠판을 봐요. 인물 사이에 선을 긋고 관계나 의심 포인트를 적어 보세요.</p>`;
+    const cv = $('#wbc');
+    let cur = null;
+    const pt = e => { const r = cv.getBoundingClientRect(); return [Math.round((e.clientX - r.left) / r.width * 800), Math.round((e.clientY - r.top) / r.height * 500)]; };
+    cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); cur = { c: wbColor, w: wbW, pts: [pt(e)] }; });
+    cv.addEventListener('pointermove', e => { if (!cur) return; const q = pt(e), l = cur.pts[cur.pts.length - 1]; if (Math.hypot(q[0] - l[0], q[1] - l[1]) > 3) { cur.pts.push(q); drawWB(cur); } });
+    const end = () => { if (!cur) return; if (cur.pts.length === 1) cur.pts.push([cur.pts[0][0] + 1, cur.pts[0][1] + 1]); BE.push(code, 'board', { p: PID, c: cur.c, w: cur.w, d: cur.pts.map(x => x.join(',')).join(' '), t: BE.now() }); cur = null; };
+    cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+    host.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { wbColor = b.dataset.c; host.querySelectorAll('[data-c]').forEach(x => x.classList.toggle('on', x === b)); });
+    $('#wbThick').onclick = e => { wbW = wbW === 4 ? 9 : 4; e.target.textContent = wbW === 4 ? '굵게' : '가늘게'; };
+    $('#wbUndo').onclick = () => { const mine = Object.entries(room.board || {}).filter(([, s]) => s.p === PID).sort((a, b) => b[1].t - a[1].t)[0]; if (mine) BE.update(code, { ['board/' + mine[0]]: null }); };
+    $('#wbMine').onclick = () => { const p = {}; Object.entries(room.board || {}).forEach(([k, s]) => { if (s.p === PID) p['board/' + k] = null; }); if (Object.keys(p).length) BE.update(code, p); };
+    $('#wbAll').onclick = () => BE.update(code, { board: null });
+  }
+  drawWB();
+}
+function drawWB(live){
+  const cv = $('#wbc'); if (!cv || !room) return;
+  const g = cv.getContext('2d');
+  g.fillStyle = '#1b2a24'; g.fillRect(0, 0, 800, 500);
+  g.font = '700 17px "Noto Sans KR", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  for (const n of wbNodes()) {
+    const w = g.measureText(n.name).width + 24;
+    g.fillStyle = n.color; g.fillRect(n.x - w / 2, n.y - 18, w, 36);
+    g.fillStyle = '#1b0b20'; g.fillText(n.name, n.x, n.y + 1);
+  }
+  const strokes = Object.values(room.board || {}).sort((a, b) => a.t - b.t).map(s => ({ c: s.c, w: s.w, pts: String(s.d).split(' ').map(x => x.split(',').map(Number)) }));
+  if (live) strokes.push(live);
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  for (const s of strokes) { g.strokeStyle = s.c; g.lineWidth = s.w; g.beginPath(); s.pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); }
+}
 
 function renderActs(){
   const ph = room.phase, p = meP();
   let h = '';
   if (ph === 'brief' || isTalk(ph)) {
-    const done = p?.skip === ph;
-    h += `<button class="${done ? 'ghost' : 'pri'}" id="skipBtn">${done ? '넘어가기 취소' : (ph === 'brief' ? '준비 완료' : '토론 끝, 넘어가기')}</button>`;
-    const n = players().filter(x => x.skip === ph).length;
-    h += `<span class="mut" style="font-size:14px">${n}/${players().length}명이 넘어가기를 눌렀어요</span>`;
+    const done = p?.skip === ph, H = humans();
+    h += `<button class="${done ? 'ghost' : 'pri'}" id="skipBtn">${done ? '넘어가기 취소' : (ph === 'brief' ? '다 외웠어요' : '토론 끝, 넘어가기')}</button>`;
+    h += `<span class="mut" style="font-size:14px">${H.filter(x => x.skip === ph).length}/${H.length}명이 넘어가기를 눌렀어요</span>`;
   }
-  if (isSearch(ph)) h += `<span class="mut" style="font-size:14px">지도에서 <b style="color:var(--bulb)">숫자</b>가 남은 단서 수예요. 장소를 눌러 카드를 뒤집으세요.</span>`;
+  if (isSearch(ph)) h += `<span class="mut" style="font-size:14px">장소를 누르면 내 말이 그곳으로 이동해요. 노란 숫자는 남은 물건 수.</span>`;
   h += `<button class="ghost" id="tutBtn" style="margin-left:auto">게임 방법</button>`;
   $('#actRow').innerHTML = h;
   const sb = $('#skipBtn'); if (sb) sb.onclick = () => BE.update(code, { ['players/' + PID + '/skip']: p?.skip === ph ? null : ph });
@@ -1006,94 +1378,62 @@ function renderActs(){
 
 function renderTabs(){
   const pubN = Object.values(room.clues || {}).filter(c => c.pub).length;
-  const mine = Object.values(room.clues || {}).filter(c => c.by === PID).length;
-  const T = [['role', '내 역할'], ['board', `단서판${pubN ? `<span class="dot">${pubN}</span>` : ''}`], ['mine', `내 단서${mine ? `<span class="dot">${mine}</span>` : ''}`], ['chat', '채팅']];
+  const T = [['role', '내 역할'], ['case', '사건'], ['people', '인물'], ['clue', `단서${pubN ? `<span class="dot">${pubN}</span>` : ''}`], ['chat', '채팅']];
   if (room.phase === 'vote') T.unshift(['vote', '투표']);
   if (!T.find(t => t[0] === tab)) tab = 'role';
   $('#tabs').innerHTML = T.map(([k, l]) => `<button data-tab="${k}" class="${tab === k ? 'on' : ''}">${l}</button>`).join('');
 }
-$('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) { tab = b.dataset.tab; renderTabs(); renderPane(); } });
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) { tab = b.dataset.tab; renderTabs(); renderPane(); $('#pane').scrollTop = 0; } });
 
 let chatDraft = '';
 function renderPane(){
   const pane = $('#pane');
   pane.style.padding = tab === 'chat' ? '0' : '16px';
-  if (tab === 'role') pane.innerHTML = roleHTML();
-  else if (tab === 'board') pane.innerHTML = boardHTML();
-  else if (tab === 'mine') pane.innerHTML = mineHTML();
-  else if (tab === 'vote') pane.innerHTML = voteHTML();
-  else if (tab === 'chat') renderChat();
+  if (tab === 'chat') { renderChat(); return; }
+  const st = pane.scrollTop;
+  pane.innerHTML = tab === 'role' ? roleHTML() : tab === 'case' ? caseHTML() : tab === 'people' ? peopleHTML() : tab === 'clue' ? clueTabHTML() : voteHTML();
+  pane.scrollTop = st;
 }
 function roleHTML(){
   const R = myRole(); if (!R) return '<div class="empty">역할 배정 중...</div>';
   const q = meP()?.quiz;
-  const others = players().filter(p => p.id !== PID).map(p => { const r = roleOf(p.id); return `<div class="clue" style="border-left-color:${r?.color}"><h4>${esc(r?.name)} <span class="mut" style="font-weight:400">· ${esc(r?.job)} · ${esc(p.name)}</span></h4><p>${esc(r?.pub)}</p><p style="margin-top:6px"><b style="color:${R.color}">나와의 관계</b> ${R.rel[p.role] || ''}</p></div>`; }).join('');
-  return `<div class="role">
-    <div class="mut" style="font-size:13px">당신의 역할</div>
-    <h3 style="color:${R.color}">${R.name} <span style="font-size:18px" class="mut">(${R.age})</span></h3>
-    <div class="job">${R.job} · ${R.pub}</div>
-    <div class="secret ${R.culprit ? '' : 'inn'}"><div class="lab">${R.culprit ? '당신이 범인입니다' : '당신은 범인이 아닙니다'}</div>${V(R.secret)}</div>
-    <div class="clue mine"><h4>외울 알리바이 (남들에게 이렇게 말하세요)</h4><div class="tl">${R.claim.map(([t, x]) => `<b>${t}</b><span>${x}</span>`).join('')}</div>
-      <button class="${q == null ? 'pri' : 'ghost'}" id="quizBtn">${q == null ? '암기 테스트 보기' : `암기 테스트 ${q}/3 · 다시 보기`}</button></div>
-    <div class="lab disp" style="font-size:18px;margin-top:14px">그날 밤 실제로 한 일 <span class="mut" style="font-family:'Noto Sans KR';font-size:13px">(나만 앎)</span></div>
-    <div class="tl">${V(R.truth).map(([t, x]) => `<b>${t}</b><span>${x}</span>`).join('')}</div>
-    <div class="clue"><h4>전략 힌트</h4><p>${R.tips}</p></div>
-    <div class="clue"><h4>개인 미션</h4><p>${R.mission}</p></div>
-    <div class="lab disp" style="font-size:18px;margin:18px 0 6px">사건 개요</div>
-    <ul class="facts">${CASE.facts.map(f => `<li>${f}</li>`).join('')}</ul>
-    <div class="lab disp" style="font-size:18px;margin:18px 0 6px">다른 용의자와 나의 관계</div>${others}
-  </div>`;
+  return `<div class="hero"><div class="av" style="background:${R.color}">${R.name[0]}</div><div><div class="mut" style="font-size:13px">나는</div><h3 style="color:${R.color}">${R.name} <span class="mut" style="font-size:18px">${R.age}세</span></h3><div>${R.job}</div></div></div>
+    <div class="sec"><div class="box ${R.culprit ? 'red' : 'green'}"><b style="font-size:18px">${R.culprit ? '당신이 범인입니다' : '당신은 범인이 아닙니다'}</b></div></div>
+    <div class="sec"><h4><span class="num">1</span>나는 누구?</h4><div class="box">${R.pub}</div></div>
+    <div class="sec"><h4><span class="num">2</span>사장을 미워할 이유 <small>(동기)</small></h4><div class="box yel">${R.motive}</div></div>
+    <div class="sec"><h4><span class="num">3</span>내 비밀</h4><div class="box ${R.culprit ? 'red' : ''}">${V(R.secret)}</div></div>
+    <div class="sec"><h4><span class="num">4</span>외울 알리바이 <small>남들에게 이렇게 말하세요</small></h4>
+      <div class="box"><div class="tl">${R.claim.map(([t, x]) => `<b>${t}</b><span>${x}</span>`).join('')}</div>
+      <button class="${q == null ? 'pri' : 'ghost'}" id="quizBtn" style="margin-top:10px">${q == null ? '암기 테스트 보기' : `암기 테스트 ${q}/3 · 다시 보기`}</button></div></div>
+    <div class="sec"><h4><span class="num">5</span>그날 밤 진짜로 한 일 <small>나만 알아요</small></h4><div class="box"><div class="tl">${V(R.truth).map(([t, x]) => `<b>${t}</b><span>${x}</span>`).join('')}</div></div></div>
+    <div class="sec"><h4><span class="num">6</span>전략 힌트</h4><div class="box">${R.tips}</div></div>
+    <div class="sec"><h4><span class="num">7</span>개인 미션</h4><div class="box">${R.mission}</div></div>
+    <p class="mut" style="font-size:14px">사건 내용은 [사건] 탭, 다른 사람과의 관계는 [인물] 탭에 있어요.</p>`;
 }
-document.addEventListener('click', e => { if (e.target.closest('#quizBtn')) quiz(); });
-function quiz(){
-  const R = myRole(); if (!R) return;
-  const Q = R.quiz.map(([q, opts, a]) => { const o = shuffle(opts.map((t, i) => ({ t, ok: i === a }))); return { q, o }; });
-  let i = 0, score = 0;
-  const draw = () => {
-    const { q, o } = Q[i];
-    modal(`<div class="tut"><div class="mut">암기 테스트 ${i + 1}/${Q.length} · 실제가 아니라 <b>남들에게 말할 내용</b> 기준 (마지막 문항 제외)</div><h3 style="font-size:22px;margin:10px 0">${q}</h3>
-      <div style="display:grid;gap:8px">${o.map((x, k) => `<button data-qa="${k}" style="text-align:left">${x.t}</button>`).join('')}</div></div>`);
-    document.querySelectorAll('[data-qa]').forEach(b => b.onclick = () => {
-      const ok = o[+b.dataset.qa].ok; if (ok) score++;
-      b.style.background = ok ? '#1f6b52' : '#7a2030'; beep(ok ? 880 : 220, .12, ok ? 'sine' : 'sawtooth', .08);
-      document.querySelectorAll('[data-qa]').forEach(x => x.disabled = true);
-      setTimeout(() => { if (++i < Q.length) draw(); else finish(); }, 550);
-    });
-  };
-  const finish = () => {
-    BE.update(code, { ['players/' + PID + '/quiz']: score });
-    modal(`<div class="tut"><div class="pg">${score}/${Q.length}</div><h3>${score === Q.length ? '완벽해요!' : '한 번 더 보고 가세요'}</h3><p class="mut">${score === Q.length ? '이제 연기만 남았습니다.' : '틀린 부분은 역할 카드에서 다시 확인하세요. 테스트는 몇 번이든 다시 볼 수 있어요.'}</p>
-      <div class="row"><button class="ghost" id="qAgain">다시 보기</button>${room.phase === 'brief' && meP()?.skip !== 'brief' ? '<button class="pri" id="qReady" style="margin-left:auto">준비 완료</button>' : '<button class="pri" id="qClose" style="margin-left:auto">닫기</button>'}</div></div>`);
-    $('#qAgain').onclick = quiz;
-    const r = $('#qReady'); if (r) r.onclick = () => { BE.update(code, { ['players/' + PID + '/skip']: 'brief' }); closeModal(); };
-    const c = $('#qClose'); if (c) c.onclick = closeModal;
-  };
-  draw();
+function caseHTML(){
+  return `<div class="sec"><h4>사건 개요</h4><dl class="facts">${CASE.facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>
+    <div class="sec"><h4>배경</h4><div class="box">${CASE.background}</div></div>
+    <div class="sec"><h4>시신 조사</h4><div class="box">시신 곁의 손목시계, 주머니, <b>사장의 휴대폰 메시지</b>를 볼 수 있어요. 수색 횟수를 쓰지 않아요.<br><button class="pri" id="bodyBtn" style="margin-top:8px">시신 조사하기</button></div></div>
+    <div class="sec"><h4>장소</h4>${LOCS.map(l => `<div class="box" style="margin-bottom:6px"><b>${l.name}</b> <span class="mut">${l.desc}</span></div>`).join('')}</div>`;
 }
-const clueHTML = (C0, st, opts = {}) => { const C = CT(C0); return `<div class="clue ${st.by === PID ? 'mine' : ''}">
-  <div class="by">${LOCS.find(l => l.id === C.loc).name} · ${st.by === PID ? '내가 찾음' : esc(charName(st.by)) + ' 발견'}${st.pub ? '' : ' · 숨김'}</div>
-  <h4>${C.t}</h4><p>${C.x}</p>${opts.btn ? `<button class="pri" data-pub="${C.id}">모두에게 공개</button>` : ''}</div>`; };
-function boardHTML(){
+function peopleHTML(){
+  const R = myRole();
+  return `<p class="mut" style="margin-top:0">모두 사장과 사이가 좋지 않았어요. 노란 글씨 소문은 모두가 아는 이야기예요.</p>` + players().map(p => {
+    const r = roleOf(p.id), me = p.id === PID;
+    return `<div class="person">${avatar(p.id)}<div style="flex:1"><b style="color:${r?.color}">${esc(r?.name)}</b> <span class="mut" style="font-size:14px">${r?.age}세 · ${esc(r?.job)} · ${esc(p.name)}${me ? ' (나)' : ''}</span>
+      <div style="font-size:15px">${esc(r?.pub)}</div><div class="rum">소문: ${esc(r?.rumor)}</div>
+      ${!me && R?.rel[p.role] ? `<div class="rel"><b>내가 아는 것</b> · ${R.rel[p.role]}</div>` : ''}</div></div>`;
+  }).join('');
+}
+const clueCard = (C0, btn) => { const C = CT(C0), st = clueState(C.id); return `<div class="clue ${st.by === PID ? 'mine' : ''}"><div>${ART.icon(C.ico, 40)}</div><div style="flex:1">
+  <div class="by">${locName(C.loc)} · ${st.by === PID ? '내가 찾음' : esc(charName(st.by)) + ' 발견'}${st.pub ? '' : ' · 숨김'}${isMine(C) ? ' · <span style="color:var(--ac)">나와 관련</span>' : ''}</div>
+  <h4>${C.t}</h4><p>${C.x}</p>${btn ? `<button class="pri" data-pub="${C.id}">모두에게 공개</button>` : ''}</div></div>`; };
+function clueTabHTML(){
   const pubs = CLUES.filter(c => clueState(c.id)?.pub).sort((a, b) => (clueState(b.id).pt || 0) - (clueState(a.id).pt || 0));
-  if (!pubs.length) return '<div class="empty">아직 공개된 단서가 없어요.<br>단서를 찾으면 공개해서 모두와 나누세요.</div>';
-  return pubs.map(c => clueHTML(c, clueState(c.id))).join('');
-}
-function mineHTML(){
-  const mine = CLUES.filter(c => clueState(c.id)?.by === PID);
-  if (!mine.length) return `<div class="empty">아직 찾은 단서가 없어요.${isSearch(room.phase) ? '<br>지도에서 장소를 눌러 보세요!' : ''}</div>`;
-  const hid = mine.filter(c => !clueState(c.id).pub), pub = mine.filter(c => clueState(c.id).pub);
-  return (hid.length ? `<div class="mut" style="font-size:13px;margin-bottom:8px">숨긴 단서 ${hid.length}개 · 다른 사람에게 개수가 보입니다</div>` : '') +
-    hid.map(c => clueHTML(c, clueState(c.id), { btn: room.phase !== 'end' })).join('') + pub.map(c => clueHTML(c, clueState(c.id))).join('');
-}
-document.addEventListener('click', e => {
-  const b = e.target.closest('[data-pub]'); if (!b) return;
-  publish(b.dataset.pub);
-});
-async function publish(id){
-  const st = clueState(id); if (!st || st.by !== PID || st.pub) return;
-  await BE.update(code, { ['clues/' + id + '/pub']: true, ['clues/' + id + '/pt']: BE.now() });
-  BE.push(code, 'chat', { s: 1, m: `${J(charName(PID),'이','가')} 단서 공개: ${CL(id).t}`, t: BE.now() });
-  beep(600, .15);
+  const mine = CLUES.filter(c => clueState(c.id)?.by === PID && !clueState(c.id).pub);
+  const seg = `<div class="seg"><button data-cf="pub" class="${clueFilter === 'pub' ? 'on' : ''}">공개된 단서 ${pubs.length}</button><button data-cf="mine" class="${clueFilter === 'mine' ? 'on' : ''}">내가 숨긴 단서 ${mine.length}</button></div>`;
+  if (clueFilter === 'pub') return seg + (pubs.length ? pubs.map(c => clueCard(c)).join('') : '<div class="empty">아직 공개된 단서가 없어요.</div>');
+  return seg + (mine.length ? mine.map(c => clueCard(c, true)).join('') : `<div class="empty">숨긴 단서가 없어요.${isSearch(room.phase) ? '<br>지도에서 장소를 눌러 물건을 찾아보세요!' : ''}</div>`);
 }
 function renderChat(){
   const pane = $('#pane');
@@ -1101,109 +1441,130 @@ function renderChat(){
     pane.innerHTML = `<div class="chat"><div class="msgs" id="msgs"></div><form class="chatin" id="chatF"><input id="chatIn" maxlength="200" placeholder="${esc(J(myRole()?.name || '나', '으로', '로'))} 말하기" autocomplete="off"><button class="pri">보내기</button></form></div>`;
     $('#chatIn').value = chatDraft;
     $('#chatIn').oninput = e => chatDraft = e.target.value;
-    $('#chatF').onsubmit = e => {
-      e.preventDefault(); const m = $('#chatIn').value.trim(); if (!m) return;
-      BE.push(code, 'chat', { p: PID, m, t: BE.now() }); $('#chatIn').value = ''; chatDraft = '';
-    };
+    $('#chatF').onsubmit = e => { e.preventDefault(); const m = $('#chatIn').value.trim(); if (!m) return; BE.push(code, 'chat', { p: PID, m, t: BE.now() }); $('#chatIn').value = ''; chatDraft = ''; };
   }
   const msgs = Object.values(room.chat || {}).sort((a, b) => a.t - b.t).slice(-150);
   const box = $('#msgs'), atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 60;
-  box.innerHTML = msgs.map(m => m.s ? `<div class="msg sys">${esc(m.m)}</div>` : `<div class="msg"><b style="color:${roleOf(m.p)?.color || '#fff'}">${esc(charName(m.p))}</b>${esc(m.m)}</div>`).join('');
+  box.innerHTML = msgs.map(m => m.s ? `<div class="msg sys ${m.hl ? 'hl' : ''}">${esc(m.m)}</div>` : `<div class="msg"><b style="color:${roleOf(m.p)?.color || '#fff'}">${esc(charName(m.p))}</b>${esc(m.m)}</div>`).join('');
   if (atBottom) box.scrollTop = box.scrollHeight;
 }
+document.addEventListener('click', e => {
+  const t = e.target;
+  if (t.closest('[data-showclue]')) { showClue(t.closest('[data-showclue]').dataset.showclue); return; }
+  if (t.closest('[data-int]')) { interrogate(t.closest('[data-int]').dataset.int); return; }
+  if (t.closest('[data-cf]')) { clueFilter = t.closest('[data-cf]').dataset.cf; renderPane(); return; }
+  if (t.closest('[data-pub]')) { publishAs(PID, t.closest('[data-pub]').dataset.pub); return; }
+  if (t.closest('#quizBtn')) { quiz(); return; }
+  if (t.closest('#bodyBtn')) { openBody(); return; }
+  const v = t.closest('[data-vote]'); if (v && room?.phase === 'vote') { BE.update(code, { ['votes/' + PID]: v.dataset.vote }); beep(500, .1); }
+});
 
-/* ---------- 수색 ---------- */
-$('#mapwrap').addEventListener('click', e => { const g = e.target.closest('.loc'); if (g && !g.classList.contains('off')) openLocation(g.dataset.loc); });
-$('#mapwrap').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const g = e.target.closest('.loc'); if (g && !g.classList.contains('off')) { e.preventDefault(); openLocation(g.dataset.loc); } } });
-function openLocation(id, refresh){
-  if (!isSearch(room.phase)) { if (openLoc) closeModal(); return; }
-  if (refresh && !$('#ov .locm')) return;
-  openLoc = id;
-  const L = LOCS.find(l => l.id === id), rd = PH[room.phase].round;
-  const left = perRound(players().length) - myClaimsThisRound();
-  const cards = CLUES.filter(c => c.loc === id).map(CT).map(c => {
-    const st = clueState(c.id);
-    if (c.r > rd) return `<div class="fc locked">2차 수색에서<br>열림</div>`;
-    if (st) return `<div class="fc taken">${st.by === PID ? '<b>내가 가져감</b><br>' + c.t : esc(J(charName(st.by), '이', '가')) + '<br>가져감'}</div>`;
-    return `<button class="fc down" data-claim="${c.id}" ${left <= 0 ? 'disabled' : ''}><span><span class="q">?</span>${c.r === 2 ? '새 단서' : '단서'}</span></button>`;
-  }).join('');
-  const m = modal(`<div class="locm"><h3>${L.name}</h3><div class="mut">남은 수색 <b style="color:var(--bulb)">${Math.max(0, left)}</b>회 · 카드를 눌러 가져가세요. 누가 가져갔는지는 모두에게 보여요.</div>
-    <div class="cards">${cards}</div><button class="ghost" id="locClose">닫기</button></div>`);
-  $('#locClose').onclick = closeModal;
-  m.querySelectorAll('[data-claim]').forEach(b => b.onclick = () => claim(b.dataset.claim));
-}
-let claiming = false;
-async function claim(id){
-  if (claiming) return; claiming = true;
-  try {
-    const rd = PH[room.phase]?.round;
-    if (!rd || myClaimsThisRound() >= perRound(players().length)) { toast('이번 라운드 수색 횟수를 다 썼어요'); return; }
-    const ok = await BE.claim(code, 'clues/' + id, { by: PID, pub: false, t: BE.now(), rd });
-    if (!ok) { toast('한발 늦었어요! 다른 사람이 가져갔어요'); beep(200, .25, 'sawtooth', .08); return; }
-    grab();
-    const C = CL(id);
-    BE.push(code, 'chat', { s: 1, m: `${J(charName(PID),'이','가')} ${LOCS.find(l => l.id === C.loc).name}에서 단서를 가져갔습니다`, t: BE.now() });
-    openLoc = null;
-    const m = modal(`<div class="reveal flip"><div class="mut">${LOCS.find(l => l.id === C.loc).name}에서 발견</div><h3>${C.t}</h3><p style="font-size:17px">${C.x}</p>
-      <div class="row" style="margin-top:16px"><button class="pri" id="rvPub">모두에게 공개</button><button class="ghost" id="rvHide">일단 숨기기</button></div>
-      <p class="mut" style="font-size:13px">숨겨도 나중에 [내 단서]에서 공개할 수 있어요. 숨긴 개수는 모두에게 보입니다.</p></div>`);
-    $('#rvPub').onclick = () => { publish(id); closeModal(); };
-    $('#rvHide').onclick = closeModal;
-  } finally { claiming = false; }
+/* 암기 테스트 */
+function quiz(){
+  const R = myRole(); if (!R) return;
+  const Q = R.quiz.map(([q, opts, a]) => ({ q, o: shuffle(opts.map((t, i) => ({ t, ok: i === a }))) }));
+  let i = 0, score = 0;
+  const draw = () => {
+    const { q, o } = Q[i];
+    modal(`<div class="tut"><div class="mut">암기 테스트 ${i + 1}/${Q.length}</div><h3 style="font-size:22px;margin:10px 0">${q}</h3>
+      <div style="display:grid;gap:8px">${o.map((x, k) => `<button data-qa="${k}" style="text-align:left">${x.t}</button>`).join('')}</div></div>`);
+    $$('[data-qa]').forEach(b => b.onclick = () => {
+      const ok = o[+b.dataset.qa].ok; if (ok) score++;
+      b.style.background = ok ? '#1f6b52' : '#7a2030'; beep(ok ? 880 : 220, .12, ok ? 'sine' : 'sawtooth', .08);
+      $$('[data-qa]').forEach(x => x.disabled = true);
+      setTimeout(() => { if (++i < Q.length) draw(); else finish(); }, 700);
+    });
+  };
+  const finish = () => {
+    BE.update(code, { ['players/' + PID + '/quiz']: score });
+    modal(`<div class="tut"><div class="pg">${score}/${Q.length}</div><h3>${score === Q.length ? '완벽해요!' : '한 번 더 보고 가세요'}</h3><p class="mut">${score === Q.length ? '이제 연기만 남았어요.' : '내 역할 탭에서 다시 확인하세요. 몇 번이든 다시 볼 수 있어요.'}</p>
+      <div class="row"><button class="ghost" id="qAgain">다시 보기</button>${room.phase === 'brief' && meP()?.skip !== 'brief' ? '<button class="pri" id="qReady" style="margin-left:auto">다 외웠어요</button>' : '<button class="pri" id="qClose" style="margin-left:auto">닫기</button>'}</div></div>`);
+    $('#qAgain').onclick = quiz;
+    const r = $('#qReady'); if (r) r.onclick = () => { BE.update(code, { ['players/' + PID + '/skip']: 'brief' }); closeModal(); };
+    const c = $('#qClose'); if (c) c.onclick = closeModal;
+  };
+  draw();
 }
 
-/* ---------- 투표 ---------- */
+/* 투표 */
 function voteHTML(){
-  const my = room.votes?.[PID];
-  const n = Object.keys(room.votes || {}).length;
+  const my = room.votes?.[PID], n = Object.keys(room.votes || {}).length;
   return `<h3 class="disp" style="font-size:26px">범인은 누구인가?</h3><p class="mut">한 명을 고르세요. 마감 전까지 바꿀 수 있어요. (${n}/${players().length}명 투표)</p>
     <div class="votepick">${players().filter(p => p.id !== PID).map(p => { const R = roleOf(p.id); return `<button data-vote="${p.id}" class="${my === p.id ? 'sel' : ''}"><b style="color:${R.color};font-size:18px">${R.name}</b><span class="mut" style="font-size:13px">${R.job} · ${esc(p.name)}</span></button>`; }).join('')}</div>`;
 }
-document.addEventListener('click', e => {
-  const b = e.target.closest('[data-vote]'); if (!b || room?.phase !== 'vote') return;
-  BE.update(code, { ['votes/' + PID]: b.dataset.vote }); beep(500, .1);
-});
+
+/* ---------- 컷신 (시작 장면 / 사건의 전말) ---------- */
+let cutTimers = [];
+function closeCut(){ cutTimers.forEach(t => { clearTimeout(t); clearInterval(t); }); cutTimers = []; $('#cutHost').innerHTML = ''; }
+function playCut(scenes, done, isEnd){
+  closeCut();
+  const list = scenes.filter(s => !s.need || has(s.need));
+  let i = 0;
+  const finish = () => { closeCut(); done && done(); if (isEnd) renderEnd(true); };
+  const draw = () => {
+    cutTimers.forEach(t => { clearTimeout(t); clearInterval(t); }); cutTimers = [];
+    if (i >= list.length) { finish(); return; }
+    const s = list[i], bg = V(s.bg), who = V(s.who) || [];
+    const cap = typeof s.cap === 'function' ? (bg === 'cast' && !isEnd ? s.cap(players().length) : s.cap(has)) : s.cap;
+    let extra = '';
+    if (bg === 'cast') { const ps = players(); ps.forEach((p, k) => { const R = roleOf(p.id); extra += ART.figure(R?.color || '#888', R?.name || '?', 400 - (ps.length - 1) * 64 + k * 128, 170, .9); }); }
+    else who.forEach((r, k) => { const R = r === 'V' ? { color: '#9a9aa8', name: CASE.victim.name } : ROLES[r]; extra += ART.figure(R.color, R.name, 400 - (who.length - 1) * 120 + k * 240, 185, 1); });
+    const say = (s.say || []).map(([r, t]) => `<div style="display:none"><b>${r === 'V' ? CASE.victim.name : ROLES[r].name}</b>${esc(t)}</div>`).join('');
+    $('#cutHost').innerHTML = `<div class="cut" role="dialog" aria-label="장면"><div class="stage">${ART.scene(bg === 'cast' ? 'park' : bg, { body: s.body, extra })}
+      ${s.time ? `<div class="stamp">${s.time}<small>${V(s.place) || ''}</small></div>` : ''}<div class="say">${say}</div></div>
+      <div class="capbox"><div class="cap" id="cap"></div><div class="ctl"><span class="mut" style="margin-right:auto;align-self:center;font-size:13px">${isEnd ? '사건의 전말' : '사건 발생'} · ${i + 1} / ${list.length}</span><button class="ghost" id="cutSkip">건너뛰기</button><button class="pri" id="cutNext">다음</button></div></div></div>`;
+    if (bg === 'red' || bg === 'dark' || s.body) thud(); else beep(220, .3, 'triangle', .05);
+    $('#cutSkip').onclick = finish; $('#cutNext').onclick = () => { i++; draw(); };
+    const capEl = $('#cap'), bubbles = $$('.cut .say div');
+    const showSay = (j = 0) => {
+      if (j < bubbles.length) cutTimers.push(setTimeout(() => { bubbles[j].style.display = ''; beep(500 + j * 60, .06); showSay(j + 1); }, 900));
+      else cutTimers.push(setTimeout(() => { i++; draw(); }, 3200 + bubbles.length * 900));
+    };
+    let k = 0;
+    const ty = setInterval(() => { k++; capEl.textContent = cap.slice(0, k); if (k >= cap.length) { clearInterval(ty); showSay(); } }, 55);
+    cutTimers.push(ty);
+  };
+  draw();
+}
 
 /* ---------- 결말 ---------- */
-function renderEnd(){
-  if ($('#endView').dataset.done === String(room.ends) + Object.keys(room.votes || {}).length) return;
+function renderEnd(force){
+  if ($('.cut') && !force) { $('#endView').innerHTML = '<div class="empty">사건의 전말을 보는 중...</div>'; $('#endView').dataset.done = ''; return; }
+  const sig = String(room.ends) + Object.keys(room.votes || {}).length + players().length;
+  if ($('#endView').dataset.done === sig && !force) return;
   const ps = players(), cul = ps.find(p => p.role === CASE.culprit);
   const tally = {}; ps.forEach(p => tally[p.id] = 0);
   Object.values(room.votes || {}).forEach(v => { if (v in tally) tally[v]++; });
   const max = Math.max(0, ...Object.values(tally));
   const top = Object.keys(tally).filter(k => tally[k] === max && max > 0);
   const caught = cul && top.length === 1 && top[0] === cul.id;
-  const iAmCul = meP()?.role === CASE.culprit;
-  const win = iAmCul ? !caught : caught;
+  const iAmCul = meP()?.role === CASE.culprit, win = iAmCul ? !caught : caught;
   const R = ROLES[CASE.culprit];
   const keyHidden = CLUES.filter(c => c.k && !clueState(c.id)?.pub).map(CT);
-  $('#endView').dataset.done = String(room.ends) + Object.keys(room.votes || {}).length;
+  $('#endView').dataset.done = sig;
   $('#endView').innerHTML = `
-    <div class="verdict">
-      <div class="mut">범인은</div>
-      <div class="disp who">${R.name}</div>
-      <div class="mut">${R.job} · 플레이어 ${esc(cul?.name || '없음')}</div>
+    <div class="verdict"><div class="mut">범인은</div><div class="disp who">${R.name}</div><div class="mut">${R.job} · 플레이어 ${esc(cul?.name || '')}</div>
       <div class="res disp" style="color:${win ? 'var(--mint)' : 'var(--ac)'}">${caught ? '범인 검거! 수사팀 승리' : '범인이 빠져나갔다! 범인 승리'} · ${win ? '당신의 승리' : '당신의 패배'}</div>
-    </div>
+      <button class="ghost" id="replayCut" style="margin-top:14px">사건의 전말 다시 보기</button></div>
     <section><h2>투표 결과</h2><div class="votes">${ps.map(p => `<div class="vrow ${p.id === cul?.id ? 'cul' : ''}"><span><b style="color:${roleOf(p.id).color}">${roleOf(p.id).name}</b> <span class="mut">${esc(p.name)}</span></span><div><div class="b" style="width:${max ? tally[p.id] / max * 100 : 0}%"></div></div><b>${tally[p.id]}</b></div>`).join('')}</div>
     <p class="mut" style="font-size:14px">${ps.map(p => `${esc(charName(p.id))} → ${room.votes?.[p.id] ? esc(charName(room.votes[p.id])) : '기권'}`).join(' · ')}</p></section>
-    <section><h2>그날 밤의 진실</h2><div class="tl">${TRUTH.map(e => typeof e[0] === 'function' ? e[0](has) : e).map(([t, x]) => `<b>${t}</b><span>${x}</span>`).join('')}</div>
-    ${keyHidden.length ? `<p class="mut">끝까지 공개되지 않은 결정적 단서: ${keyHidden.map(c => c.t + (clueState(c.id) ? ` (${esc(J(charName(clueState(c.id).by), '이', '가'))} 숨김)` : ' (아무도 못 찾음)')).join(', ')}</p>` : ''}</section>
-    <section><h2>모두의 비밀</h2><div class="grid2">${ps.map(p => { const r = roleOf(p.id); return `<div class="clue" style="border-left-color:${r.color}"><h4>${r.name} <span class="mut" style="font-weight:400">· ${esc(p.name)}</span></h4><p>${V(r.secret)}</p><p class="mut" style="margin-top:6px;font-size:14px">미션: ${r.mission}</p></div>`; }).join('')}</div></section>
+    ${keyHidden.length ? `<section><h2>끝까지 안 나온 결정적 증거</h2>${keyHidden.map(c => `<div class="clue"><div>${ART.icon(c.ico, 40)}</div><div><h4>${c.t}</h4><p>${c.x}</p><div class="by">${clueState(c.id) ? esc(J(charName(clueState(c.id).by), '이', '가')) + ' 숨김' : '아무도 못 찾음'}</div></div></div>`).join('')}</section>` : ''}
+    <section><h2>모두의 비밀</h2><div class="grid2">${ps.map(p => { const r = roleOf(p.id); return `<div class="person" style="display:block"><b style="color:${r.color}">${r.name}</b> <span class="mut">· ${esc(p.name)}</span><p style="margin:6px 0">${V(r.secret)}</p><div class="rum">동기: ${r.motive}</div><p class="mut" style="font-size:14px">미션: ${r.mission}</p></div>`; }).join('')}</div></section>
     <section class="row">${amHost() ? '<button class="pri" id="againBtn">같은 멤버로 대기실로</button>' : '<span class="mut">방장이 다시 하기를 누르면 대기실로 돌아갑니다.</span>'}<button class="ghost" id="homeBtn">처음으로</button></section>`;
+  $('#replayCut').onclick = () => playCut(ENDING, null, true);
   const ab = $('#againBtn'); if (ab) ab.onclick = () => {
-    const p = { phase: 'lobby', ends: null, clues: null, votes: null, spot: null, chat: null };
-    players().forEach(pl => { p['players/' + pl.id + '/role'] = null; p['players/' + pl.id + '/skip'] = null; p['players/' + pl.id + '/quiz'] = null; });
+    const p = { phase: 'lobby', ends: null, clues: null, votes: null, spot: null, chat: null, board: null };
+    players().forEach(pl => { for (const k of ['role', 'skip', 'quiz', 'at']) p[`players/${pl.id}/${k}`] = null; });
     BE.update(code, p); $('#endView').dataset.done = '';
   };
   $('#homeBtn').onclick = leave;
 }
 
-/* ---------- 튜토리얼 ---------- */
+/* ---------- 게임 방법 ---------- */
 const TUT = [
-  ['1', '당신은 용의자', '모두 사건 당일 유원지에 있던 사람 중 한 명이 됩니다. <b>범인도 이 중에 있고, 범인 본인만 그 사실을 압니다.</b> 범인은 거짓말을 해도 됩니다.'],
-  ['2', '단서는 선착순', '수색 시간에 지도에서 장소를 눌러 카드를 뒤집으세요. <b>먼저 가져간 사람만</b> 내용을 봅니다. 공개할지 숨길지는 내 마음. 단, 숨긴 개수는 모두에게 보여요.'],
-  ['3', '심문하고 지목', '토론 시간엔 [심문] 버튼으로 한 사람을 45초간 집중 추궁하세요. 마지막에 투표로 최다 득표자가 범인이면 수사팀 승리, 아니면 범인 승리!'],
+  ['1', '나는 용의자', '모두 사건 날 유원지에 있던 사람 중 한 명이 됩니다. <b>범인도 이 안에 있고, 범인 본인만 그걸 알아요.</b> [내 역할] 탭의 알리바이를 외우세요.'],
+  ['2', '돌아다니며 수색', '지도에서 장소를 누르면 그곳으로 이동해요. 방 안의 <b>물건을 먼저 누른 사람만</b> 내용을 봅니다. <b style="color:#ff5a5f">빨간 테두리</b>는 나와 관련된 물건. 숨길지 공개할지는 내 마음이에요. 시신은 누구나 조사할 수 있어요.'],
+  ['3', '증거로 심문', '토론 때 [심문]을 누르고 <b>증거를 골라</b> 한 사람을 60초간 추궁하세요. 칠판에 인물 관계를 그려도 좋아요. 마지막 투표에서 범인이 가장 많은 표를 받으면 수사팀 승리!'],
 ];
 function tutorial(){
   let i = 0;
@@ -1223,13 +1584,13 @@ $('#howBtn').onclick = tutorial;
   $('#nameIn').value = store.get('pz_name') || '';
   homeArt();
   try { BE = ONLINE ? await initFirebase() : initLocal(); }
-  catch (e) { BE = initLocal(); toast('온라인 연결에 실패해 테스트 모드로 실행합니다'); }
+  catch (e) { BE = initLocal(); }
   $('#modeNote').textContent = ONLINE ? '' : '테스트 모드: 같은 브라우저의 여러 탭끼리만 함께 플레이됩니다.';
   const r = (QS.get('r') || ses.get('pz_room') || '').toUpperCase();
   if (r) {
     $('#codeIn').value = r;
     if (await BE.exists(r)) {
-      const sub = BE.sub(r, x => { sub(); if (x?.players?.[PID]) enter(r); else { $('#nameIn').focus(); toast('이름을 적고 입장을 누르세요'); } });
+      const sub = BE.sub(r, x => { setTimeout(sub); if (x?.players?.[PID]) { SOLO = !!x.solo; enter(r); } else { $('#nameIn').focus(); toast('이름을 적고 입장을 누르세요'); } });
     }
   }
 })();
