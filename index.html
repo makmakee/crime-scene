@@ -6,9 +6,9 @@
 <title>RED HERRING · 친구들과 하는 추리 게임</title>
 <meta name="description" content="친구들과 각자 용의자가 되어 알리바이를 외우고, 사건 현장을 돌아다니며 단서를 찾고, 서로 심문해서 범인을 찾는 온라인 추리 게임. 사건을 골라서 플레이하세요.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&family=Nanum+Myeongjo:wght@400;700;800&family=IM+Fell+English+SC&family=Special+Elite&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d0b0a;--pn:#181412;--pn2:#231d19;--ln:#3a302a;--ink:#efe7dc;--mut:#a99d90;--ac:#c8202b;--mint:#8ff0d0;--bulb:#ffd166;color-scheme:dark}
+:root{--bg:#170a1c;--pn:#241030;--pn2:#2f1840;--ln:#45285a;--ink:#f7ecf3;--mut:#bfa8c6;--ac:#ff5a5f;--mint:#8ff0d0;--bulb:#ffd166;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
@@ -244,110 +244,86 @@ button.tcard:hover{border-color:var(--mut)}
 body.ingame{padding-bottom:64px}
 .sound{position:fixed;left:12px;bottom:12px;z-index:30;min-height:40px;padding:6px 12px;font-size:13px;background:#000a}
 
-/* ---------- 메인 화면: 수사 기록 ---------- */
-.kicker{font:15px "Special Elite","Nanum Myeongjo",serif;letter-spacing:.12em;color:var(--mut)}
-#home{position:relative;min-height:100%;overflow:hidden;background:radial-gradient(120% 80% at 70% 0%,#1e1512 0%,#0d0b0a 55%,#070606 100%);isolation:isolate}
-#home .grain{position:absolute;inset:-50%;z-index:-1;pointer-events:none;opacity:.11;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
-@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}}
-#home .vig{position:absolute;inset:0;z-index:-1;pointer-events:none;box-shadow:inset 0 0 220px 60px #000}
-.hbar{display:flex;justify-content:space-between;gap:12px;padding:18px max(18px,4vw) 0;font:13px "Special Elite","Nanum Myeongjo",serif;color:#7d7064;letter-spacing:.14em;text-transform:uppercase}
-.hbar b{color:var(--ac);font-weight:400}
-.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);padding:clamp(20px,4vw,48px) max(18px,4vw) 64px;max-width:1240px;margin:auto}
-.ttlwrap{position:relative;margin:8px 0 18px}
-.ttl{font-family:"IM Fell English SC","Nanum Myeongjo",serif!important;font-size:clamp(64px,9.5vw,132px)!important;line-height:.82!important;letter-spacing:-.01em;color:#efe7dc;margin:0;text-shadow:0 0 1px #000,0 2px 30px #0009}
-.ttl em{font-style:normal;color:var(--ac);display:block;margin-left:.42em;animation:flick 7s infinite}
-@keyframes flick{0%,91%,100%{opacity:1}92%{opacity:.35}93%{opacity:1}95%{opacity:.6}96%{opacity:1}}
-.fishart{display:block;width:min(430px,92%);height:auto;margin:-18px 0 0 6%;opacity:.95}
-.def{font:17px/1.75 "Nanum Myeongjo",serif;color:#cfc4b6;max-width:34em;margin:0 0 26px;border-left:2px solid var(--ac);padding-left:14px}
-.def i{font-family:"IM Fell English SC",serif;font-style:normal;color:#efe7dc;letter-spacing:.04em}
-.def small{display:block;color:#8d8073;font-size:14px;margin-top:4px}
-.rules{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #3a302a;border-bottom:1px solid #3a302a}
-.rules li{padding:12px 14px 12px 0;font:14px/1.5 "Nanum Myeongjo",serif;color:#b9ad9f}
-.rules li+li{padding-left:14px;border-left:1px solid #3a302a}
-.rules b{display:block;font:400 13px "Special Elite",monospace;color:var(--ac);letter-spacing:.1em}
-.rules strong{display:block;font:800 17px "Nanum Myeongjo",serif;color:#efe7dc;margin:2px 0}
-.dossier{display:grid;gap:14px;max-width:520px}
-.dossier label{font:13px "Special Elite","Nanum Myeongjo",serif;letter-spacing:.12em;color:#8d8073}
-.dossier input,.dossier select{background:transparent;border:0;border-bottom:1px solid #5a4b40;border-radius:0;padding:8px 2px;font:18px "Nanum Myeongjo",serif;color:#efe7dc}
-.dossier input:focus{outline:0;border-bottom-color:var(--ac)}
-.dossier input::placeholder{color:#6d6157}
-.dossier .code{font-family:"Special Elite",monospace;letter-spacing:.3em}
-.dossier .line{display:flex;gap:12px;align-items:flex-end}
-.dossier .line>input{flex:1}
-.stamp{position:relative;font:800 19px "Nanum Myeongjo",serif;letter-spacing:.2em;color:#f3e9dc;background:var(--ac);border-radius:2px;padding:14px 18px;min-height:52px;box-shadow:inset 0 0 0 2px #0003,0 10px 30px -10px #c8202b88}
-.stamp:hover:not(:disabled){background:#a3141e}
-.btn2{font:15px "Nanum Myeongjo",serif;background:transparent;border:1px solid #5a4b40;border-radius:2px;color:#efe7dc;padding:9px 16px}
-.btn2:hover{border-color:#efe7dc}
-.solo{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;color:#8d8073;font:14px "Nanum Myeongjo",serif;padding-top:6px}
-.solo select{font-size:15px}
-.dossier .note{font:13px "Nanum Myeongjo",serif;color:#7d7064}
-.filehead{font:13px "Special Elite","Nanum Myeongjo",serif;letter-spacing:.16em;color:#8d8073;margin:6px 0 14px;display:flex;justify-content:space-between}
-.folders{display:grid;gap:44px;padding-top:14px}
-.folder{position:relative;background:#c4ad84;background-image:radial-gradient(circle at 18% 30%,#0000 0 40%,#7a5f3a22 70%),radial-gradient(circle at 80% 90%,#5b432633,#0000 40%),linear-gradient(170deg,#cdb78e,#b89d72);color:#2a1f16;padding:22px 22px 18px;border-radius:0 6px 4px 4px;box-shadow:0 24px 40px -18px #000,0 2px 0 #0004;transform:rotate(-.6deg)}
-.folder:nth-child(2){transform:rotate(.8deg)}
-.folder::before{content:attr(data-tab);position:absolute;left:0;top:-22px;height:24px;padding:4px 16px;background:#c9b288;border-radius:6px 6px 0 0;font:12px "Special Elite",monospace;letter-spacing:.12em;color:#4a3a2a}
-.folder .pol{float:right;width:44%;margin:-4px -4px 10px 16px;background:#eee6d8;padding:8px 8px 22px;box-shadow:0 8px 16px -6px #000a;transform:rotate(3deg)}
-.folder .pol svg{display:block;width:100%;height:auto;filter:grayscale(.85) sepia(.35) contrast(1.15) brightness(.85)}
-.folder .pol::after{content:"";position:absolute;left:30%;top:-10px;width:40%;height:20px;background:#efe6d299;transform:rotate(-4deg)}
-.folder .pol{position:relative}
-.folder h3{font:800 30px "Nanum Myeongjo",serif!important;margin:2px 0 6px;color:#1d140d}
-.folder .tag{font:12px "Special Elite",monospace;letter-spacing:.14em;color:#6b5540}
-.folder p{font:15px/1.65 "Nanum Myeongjo",serif;margin:0 0 12px}
-.folder .typ{font:13px "Special Elite","Nanum Myeongjo",monospace;color:#4a3a2a;clear:both;border-top:1px dashed #6b554077;padding-top:8px;display:flex;gap:16px;flex-wrap:wrap}
-.folder .st{position:absolute;right:18px;bottom:12px;font:800 22px "Nanum Myeongjo",serif;letter-spacing:.2em;color:#a3141ecc;border:3px double #a3141ecc;padding:2px 10px;transform:rotate(-9deg);mix-blend-mode:multiply}
-.folder.locked{background:#2a231d;background-image:none;color:#8d8073;box-shadow:0 18px 30px -18px #000;border:1px solid #3a302a}
-.folder.locked::before{background:#2a231d;color:#8d8073;border:1px solid #3a302a;border-bottom:0}
-.folder.locked h3{color:#a99d90}
-.redact{display:inline-block;background:#0d0b0a;height:.9em;vertical-align:-1px;border-radius:1px}
-@media(max-width:860px){.hgrid{grid-template-columns:1fr}.rules{grid-template-columns:1fr}.rules li+li{border-left:0;padding-left:0;border-top:1px solid #3a302a}}
-@media (prefers-reduced-motion:reduce){#home .grain{animation:none}}
-@media(max-width:560px){#caseNo{display:none}}
-.sound{background:#0d0b0acc;border:1px solid var(--ln);border-radius:2px;font-family:"Nanum Myeongjo",serif}
+/* ---------- 메인 화면 ---------- */
+.kicker{font-size:14px;letter-spacing:.14em;color:var(--bulb);font-weight:700}
+#home{position:relative;min-height:100vh;overflow:hidden}
+.title{position:fixed;inset:0;z-index:40;display:grid;place-items:center;text-align:center;background:radial-gradient(90% 70% at 50% 40%,#3a1640 0%,#170a1c 60%,#0e0612 100%);overflow:hidden}
+.title .stars{position:absolute;inset:0;opacity:.6}
+.title .in{position:relative;z-index:2;padding:24px;transition:opacity .5s,transform .6s}
+.title h1{font-size:clamp(64px,13vw,168px);line-height:.86;letter-spacing:.02em;color:#fff;text-shadow:0 6px 40px #000a}
+.title h1 span{color:var(--ac);display:block}
+.title .fish{width:clamp(150px,22vw,260px);margin:0 auto 6px;display:block;filter:drop-shadow(0 8px 30px #ff5a5f66);animation:fishbob 3.4s ease-in-out infinite}
+@keyframes fishbob{50%{transform:translateY(-8px) rotate(-2deg)}}
+.title p{color:var(--mut);font-size:clamp(15px,2vw,19px);margin:16px auto 28px;max-width:30em}
+.title .go{font-family:"Black Han Sans";font-size:26px;padding:16px 48px;min-height:64px;border-radius:16px;letter-spacing:.06em;box-shadow:0 10px 40px -8px #ff5a5f99}
+.title .go:hover{background:#ff7377}
+.tape{pointer-events:none;position:absolute;left:-15%;width:130%;height:54px;z-index:3;background:repeating-linear-gradient(-45deg,#ffd166 0 34px,#1b0b20 34px 44px);box-shadow:0 10px 30px #000b;display:flex;align-items:center;overflow:hidden;transition:transform .9s cubic-bezier(.6,-.2,.7,1),opacity .9s}
+.tape span{background:#ffd166;color:#1b0b20;font-family:"Black Han Sans";font-size:22px;letter-spacing:.12em;white-space:nowrap;padding:3px 0;animation:tapeRun 30s linear infinite}
+.tape.t2 span{animation-direction:reverse}
+@keyframes tapeRun{to{transform:translateX(-50%)}}
+.tape.t1{top:9%;transform:rotate(-8deg)}
+.tape.t2{bottom:7%;transform:rotate(6deg)}
+.tape.t3{top:50%;transform:rotate(-2deg);opacity:.9}
+.title.open .t1{transform:translate(-120%,-40%) rotate(-28deg)}
+.title.open .t2{transform:translate(120%,40%) rotate(26deg)}
+.title.open .t3{transform:translate(0,140vh) rotate(-30deg);opacity:0}
+.title.open .in{opacity:0;transform:scale(1.08)}
+.title.open{pointer-events:none;background:transparent;transition:background .5s .5s}
+.title.gone{display:none}
+.title .tape.t3{display:none}
+.title.closed .tape.t3{display:flex}
+.title.closed .in{filter:none}
+.files{max-width:1180px;margin:auto;padding:24px 16px 80px;opacity:0;transform:translateY(16px);transition:opacity .6s .35s,transform .6s .35s}
+.files.show{opacity:1;transform:none}
+.fhead{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.fhead .fish{width:70px}
+.fhead h1{font-size:40px;line-height:.9}.fhead h1 span{color:var(--ac)}
+.fgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px;align-items:start}
+@media(max-width:860px){.fgrid{grid-template-columns:1fr}}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.steps div{background:var(--pn);border-radius:12px;padding:10px 12px;font-size:14px}
+.steps b{display:block;font-family:"Black Han Sans";font-weight:400;font-size:18px;color:var(--mint)}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <section id="home">
-  <div class="grain" aria-hidden="true"></div><div class="vig" aria-hidden="true"></div>
-  <div class="hbar"><span>Case Archive · <b>Red Herring</b></span><span id="caseNo"></span></div>
-  <div class="hgrid">
-    <div>
-      <div class="kicker">친구들과 하는 롤플레이 추리 게임</div>
-      <div class="ttlwrap"><h1 class="ttl">Red<em>Herring</em></h1><svg class="fishart" viewBox="0 0 520 170" aria-hidden="true"><defs><clipPath id="fb"><path d="M60 98 C100 46 230 40 330 74 C352 82 368 89 380 96 C368 103 352 110 330 118 C230 152 100 148 60 98Z"/></clipPath>
-<pattern id="sc" width="14" height="10" patternUnits="userSpaceOnUse"><path d="M0 10 A7 7 0 0 1 14 10" fill="none" stroke="#c8202b" stroke-width=".9" opacity=".75"/></pattern></defs>
-<g fill="none" stroke="#c8202b" stroke-linecap="round" stroke-linejoin="round">
-<path d="M74 0 V70 C74 86 56 90 54 77" stroke="#8d8073" stroke-width="1.6"/>
-<rect x="60" y="40" width="330" height="120" fill="url(#sc)" clip-path="url(#fb)" stroke="none" opacity=".55"/>
-<path d="M60 98 C100 46 230 40 330 74 C352 82 368 89 380 96 C368 103 352 110 330 118 C230 152 100 148 60 98Z" stroke-width="2.2"/>
-<path d="M380 96 L452 44 C440 70 440 122 452 148 Z" stroke-width="2"/><path d="M392 96 L440 62 M392 96 L436 132 M396 96 L446 96" stroke-width=".9" opacity=".7"/>
-<path d="M132 66 C148 84 148 114 132 132" stroke-width="1.6"/><path d="M140 70 C154 86 154 112 140 128" stroke-width=".8" opacity=".6"/>
-<path d="M205 52 L240 22 L282 62" stroke-width="1.6"/><path d="M220 46 L240 26 M236 48 L248 30 M252 52 L258 36" stroke-width=".8" opacity=".7"/>
-<path d="M230 128 L250 150 L278 124" stroke-width="1.4"/>
-<circle cx="92" cy="90" r="7" stroke-width="1.6"/><circle cx="92" cy="90" r="2.4" fill="#c8202b" stroke="none"/>
-<path d="M60 98 C70 101 78 101 86 99" stroke-width="1.2"/>
-<path d="M150 100 C200 94 280 94 360 98" stroke-width=".8" stroke-dasharray="2 5" opacity=".8"/>
-<path d="M54 80 C53 88 51 92 54 96 C57 92 55 88 54 80Z" fill="#c8202b" stroke="none" opacity=".9"/>
-</g></svg></div>
-      <p class="def"><i>red herring</i> &nbsp;진범에게서 눈을 돌리게 만드는 가짜 단서.<small>오늘 밤, 당신도 누군가의 미끼가 된다.</small></p>
-      <ol class="rules">
-        <li><b>01</b><strong>사건을 고른다</strong>방장이 열 사건 기록을 고른다.</li>
-        <li><b>02</b><strong>용의자가 된다</strong>맡을 인물을 직접 고르고 알리바이를 외운다.</li>
-        <li><b>03</b><strong>서로를 의심한다</strong>증거를 찾고, 추궁하고, 범인을 지목한다.</li>
-      </ol>
-      <div class="dossier">
-        <label for="nameIn">수사 기록에 남길 이름</label>
-        <input id="nameIn" maxlength="10" placeholder="친구들이 볼 이름" autocomplete="off">
-        <button class="stamp" id="createBtn">새 사건 열기</button>
-        <div class="line"><input id="codeIn" class="code" maxlength="12" placeholder="방 코드 4자리" aria-label="방 코드" autocomplete="off" autocapitalize="characters" spellcheck="false" lang="en" inputmode="latin"><button class="btn2" id="joinBtn">입장</button></div>
-        <div class="solo"><span>혼자라면</span><select id="botN" aria-label="봇 수"><option value="3">봇 3명 (4인)</option><option value="4">봇 4명 (5인)</option><option value="5">봇 5명 (6인)</option></select><button class="btn2" id="soloBtn">연습하기</button></div>
-        <div class="note">4~6명 · 사건당 약 25분 · 방에서 음성 채팅을 켤 수 있어요</div>
-        <div id="modeNote" class="note"></div>
-      </div>
+  <div class="title" id="titleScr">
+    <svg class="stars" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="0" cy="0" r="1.8" fill="#fff" opacity="0.25"/><circle cx="137" cy="53" r="1" fill="#fff" opacity="0.40"/><circle cx="274" cy="106" r="1" fill="#fff" opacity="0.55"/><circle cx="411" cy="159" r="1" fill="#fff" opacity="0.70"/><circle cx="548" cy="212" r="1" fill="#fff" opacity="0.25"/><circle cx="685" cy="265" r="1.8" fill="#fff" opacity="0.40"/><circle cx="22" cy="318" r="1" fill="#fff" opacity="0.55"/><circle cx="159" cy="371" r="1" fill="#fff" opacity="0.70"/><circle cx="296" cy="424" r="1" fill="#fff" opacity="0.25"/><circle cx="433" cy="477" r="1" fill="#fff" opacity="0.40"/><circle cx="570" cy="30" r="1.8" fill="#fff" opacity="0.55"/><circle cx="707" cy="83" r="1" fill="#fff" opacity="0.70"/><circle cx="44" cy="136" r="1" fill="#fff" opacity="0.25"/><circle cx="181" cy="189" r="1" fill="#fff" opacity="0.40"/><circle cx="318" cy="242" r="1" fill="#fff" opacity="0.55"/><circle cx="455" cy="295" r="1.8" fill="#fff" opacity="0.70"/><circle cx="592" cy="348" r="1" fill="#fff" opacity="0.25"/><circle cx="729" cy="401" r="1" fill="#fff" opacity="0.40"/><circle cx="66" cy="454" r="1" fill="#fff" opacity="0.55"/><circle cx="203" cy="7" r="1" fill="#fff" opacity="0.70"/><circle cx="340" cy="60" r="1.8" fill="#fff" opacity="0.25"/><circle cx="477" cy="113" r="1" fill="#fff" opacity="0.40"/><circle cx="614" cy="166" r="1" fill="#fff" opacity="0.55"/><circle cx="751" cy="219" r="1" fill="#fff" opacity="0.70"/><circle cx="88" cy="272" r="1" fill="#fff" opacity="0.25"/><circle cx="225" cy="325" r="1.8" fill="#fff" opacity="0.40"/><circle cx="362" cy="378" r="1" fill="#fff" opacity="0.55"/><circle cx="499" cy="431" r="1" fill="#fff" opacity="0.70"/><circle cx="636" cy="484" r="1" fill="#fff" opacity="0.25"/><circle cx="773" cy="37" r="1" fill="#fff" opacity="0.40"/><circle cx="110" cy="90" r="1.8" fill="#fff" opacity="0.55"/><circle cx="247" cy="143" r="1" fill="#fff" opacity="0.70"/><circle cx="384" cy="196" r="1" fill="#fff" opacity="0.25"/><circle cx="521" cy="249" r="1" fill="#fff" opacity="0.40"/><circle cx="658" cy="302" r="1" fill="#fff" opacity="0.55"/><circle cx="795" cy="355" r="1.8" fill="#fff" opacity="0.70"/><circle cx="132" cy="408" r="1" fill="#fff" opacity="0.25"/><circle cx="269" cy="461" r="1" fill="#fff" opacity="0.40"/><circle cx="406" cy="14" r="1" fill="#fff" opacity="0.55"/><circle cx="543" cy="67" r="1" fill="#fff" opacity="0.70"/><circle cx="680" cy="120" r="1.8" fill="#fff" opacity="0.25"/><circle cx="17" cy="173" r="1" fill="#fff" opacity="0.40"/><circle cx="154" cy="226" r="1" fill="#fff" opacity="0.55"/><circle cx="291" cy="279" r="1" fill="#fff" opacity="0.70"/><circle cx="428" cy="332" r="1" fill="#fff" opacity="0.25"/><circle cx="565" cy="385" r="1.8" fill="#fff" opacity="0.40"/><circle cx="702" cy="438" r="1" fill="#fff" opacity="0.55"/><circle cx="39" cy="491" r="1" fill="#fff" opacity="0.70"/><circle cx="176" cy="44" r="1" fill="#fff" opacity="0.25"/><circle cx="313" cy="97" r="1" fill="#fff" opacity="0.40"/><circle cx="450" cy="150" r="1.8" fill="#fff" opacity="0.55"/><circle cx="587" cy="203" r="1" fill="#fff" opacity="0.70"/><circle cx="724" cy="256" r="1" fill="#fff" opacity="0.25"/><circle cx="61" cy="309" r="1" fill="#fff" opacity="0.40"/><circle cx="198" cy="362" r="1" fill="#fff" opacity="0.55"/><circle cx="335" cy="415" r="1.8" fill="#fff" opacity="0.70"/><circle cx="472" cy="468" r="1" fill="#fff" opacity="0.25"/><circle cx="609" cy="21" r="1" fill="#fff" opacity="0.40"/><circle cx="746" cy="74" r="1" fill="#fff" opacity="0.55"/><circle cx="83" cy="127" r="1" fill="#fff" opacity="0.70"/><circle cx="220" cy="180" r="1.8" fill="#fff" opacity="0.25"/><circle cx="357" cy="233" r="1" fill="#fff" opacity="0.40"/><circle cx="494" cy="286" r="1" fill="#fff" opacity="0.55"/><circle cx="631" cy="339" r="1" fill="#fff" opacity="0.70"/><circle cx="768" cy="392" r="1" fill="#fff" opacity="0.25"/><circle cx="105" cy="445" r="1.8" fill="#fff" opacity="0.40"/><circle cx="242" cy="498" r="1" fill="#fff" opacity="0.55"/><circle cx="379" cy="51" r="1" fill="#fff" opacity="0.70"/><circle cx="516" cy="104" r="1" fill="#fff" opacity="0.25"/><circle cx="653" cy="157" r="1" fill="#fff" opacity="0.40"/></svg>
+    <div class="tape t1" aria-hidden="true"><span>출입 금지 · POLICE LINE · DO NOT CROSS · 출입 금지 · POLICE LINE · DO NOT CROSS · 출입 금지 · POLICE LINE · DO NOT CROSS · 출입 금지 · POLICE LINE · DO NOT CROSS · </span></div>
+    <div class="tape t2" aria-hidden="true"><span>출입 금지 · POLICE LINE · DO NOT CROSS · 출입 금지 · POLICE LINE · DO NOT CROSS · 출입 금지 · POLICE LINE · DO NOT CROSS · 출입 금지 · POLICE LINE · DO NOT CROSS · </span></div>
+    <div class="in"><svg class="fish" viewBox="0 0 120 60" aria-hidden="true"><path d="M8 30 Q30 4 70 10 Q92 14 102 30 Q92 46 70 50 Q30 56 8 30Z" fill="#ff5a5f"/><path d="M100 30 L119 12 Q113 30 119 48Z" fill="#d63a45"/><path d="M44 12 Q56 2 70 10" fill="none" stroke="#d63a45" stroke-width="4"/><circle cx="26" cy="26" r="5" fill="#170a1c"/><circle cx="27.5" cy="24.5" r="1.6" fill="#fff"/><path d="M40 18 Q48 30 40 42 M52 16 Q60 30 52 44 M64 16 Q72 30 64 44" fill="none" stroke="#ffb3b6" stroke-width="2.4" opacity=".7"/></svg>
+      <h1>RED<span>HERRING</span></h1>
+      <p>모두가 용의자. 범인은 이 안에 있다.<br>가짜 단서에 속지 말 것.</p>
+      <button class="pri go" id="goBtn">수사 시작</button>
     </div>
-    <div>
-      <div class="filehead"><span>열람 가능한 사건 기록</span><span id="fileCount"></span></div>
-      <div class="folders" id="homeThemes"></div>
+  </div>
+  <div class="files" id="files">
+    <div class="fhead"><svg class="fish" viewBox="0 0 120 60" aria-hidden="true"><path d="M8 30 Q30 4 70 10 Q92 14 102 30 Q92 46 70 50 Q30 56 8 30Z" fill="#ff5a5f"/><path d="M100 30 L119 12 Q113 30 119 48Z" fill="#d63a45"/><path d="M44 12 Q56 2 70 10" fill="none" stroke="#d63a45" stroke-width="4"/><circle cx="26" cy="26" r="5" fill="#170a1c"/><circle cx="27.5" cy="24.5" r="1.6" fill="#fff"/><path d="M40 18 Q48 30 40 42 M52 16 Q60 30 52 44 M64 16 Q72 30 64 44" fill="none" stroke="#ffb3b6" stroke-width="2.4" opacity=".7"/></svg><h1>RED <span>HERRING</span></h1></div>
+    <div class="fgrid">
+      <div>
+        <div class="steps">
+          <div><b>1. 사건 고르기</b>방장이 사건 파일을 고른다.</div>
+          <div><b>2. 역할 고르기</b>맡을 용의자를 직접 고른다.</div>
+          <div><b>3. 수색과 추궁</b>증거로 추궁하고 범인을 뽑는다.</div>
+        </div>
+        <div class="card join">
+          <input id="nameIn" maxlength="10" placeholder="내 이름 (친구들이 볼 이름)" autocomplete="off">
+          <button class="pri" id="createBtn">방 만들기</button>
+          <div class="row"><input id="codeIn" class="code" maxlength="12" placeholder="방 코드 4자리" aria-label="방 코드" autocomplete="off" autocapitalize="characters" spellcheck="false" lang="en" inputmode="latin"><button id="joinBtn">입장</button></div>
+          <div class="mut" style="font-size:14px">4~6명 · 사건당 25~30분 · 방에서 음성 채팅을 켤 수 있어요</div>
+          <div class="row" style="border-top:1px solid var(--ln);padding-top:12px"><span style="font-size:15px">친구가 없을 땐</span>
+            <select id="botN" aria-label="봇 수"><option value="3">봇 3명 (4인)</option><option value="4">봇 4명 (5인)</option><option value="5">봇 5명 (6인)</option></select>
+            <button class="ghost" id="soloBtn">혼자 연습하기</button></div>
+          <div id="modeNote" class="mut" style="font-size:13px"></div>
+        </div>
+      </div>
+      <div>
+        <h2 class="shelf">사건 파일 <span class="mut" id="fileCount" style="font-size:16px"></span></h2>
+        <div class="tlist" id="homeThemes"></div>
+      </div>
     </div>
   </div>
 </section>
@@ -393,7 +369,7 @@ body.ingame{padding-bottom:64px}
   <div class="cast" id="cast"></div>
   <div class="main" id="main">
     <div>
-      <div class="seg" id="viewSeg"><button data-view="map" class="on">유원지 지도</button><button data-view="wb">칠판</button></div>
+      <div class="seg" id="viewSeg"><button data-view="map" class="on">현장 지도</button><button data-view="wb">칠판</button></div>
       <div id="mapView"><div class="mapwrap" id="mapwrap"></div></div>
       <div id="wbView" class="hide"></div>
       <div class="row" style="margin-top:10px" id="actRow"></div>
@@ -866,9 +842,407 @@ const ART = (() => {
     phone: '<rect x="11" y="3" width="18" height="34" rx="4" fill="#222" stroke="#cfc2dc" stroke-width="2"/><rect x="14" y="8" width="12" height="22" fill="#8ff0d0" opacity=".7"/><path d="M14 13 l8 -2 M15 19 h8" stroke="#123" stroke-width="2"/>',
   };
   const icon = (k, sz = 40) => `<svg viewBox="0 0 40 40" width="${sz}" height="${sz}" aria-hidden="true">${I[k] || I.paper}</svg>`;
-  return { scene, figure, icon, ROOMBG, BG };
+  return { scene, figure, icon, ROOMBG, BG, I };
 })();
 
+</script>
+<script>
+/* =====================================================================
+   사건 데이터: 폭설 — 설화장 회장 독살 사건 (오리지널 시나리오)
+   범인: C 남궁하늘. 4인 A~D · 5인 +E(가정부) · 6인 +F(숨겨진 아들)
+   4인이면 B가 직접 차를 타고, 부엌을 본 목격자는 A가 된다.
+   ===================================================================== */
+THEMES.snow = (() => {
+const CASE = {
+  title: '폭설', sub: '설화장 회장 독살 사건', vt: '회장',
+  victim: { name: '남궁철', age: 71, job: '설화건설 회장' },
+  facts: [
+    ['누가', '설화건설 회장 <b>남궁철(71)</b>'],
+    ['어디서', '산장 1층 <b>서재</b> 안락의자'],
+    ['언제', '밤 <b>00:10 ~ 00:30</b> 사이 (아침 7시에 발견)'],
+    ['어떻게', '<b>독</b>. 매일 밤 12시에 마시는 꿀 생강차를 마신 뒤 숨졌다'],
+    ['특이사항', '밤새 <b>폭설</b>. 길이 끊기고 전화도 안 된다. 산장 밖으로 나간 사람도, 들어온 사람도 없다'],
+  ],
+  background: '강원도 산속 별장 \'설화장\'. 크리스마스이브에 회장이 가족을 불러 "내일 아침 새 유언장을 발표하고, 이 산장은 판다"고 말했다. 회장은 돈과 약점으로 사람을 쥐고 흔드는 사람이었고, 오늘 밤 산장에 있던 모두가 회장 때문에 인생이 무너질 위기였다.',
+  culprit: 'C',
+};
+
+const INTRO = [
+  { bg: 'snow', cap: '크리스마스이브, 강원도 산속 별장 설화장.' },
+  { bg: 'snow', cap: '밤새 폭설이 내려 길이 끊겼다. 전화도 먹통이다.' },
+  { bg: 'study', body: 1, cap: '아침 7시. 서재 안락의자에서 회장 남궁철이 숨진 채 발견됐다.' },
+  { bg: 'study', body: 1, cap: '탁자 위엔 반쯤 마신 꿀 생강차. 입가에서 쓴 냄새가 났다.' },
+  { bg: 'dark', cap: '눈에 갇힌 산장. 밖에서 들어온 사람은 없다.' },
+  { bg: 'cast', cap: n => `그날 밤 산장에 있던 사람은 ${n}명. 범인은 이 안에 있다.` },
+];
+
+const ROLES = {
+  A: {
+    name: '남궁현', age: 45, job: '장남 · 설화건설 부사장', color: '#7fb2ff',
+    pub: '회장의 장남이자 회사 2인자. 늘 아버지 그늘에 있었다. 담배를 끊었다고 하지만 아무도 안 믿는다.',
+    rumor: '오늘 밤 서재에서 아버지와 고함치며 싸우는 소리가 들렸다.',
+    who: '회장의 큰아들, 회사 부사장',
+    motive: '회삿돈 20억을 몰래 빼돌린 게 들켰다. 회장은 "내일 유언장에서 너를 빼고, 경찰에 넘기겠다"고 했다.',
+    secret: has => `23:30 서재에서 아버지와 크게 싸웠다. "차라리 죽어 버려!"라고 소리쳤다. 나오는 길에 책상 위 <b>횡령 장부</b>를 몰래 들고 나와 23:50 거실 벽난로에 태웠다.${has('F') ? '' : ' 그 뒤 테라스에서 담배를 피우다가 <b>부엌 창문으로 누군가를 봤다.</b> 장부 태운 걸 숨기려면 이 얘기는 하기 어렵다.'}`,
+    truth: has => [
+      ['19:00', '저녁 식사. 아버지가 "내일 유언장 발표"를 선언'],
+      ['23:30', '서재에서 아버지와 싸움. "차라리 죽어 버려!" 액자가 떨어져 깨짐'],
+      ['23:35', '책상 위 횡령 장부를 몰래 챙겨 나옴'],
+      has('F') ? ['23:50', '거실 벽난로에 장부를 태움. 그 뒤 방에 올라가 잠'] : ['23:45', '테라스에서 담배. 부엌 창으로 <b>파란 앞치마를 입은 사람</b>이 꿀단지를 만지는 걸 봄'],
+      has('F') ? ['00:30', '방에서 잠. 아무 소리도 못 들음'] : ['23:50', '거실 벽난로에 장부를 태우고 방으로 올라감'],
+    ],
+    claim: [
+      ['23:30', '서재에서 아버지와 회사 얘기를 했다. 목소리가 좀 커졌을 뿐'],
+      ['23:40 이후', '바로 2층 방으로 올라가 잤다'],
+      ['장부', '그런 건 모른다'],
+    ],
+    tips: '위험한 물건: 깨진 액자, 회장의 메모, 벽난로의 타다 남은 장부. 싸운 건 모두 들었으니 "싸웠지만 죽이진 않았다"로 버티세요. 독은 차에 들어 있었으니, 차를 다룬 사람에게 눈을 돌리세요.',
+    mission: '투표에서 범인을 맞히세요. 그리고 횡령 장부를 태운 사실을 끝까지 들키지 마세요.',
+    defend: ['싸운 건 맞아요. 근데 가족끼리 싸우다 죽이는 사람이 어딨어요?', '아버지 차에 독을 넣을 기회가 저한텐 없었어요.', '저는 싸우고 바로 방에 올라갔어요.', '차를 가져다준 사람한테 먼저 물어보세요.'],
+    rel: {
+      B: '아버지보다 스무 살 넘게 어린 새어머니. 재산을 노리고 들어왔다고 생각한다.',
+      C: '여동생. 엄마가 죽은 뒤로 말수가 줄었다. "엄마 일은 이제 잊자"고 했다가 크게 싸웠다.',
+      D: '아버지 주치의. 요즘 새어머니와 너무 자주 붙어 다닌다.',
+      E: '어릴 때부터 집안일을 해 준 아주머니. 아들이 회사 공사장에서 죽은 걸 알고 있다.',
+      F: '폭설에 길을 잃었다는 낯선 남자. 아버지 젊을 때 얼굴과 묘하게 닮았다.',
+    },
+    quiz: [
+      ['23:30에 서재에서 무엇을 했다고 말하나요?', ['회사 얘기를 했다', '책을 읽었다', '가지 않았다'], 0],
+      ['그 뒤에는 어디로 갔다고 말하나요?', ['2층 방으로 올라가 잤다', '테라스에서 산책', '부엌에서 야식'], 0],
+      ['회장이 나를 경찰에 넘기려 한 이유는?', ['회삿돈 20억을 빼돌려서', '산장을 팔려고 해서', '결혼을 반대해서'], 0],
+    ],
+  },
+  B: {
+    name: '윤서진', age: 38, job: '회장의 새 아내', color: '#ff8fab',
+    pub: '3년 전 회장과 결혼한 두 번째 아내. 전직 아나운서. 늘 웃고 있지만 눈은 웃지 않는다.',
+    rumor: '회장이 저녁 식사 중 "내일 이혼 서류도 쓰겠다"고 말했다.',
+    who: '회장의 새 아내',
+    motive: '결혼할 때 쓴 계약서 때문에 이혼하면 한 푼도 못 받는다. 회장이 불륜을 눈치채고 내일 이혼하겠다고 했다. 이혼 전에 회장이 죽으면 아내로서 큰 재산을 받는다.',
+    secret: has => `주치의 차민규와 몰래 만나는 사이다. ${has('E') ? '00:00 가정부가 탄 생강차를' : '23:55 부엌에서 <b>직접 꿀 생강차를 타서</b>'} 서재에 가져다줬다. 화해하려 했지만 회장은 "내일 이혼 서류 쓴다"며 차갑게 굴었다. 차를 건넨 게 나라서 의심받을까 봐 무섭다.`,
+    truth: has => [
+      ['19:00', '저녁 식사 중 회장이 이혼 얘기를 꺼냄'],
+      ['21:30', '와인잔 밑에 차민규에게 쪽지: "00:30 서재 앞에서"'],
+      has('E') ? ['00:00', '가정부가 탄 차를 받아 서재로 가져감'] : ['23:55', '부엌에서 회장 전용 꿀로 생강차를 직접 탐'],
+      ['00:00', '서재에서 화해를 시도. 회장은 차를 받고 "나가"라고 함'],
+      ['00:30', '서재 앞에서 차민규를 기다렸지만 오지 않아 방으로 돌아감'],
+    ],
+    claim: has => [
+      ['23:30~00:00', '2층 방에서 씻고 쉬었다'],
+      ['00:00', has('E') ? '남편이 차를 부탁해서 가정부에게 받아 가져다줬다' : '남편이 차를 부탁해서 타 줬다. 늘 쓰던 꿀로'],
+      ['00:10 이후', '방으로 돌아가 잤다'],
+    ],
+    tips: '위험한 물건: 립스틱 묻은 찻잔, 혼전 계약서, 와인잔 밑 쪽지. 차를 건넨 건 숨길 수 없으니 "나는 건네기만 했다"고 하세요. 꿀은 누구나 만질 수 있었다는 점을 이용하세요.',
+    mission: '투표에서 범인을 맞히세요. 그리고 차민규와의 관계를 끝까지 들키지 마세요.',
+    defend: ['차를 가져다준 건 맞아요. 그런데 독을 넣었으면 제가 직접 가져갔겠어요?', '그 꿀은 부엌에 늘 있었어요. 아무나 만질 수 있었다고요.', '저는 남편을 사랑했어요.', '이혼 얘기는 홧김에 한 말이었어요.'],
+    rel: {
+      A: '의붓아들. 나를 "돈 보고 온 여자"라 부른다. 회사 돈 문제로 남편과 싸우는 걸 들은 적 있다.',
+      C: '의붓딸. 차갑지만 미워할 수 없다. 이 아이 엄마의 죽음에 대해 남편 서랍에서 이상한 편지를 본 적이 있다.',
+      D: '남편 주치의이자… 몰래 만나는 사람. 오늘 밤 만나기로 했는데 오지 않았다.',
+      E: '30년 일한 가정부. 나를 안주인으로 인정하지 않는다.',
+      F: '처음 보는 남자. 남편이 그 사람을 보고 얼굴이 하얗게 질렸다.',
+    },
+    quiz: [
+      ['23:30~00:00에 어디 있었다고 말하나요?', ['2층 방에서 쉬었다', '서재에서 책을 읽었다', '테라스에 있었다'], 0],
+      ['00:00에 한 일은?', ['남편에게 생강차를 가져다줬다', '부엌 청소', '차민규와 산책'], 0],
+      ['몰래 만나는 사람은?', ['차민규', '강도윤', '남궁현'], 0],
+    ],
+  },
+  C: {
+    name: '남궁하늘', age: 29, job: '막내딸 · 화가', color: '#9be3c4',
+    pub: '회장의 막내딸. 산장 다락을 작업실로 쓰는 화가. 10년 전 엄마가 이 산장 계단에서 떨어져 세상을 떠났다.',
+    rumor: '"이 산장은 엄마 거야. 절대 못 팔아"라며 저녁 식탁을 박차고 나갔다.',
+    culprit: true,
+    who: '회장의 막내딸, 화가',
+    motive: '오늘 다락에서 엄마의 일기를 찾았다. "그이가 화가 나면 날 밀칠 것 같아 무섭다." 엄마의 죽음은 사고가 아니었다. 그런데 아버지는 엄마의 추억이 담긴 이 산장마저 팔겠다고 한다.',
+    secret: '당신이 <b>범인</b>입니다. 23:40, 그림을 그리다 말고 창고에서 쥐약을 꺼내 부엌의 <b>회장 전용 꿀단지</b>에 섞었습니다. 그 꿀은 아버지만 먹습니다.',
+    truth: [
+      ['14:00', '다락 상자에서 엄마의 일기를 발견'],
+      ['19:00', '저녁 식사 중 "산장은 못 판다"며 뛰쳐나감'],
+      ['23:30', '다락에서 그림을 그리다 붓을 내려놓음'],
+      ['23:40', '창고에서 쥐약을 꺼내 부엌 꿀단지에 섞음. 파란 물감 묻은 손으로 뚜껑을 닫음. 양말에 묻은 물감이 창고 바닥에 찍힘'],
+      ['23:50', '다락으로 돌아가 앞치마를 벗어 둠'],
+      ['07:00', '가정부의 비명을 듣고 내려감'],
+    ],
+    claim: [
+      ['23:00~01:00', '다락 작업실에서 계속 그림을 그렸다'],
+      ['부엌', '오늘 밤엔 내려간 적 없다'],
+      ['쥐약', '창고에 그런 게 있는지도 몰랐다'],
+    ],
+    tips: '위험한 물건: 꿀단지 뚜껑의 파란 얼룩, 창고 바닥의 양말 자국, 엄마의 일기, 말라 버린 그림. 다른 사람들도 다 동기가 있어요. 차를 탄 사람과 건넨 사람에게 의심을 돌리세요.',
+    mission: '투표에서 가장 많은 표를 받지 않으면 승리.',
+    defend: ['저는 밤새 다락에서 그림만 그렸어요.', '물감은 제 방 어디에나 묻어 있어요. 저는 화가니까요.', '아빠한테 화난 건 맞아요. 하지만 그건 다 알잖아요.', '차를 탄 사람, 차를 가져다준 사람부터 보세요.'],
+    rel: {
+      A: '오빠. "엄마 일은 잊자"는 말을 용서할 수 없다. 오빠가 회사 돈에 손댔다는 얘기를 엿들었다.',
+      B: '새엄마. 엄마 자리를 차지한 사람. 그런데 오늘 이상하게 다정했다.',
+      D: '아빠 주치의. 새엄마랑 둘이 복도에서 속삭이는 걸 봤다.',
+      E: '나를 키워 준 순례 아주머니. 세상에서 제일 미안한 사람.',
+      F: '처음 보는 남자. 아빠가 그 사람을 보고 손을 떨었다.',
+    },
+    quiz: [
+      ['23:00~01:00에 어디 있었다고 말하나요?', ['다락 작업실에서 그림', '부엌에서 차', '테라스'], 0],
+      ['오늘 밤 부엌에 갔냐고 물으면?', ['내려간 적 없다', '물 마시러 잠깐', '기억 안 난다'], 0],
+      ['내가 독을 넣은 곳은?', ['회장 전용 꿀단지', '찻잔', '와인병'], 0],
+    ],
+  },
+  D: {
+    name: '차민규', age: 42, job: '회장의 주치의', color: '#c9a7ff',
+    pub: '10년째 회장의 건강을 돌보는 주치의. 매년 크리스마스를 산장에서 함께 보낸다. 왕진 가방을 늘 들고 다닌다.',
+    rumor: '회장에게 큰돈을 빌렸다가 못 갚고 있다는 소문이 있다.',
+    who: '회장의 주치의',
+    motive: '회장에게 3억을 빌렸다. 게다가 회장 부인과의 관계를 들켰고, 회장은 "의사 면허를 날려 주겠다"고 협박했다.',
+    secret: '00:30 윤서진과 만나기 전에 회장과 담판을 지으려 서재에 들어갔다가 <b>이미 숨진 회장</b>을 발견했다. 맥만 짚고 그냥 나왔다. 신고하면 다 들킬까 봐. 왕진 가방의 수면제 한 통이 비어 있는데, 요즘 잠이 안 와 내가 먹은 것이다.',
+    truth: [
+      ['21:30', '와인잔 밑에서 윤서진의 쪽지를 받음: "00:30 서재 앞에서"'],
+      ['23:00', '2층 방에서 회장에게 보낼 사과 편지를 쓰다 찢음'],
+      ['00:25', '서재 앞에 먼저 도착. 문이 열려 있어 들어감'],
+      ['00:30', '숨진 회장 발견. 맥을 짚고 청진기를 대 봄. 덮개를 떨어뜨린 줄 모르고 도망 나옴'],
+      ['00:35', '방으로 돌아가 수면제를 먹고 누움'],
+    ],
+    claim: [
+      ['23:00~', '2층 방에서 책을 읽다 잤다'],
+      ['서재', '오늘 밤엔 회장님을 못 뵈었다'],
+      ['빈 수면제 통', '원래 비어 있던 통이다'],
+    ],
+    tips: '위험한 물건: 청진기 덮개, 빈 수면제 통, 와인잔 밑 쪽지, 금고 속 차용증. 의사라 약을 다룰 수 있다는 점 때문에 의심받아요. 쥐약은 의사가 쓰는 약이 아니라는 걸 강조하세요.',
+    mission: '투표에서 범인을 맞히세요. 그리고 시신을 먼저 발견하고 숨긴 사실을 들키지 마세요.',
+    defend: ['제가 독을 쓸 거면 이렇게 티 나게 하겠어요?', '쥐약은 의사가 쓰는 약이 아니에요.', '저는 밤새 방에 있었어요.', '회장님께 빚은 있지만 갚을 생각이었어요.'],
+    rel: {
+      A: '회장 아들. 회사 장부를 보다가 이상한 걸 눈치챈 적 있다.',
+      B: '회장 부인… 사랑하는 사람. 오늘 밤 만나기로 했다.',
+      C: '회장 딸. 엄마가 죽던 날 밤에 대해 나한테 몇 번이나 물어봤다. 그날 나는 회장에게 "계단에서 넘어진 거다"라고 써 줬다.',
+      E: '가정부. 회장 약을 챙기는 걸 자주 도와준다.',
+      F: '낯선 남자. 손을 봐 줬는데, 회장과 같은 손가락 흉터 모양이 있었다.',
+    },
+    quiz: [
+      ['23:00 이후 어디 있었다고 말하나요?', ['2층 방에서 책을 읽다 잤다', '서재에서 회장과 대화', '거실 벽난로 앞'], 0],
+      ['오늘 밤 회장을 만났냐고 물으면?', ['못 뵈었다', '잠깐 진찰했다', '같이 차를 마셨다'], 0],
+      ['회장에게 빌린 돈은?', ['3억', '20억', '420만 원'], 0],
+    ],
+  },
+  E: {
+    name: '박순례', age: 63, job: '가정부', color: '#ffb86b',
+    pub: '30년째 설화장과 회장 집안일을 맡아 온 가정부. 회장의 생강차는 늘 이 사람이 탄다. 파란 줄무늬 앞치마가 트레이드마크.',
+    rumor: '오늘 저녁 회장이 "올해까지만 일해"라고 해고를 통보했다.',
+    who: '30년 일한 가정부',
+    motive: '하나뿐인 아들이 회장 회사 공사장에서 떨어져 죽었다. 회장은 "본인 실수"로 덮었다. 그리고 오늘, 퇴직금도 없이 해고당했다.',
+    secret: '23:55 늘 하던 대로 회장 전용 꿀로 생강차를 탔다. 그리고 00:10, 회장이 서재에 있는 틈에 2층 금고를 열어 <b>아들 사고 서류</b>를 훔쳐 앞치마 주머니에 숨겼다. 금고 비밀번호는 오래전부터 알고 있었다.',
+    truth: [
+      ['21:00', '평소처럼 꿀 생강차를 타 드림. 회장은 멀쩡했음'],
+      ['23:55', '두 번째 생강차를 타서 사모님에게 건넴 (회장이 부탁함)'],
+      ['00:10', '2층 금고에서 아들 사고 서류를 꺼내 앞치마 주머니에 넣음'],
+      ['00:20', '부엌을 정리하고 방으로'],
+      ['07:00', '아침 인사를 하러 서재에 갔다가 시신 발견. 비명'],
+    ],
+    claim: [
+      ['23:55', '평소처럼 차를 타서 사모님께 드렸다'],
+      ['00:10 이후', '부엌 정리하고 방에서 잤다'],
+      ['금고', '비밀번호도 모른다'],
+    ],
+    tips: '위험한 물건: 주방 일지, 열린 금고, 앞치마 주머니 속 서류. 차를 탄 사람이라 가장 먼저 의심받아요. 21:00에도 같은 꿀로 차를 드렸는데 멀쩡했다는 걸 떠올리세요.',
+    mission: '투표에서 범인을 맞히세요. 그리고 금고에서 서류를 꺼낸 사실을 들키지 마세요.',
+    defend: ['30년 동안 같은 차를 타 드렸어요. 오늘만 다를 이유가 없어요.', '21:00에도 같은 꿀로 드렸는데 멀쩡하셨어요.', '저는 차를 사모님께 건네기만 했어요.', '금고 비밀번호를 제가 어떻게 알아요.'],
+    rel: {
+      A: '도련님. 회사 돈 얘기를 하며 회장님과 싸우는 소리를 들었다.',
+      B: '사모님. 30년 살림한 내가 아직도 남 같다.',
+      C: '내가 키운 아가씨. 오늘따라 손에 파란 물감을 잔뜩 묻히고 있었다. 이 아이만큼은 지키고 싶다.',
+      D: '주치의 선생. 사모님 방에서 나오는 걸 본 적 있다.',
+      F: '문을 열어 준 젊은 손님. 눈매가 회장님 젊을 때와 똑같다.',
+    },
+    quiz: [
+      ['23:55에 무엇을 했다고 말하나요?', ['차를 타서 사모님께 드렸다', '서재에 직접 차를 가져갔다', '잠들어 있었다'], 0],
+      ['21:00 차를 마신 회장은?', ['멀쩡했다', '배가 아프다고 했다', '안 마셨다'], 0],
+      ['금고에서 꺼낸 것은?', ['아들 사고 서류', '현금', '유언장'], 0],
+    ],
+  },
+  F: {
+    name: '강도윤', age: 31, job: '스키 강사', color: '#e6e6e6',
+    pub: '폭설에 길을 잃고 밤 8시 반에 산장 문을 두드린 스키 강사. 하룻밤 묵어 가기로 했다.',
+    rumor: '처음 보는 사람인데 회장이 그를 보자마자 얼굴이 하얘졌다.',
+    who: '길 잃은 손님 (이라고 말하는 사람)',
+    motive: '사실 회장의 숨겨진 아들이다. 엄마는 평생 혼자 고생하다 작년에 세상을 떠났다. 회장은 끝까지 모르는 척했고, 새 유언장에도 이름이 없다는 걸 안다.',
+    secret: '길을 잃은 게 아니라 회장을 만나러 일부러 왔다. 23:45 테라스에서 서재 창문을 엿보다가, <b>부엌 창으로 파란 앞치마를 입은 사람</b>이 꿀단지를 만지는 걸 봤다. 얼굴은 못 봤다. 몰래 엿본 걸 들키면 1순위로 의심받는다.',
+    truth: [
+      ['20:30', '눈을 뚫고 산장에 도착. 회장과 눈이 마주침'],
+      ['22:00', '회장에게 쪽지: "어머니 이름, 기억하세요?" 답 없음'],
+      ['23:45', '테라스에서 서재 창을 엿봄. 부엌 창으로 파란 앞치마 차림의 사람이 꿀단지를 만지는 걸 봄. 수첩에 적어 둠'],
+      ['00:00', '방으로 돌아감'],
+    ],
+    claim: [
+      ['20:30', '스키 타다 길을 잃어 우연히 들어왔다'],
+      ['23:00 이후', '손님방에서 잤다'],
+      ['회장', '오늘 처음 본 사람이다'],
+    ],
+    tips: '위험한 물건: 젖은 스키화와 낡은 사진, 테라스 발자국, 내 수첩. 내가 본 "파란 앞치마"는 결정적이지만, 말하면 엿본 게 들켜요. 언제 꺼낼지 잘 고르세요.',
+    mission: '투표에서 범인을 맞히세요. 그리고 회장의 아들이라는 사실을 끝까지 들키지 마세요.',
+    defend: ['저는 오늘 처음 온 손님이에요. 동기가 없죠.', '테라스요? 바람 쐬러 잠깐 나갔을 뿐이에요.', '제가 봤다니까요. 부엌에 누가 있었어요.', '왜 저를 의심해요? 이 집 사람들이 더 수상하잖아요.'],
+    rel: {
+      A: '이복형. 아버지를 꼭 닮아 차갑다.',
+      B: '아버지의 새 아내. 나보다 겨우 일곱 살 많다.',
+      C: '이복동생. 다락에서 그림을 그린다고 했다. 왜인지 마음이 쓰인다.',
+      D: '언 손을 봐 준 의사. 내 흉터를 오래 쳐다봤다.',
+      E: '문을 열어 준 가정부. 파란 줄무늬 앞치마를 입고 있었다.',
+    },
+    quiz: [
+      ['산장에 온 이유를 뭐라고 말하나요?', ['스키 타다 길을 잃었다', '회장을 만나러 왔다', '친구 집인 줄 알았다'], 0],
+      ['23:45에 내가 실제로 본 것은?', ['부엌 창으로 파란 앞치마 차림의 사람', '서재에서 싸우는 사람', '아무것도 못 봤다'], 0],
+      ['회장과 나의 진짜 관계는?', ['숨겨진 아들', '전 직원', '처음 보는 사이'], 0],
+    ],
+  },
+};
+
+const ROLE_ORDER = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+const LOCS = [
+  { id: 'ss', name: '서재', desc: '시신이 발견된 곳. 벽난로 불이 꺼져 있다.' },
+  { id: 'sk', name: '부엌', desc: '회장 전용 꿀단지가 있는 곳. 창밖은 테라스.' },
+  { id: 'sh', name: '거실·식당', desc: '큰 벽난로와 긴 식탁. 저녁 식사 흔적.' },
+  { id: 'sa', name: '다락 작업실', desc: '하늘의 작업실. 물감 냄새가 난다.' },
+  { id: 'sr', name: '2층 침실', desc: '침실들과 금고가 있는 복도.' },
+  { id: 'sw', name: '창고·테라스', desc: '연장과 약품 창고. 문을 열면 눈 덮인 테라스.' },
+];
+
+const BODY = {
+  items: [
+    { id: 'autopsy', ico: 'paper', t: '검시 메모', x: '입술이 보랏빛이고 손끝이 굳어 있다. 마신 것에 든 <b>쥐약 성분</b> 때문으로 보인다. 마시고 20분쯤 뒤에 숨졌을 것이다.' },
+    { id: 'clock', ico: 'clock', t: '떨어진 탁상시계', x: '쓰러지며 손으로 쳐서 떨어뜨린 탁상시계. <b>00:20</b>에 멈춰 있다.' },
+    { id: 'cup', ico: 'cup', t: '반쯤 남은 생강차', x: '회장이 매일 밤 12시에 마시는 꿀 생강차. 반쯤 남았다. 쓴 냄새가 난다.' },
+    { id: 'phone', ico: 'phone', t: '회장의 휴대폰', phone: true, x: '전화는 안 터지지만 오늘 낮에 주고받은 메시지가 남아 있다.' },
+  ],
+  chats: [
+    { r: 'A', time: '15:10', msgs: [['me', '감사팀 보고서 봤다. 20억.'], ['them', '아버지, 설명드릴게요.'], ['me', '내일 유언장 발표하고 경찰 부른다.']] },
+    { r: 'B', time: '18:40', msgs: [['me', '차 선생이랑 무슨 사이야.'], ['them', '무슨 소리예요, 여보.'], ['me', '내일 이혼 서류 쓴다. 계약서대로.']] },
+    { r: 'C', time: '17:20', msgs: [['them', '아빠, 엄마 일기 봤어.'], ['me', '쓸데없는 거 뒤지지 마라.'], ['them', '산장은 절대 못 팔아.'], ['me', '내 산장이다.']] },
+    { r: 'D', time: '16:00', msgs: [['me', '3억 언제 갚나. 그리고 내 아내한테서 떨어져.'], ['them', '회장님, 오해십니다.'], ['me', '면허 날아가고 싶나.']] },
+    { r: 'E', time: '19:30', msgs: [['me', '올해까지만 일하게.'], ['them', '회장님, 30년을 일했어요.'], ['me', '퇴직금은 없네. 아들 일도 잊고.']] },
+    { r: 'F', time: '22:00', msgs: [['them', '(모르는 번호) 어머니 이름, 기억하세요?'], ['them', '강미숙. 기억하시죠?'], ['me', '(읽음, 답장 없음)']] },
+  ],
+};
+
+const CLUES = [
+  { id: 'w1', loc: 'ss', r: 1, x0: 520, y0: 250, ico: 'cup', who: ['B'], t: '립스틱 묻은 찻잔 받침', x: '찻잔 받침에 <b>분홍 립스틱</b> 자국. 차를 건네면서 한 모금 맛본 사람이 있다.' },
+  { id: 'w2', loc: 'ss', r: 1, x0: 150, y0: 140, ico: 'frame', who: ['A'], t: '깨진 가족 액자', x: '벽에서 떨어져 깨진 가족사진. 23:30쯤 서재에서 "<b>차라리 죽어 버려!</b>" 소리가 났다는 걸 모두 들었다.' },
+  { id: 'w3', loc: 'ss', r: 1, x0: 650, y0: 330, ico: 'clock', who: [], t: '서재 벽시계', x: '서재 벽시계는 정확하다. 회장은 <b>늘 12시 정각</b>에 차를 마시고, 10분쯤 지나 다 마신다고 가정부가 말했었다.' },
+  { id: 'w4', loc: 'ss', r: 2, x0: 330, y0: 370, ico: 'steth', who: ['D'], t: '청진기 덮개', x: '안락의자 밑에 떨어진 <b>청진기 귀 덮개</b>. 이 집에 청진기를 가진 사람은 한 명뿐이다.' },
+  { id: 'w5', loc: 'ss', r: 2, x0: 420, y0: 200, ico: 'contract', who: ['A', 'B', 'C'], t: '새 유언장 초안', x: '"장남 현: 회사에서 해임. 아내 서진: 계약서대로 이혼. <b>설화장은 매각.</b>" 맨 아래 연필로 "하늘에게: 엄마 일은 미안하다"라고 썼다가 지운 자국.' },
+  { id: 'k1', loc: 'sk', r: 1, x0: 300, y0: 230, ico: 'jar', who: ['E'], no: 'E', alt: { who: ['B'] }, t: '회장 전용 꿀단지', x: '"회장님 전용. 손대지 마시오." 회장만 먹는 비싼 꿀. 가족 모두 이 꿀엔 손을 안 댄다는 걸 안다.' },
+  { id: 'k2', loc: 'sk', r: 1, x0: 600, y0: 160, ico: 'board', who: ['E'], no: 'E', alt: { who: ['B'], x: '부엌 칠판 메모: "21:00 꿀차. 23:55 사모님이 직접 차 타심." 21:00 차를 마신 회장은 <b>멀쩡했다.</b>' }, t: '주방 일지', x: '가정부의 일지. "21:00 꿀차. 23:55 꿀차 (사모님께 드림)." 21:00 차를 마신 회장은 <b>멀쩡했다.</b>' },
+  { id: 'k3', loc: 'sk', r: 2, x0: 330, y0: 300, ico: 'paint', k: 1, who: ['C'], t: '꿀단지 뚜껑의 파란 얼룩', x: '꿀단지 뚜껑 안쪽에 <b>파란 유화 물감</b>이 손가락 모양으로 묻어 있다. 아직 덜 말랐다.' },
+  { id: 'k4', loc: 'sk', r: 2, x0: 160, y0: 310, ico: 'paper', who: [], t: '독 검사 종이', x: '의사 가방의 검사 종이로 확인했다. 찻잔보다 <b>꿀단지 속 꿀에서 독이 훨씬 진하게</b> 나온다. 독은 차가 아니라 꿀에 들어 있었다. 21:00 이후 꿀단지를 만진 사람이 범인이다.' },
+  { id: 'h1', loc: 'sh', r: 1, x0: 380, y0: 260, ico: 'note', who: ['A'], t: '회장의 저녁 메모', x: '식탁 회장 자리에 놓인 메모. "현: 20억. 감사 보고서. 내일 <b>경찰</b>."' },
+  { id: 'h2', loc: 'sh', r: 1, x0: 620, y0: 300, ico: 'ashes', who: ['A'], t: '벽난로 속 타다 남은 장부', x: '타다 남은 장부 조각. "설화건설 … 비자금 … 남궁현 결재." 밤 늦게 누군가 태웠다.' },
+  { id: 'h3', loc: 'sh', r: 1, x0: 200, y0: 240, ico: 'glass', who: ['B', 'D'], t: '와인잔 밑 쪽지', x: '저녁 식탁 와인잔 밑에 접힌 쪽지. "<b>00:30 서재 앞에서.</b> - S" 분홍 립스틱 자국.' },
+  { id: 'h4', loc: 'sh', r: 2, x0: 110, y0: 330, ico: 'shoe', who: ['F'], no: 'F', alt: { ico: 'key', who: ['A'], t: '차 열쇠와 눈삽', x: '현관에 장남의 차 열쇠와 눈 치운 삽. 새벽에 <b>몰래 떠나려고</b> 차 앞 눈을 치운 흔적.' }, t: '젖은 스키화와 낡은 사진', x: '손님 스키화 안쪽에 낡은 사진. 젊은 회장과 한 여자, 그리고 아기. 뒷면: "<b>도윤이 돌, 아빠랑</b>."' },
+  { id: 'a1', loc: 'sa', r: 1, x0: 400, y0: 200, ico: 'canvas', who: ['C'], t: '그리다 만 그림', x: '눈 덮인 산장 그림. 파란 물감이 <b>완전히 말라 있다.</b> 이 물감은 마르는 데 한 시간쯤 걸린다.' },
+  { id: 'a2', loc: 'sa', r: 1, x0: 640, y0: 300, ico: 'book', who: ['C'], t: '엄마의 일기장', x: '10년 전 날짜. "그이가 화가 나면 <b>날 밀칠 것 같아</b> 무섭다. 계단이 무섭다." 엄마는 이 산장 계단에서 떨어져 죽었다.' },
+  { id: 'a3', loc: 'sa', r: 2, x0: 170, y0: 270, ico: 'note', who: ['B', 'C'], t: '새엄마의 쪽지', x: '"하늘아, 엄마 일 나도 알아. 아빠 서랍에서 봤어. <b>혼자 무슨 일 하지 마.</b> - 서진" 새엄마도 그 일을 알고 있었다.' },
+  { id: 'r1', loc: 'sr', r: 1, x0: 200, y0: 290, ico: 'bag', who: ['D'], t: '왕진 가방과 빈 약통', x: '주치의의 왕진 가방. <b>수면제 한 통이 비어 있다.</b> 수면제는 쥐약과 다른 약이다.' },
+  { id: 'r2', loc: 'sr', r: 1, x0: 560, y0: 230, ico: 'contract', who: ['B'], t: '혼전 계약서', x: '"이혼하면 아내는 어떤 재산도 받지 않는다. 단, <b>남편이 먼저 사망하면</b> 법대로 상속한다."' },
+  { id: 'r3', loc: 'sr', r: 1, x0: 400, y0: 280, ico: 'safe', who: ['E'], no: 'E', alt: { ico: 'money', who: ['D'], t: '금고 속 차용증', x: '열린 금고 안 차용증. "차민규, <b>3억 원</b>. 갚지 못하면 병원 지분을 넘긴다."' }, t: '열린 금고', x: '2층 금고가 열려 있다. 서류 칸 하나가 비었다. 비밀번호를 아는 사람은 회장 말고 <b>오래 일한 사람</b>뿐.' },
+  { id: 'r4', loc: 'sr', r: 2, x0: 680, y0: 330, ico: 'apron', who: ['E'], no: 'E', alt: { ico: 'phone', who: ['B', 'D'], t: '사모님의 휴대폰', x: '차민규에게 보낸 메시지: "오늘 밤 <b>끝내자.</b> 더는 못 참아." 무엇을 끝낸다는 걸까?' }, t: '앞치마 주머니 속 서류', x: '가정부 방에 걸린 <b>파란 줄무늬 앞치마</b>. 주머니에 "공사장 추락 사고 보고서 - 박○○" 서류가 접혀 있다.' },
+  { id: 'g1', loc: 'sw', r: 1, x0: 200, y0: 230, ico: 'poison', who: [], t: '쥐약 통', x: '창고 선반의 쥐약 통. <b>최근에 열린</b> 자국. 뚜껑 둘레에 파란 얼룩이 조금.' },
+  { id: 'g2', loc: 'sw', r: 1, x0: 600, y0: 360, ico: 'foot', who: ['F'], no: 'F', alt: { ico: 'cig', who: ['A'], t: '테라스의 담배꽁초', x: '눈 위에 담배꽁초 세 개. 23시 넘어 테라스에 오래 서 있던 사람이 있다. 장남은 담배를 끊었다고 했다.' }, t: '테라스의 큰 발자국', x: '서재 창문 앞까지 이어진 <b>큰 스키화 발자국</b>. 누군가 밤에 서재를 엿봤다.' },
+  { id: 'g3', loc: 'sw', r: 2, x0: 520, y0: 220, ico: 'note', k: 1, who: ['F', 'C'], no: 'F', alt: { who: ['A', 'C'], t: '장남의 수첩 메모', x: '장남 외투 주머니의 수첩. "23:45 테라스. 부엌에 누가 있었다. <b>파란 앞치마</b>. 꿀단지를 만짐. 얼굴은 못 봄."' }, t: '손님의 수첩 메모', x: '손님 수첩. "23:45 테라스. 부엌 창으로 사람. <b>파란 앞치마</b>. 꿀단지를 만짐. 얼굴은 못 봄."' },
+  { id: 'g4', loc: 'sw', r: 2, x0: 280, y0: 370, ico: 'foot', k: 1, who: ['C'], t: '창고 바닥의 양말 자국', x: '창고 바닥에 <b>파란 물감 묻은 양말</b> 자국. 작은 발. 신발도 안 신고 살금살금 내려온 사람이 있다.' },
+];
+
+const ENDING = [
+  { bg: 'attic', who: ['C'], time: '14:00', place: '다락 작업실', cap: '하늘은 다락 상자에서 엄마의 일기를 찾았다.', say: [['C', '"날 밀칠 것 같아 무섭다"… 엄마.']] },
+  { bg: 'hall', who: ['V', 'C'], time: '19:00', place: '식당', cap: '저녁 식탁. 회장은 산장을 판다고 말했다.', say: [['V', '이 산장은 판다. 내 산장이니까.'], ['C', '엄마 산장이야!']] },
+  { bg: 'study', who: ['A', 'V'], time: '23:30', place: '서재', cap: '장남과 회장의 고함. 모두가 들었다.', say: [['A', '차라리 죽어 버려!'], ['V', '내일 경찰서에서 보자.']] },
+  { bg: 'storage', who: ['C'], time: '23:40', place: '창고', cap: '하늘은 붓을 내려놓고, 맨발로 창고에 내려왔다. 쥐약 통을 열었다.' },
+  { bg: 'redcup', who: ['C'], time: '23:42', place: '부엌', cap: '회장만 먹는 꿀. 하늘은 그 안에 쥐약을 섞었다. 파란 물감이 뚜껑에 묻었다.', say: [['C', '이 꿀은 아빠만 먹어.']] },
+  { bg: 'terrace', who: has => has('F') ? ['F'] : ['A'], time: '23:45', place: '테라스', cap: has => has('F') ? '테라스의 도윤은 부엌 창 너머 파란 앞치마를 봤다.' : '테라스에서 담배를 피우던 현은 부엌 창 너머 파란 앞치마를 봤다.' },
+  { bg: 'kitchen', who: has => has('E') ? ['E', 'B'] : ['B'], time: '23:55', place: '부엌', cap: has => has('E') ? '순례는 30년 해 온 대로 차를 탔다. 그 꿀로.' : '서진은 화해하려고 직접 차를 탔다. 그 꿀로.' },
+  { bg: 'study', who: ['B', 'V'], time: '00:00', place: '서재', cap: '서진이 차를 건넸다. 회장은 차갑게 받았다.', say: [['V', '내일 이혼 서류 쓴다. 나가.']] },
+  { bg: 'dark', who: has => has('E') ? ['E'] : ['V'], time: '00:10', place: has => has('E') ? '2층 금고 앞' : '서재', cap: has => has('E') ? '회장이 차를 마시는 동안, 순례는 금고에서 아들의 사고 서류를 꺼냈다.' : '회장은 차를 마셨다. 쓴맛이 났지만, 늘 먹던 꿀이었다.' },
+  { bg: 'study', body: 1, time: '00:20', place: '서재', cap: '탁상시계가 바닥에 떨어졌다. 00:20.' },
+  { bg: 'study', body: 1, who: ['D'], time: '00:30', place: '서재', cap: '민규는 숨진 회장을 발견하고도, 아무에게도 말하지 않았다.', say: [['D', '…맥이 없어.']] },
+  { bg: 'cast', who: ['C'], time: '07:00', place: '설화장', cap: '눈이 그친 아침. 범인은 엄마의 산장을 지키고 싶었던 막내딸, 남궁하늘이었다.' },
+];
+
+return {
+  id: 'snow', title: '폭설', place: '산장', genre: '독살', minP: 4, maxP: 6, mins: 30, level: '중간',
+  tagline: '폭설에 갇힌 산장의 크리스마스이브. 유언장 발표를 앞둔 회장이 차를 마시고 숨졌다.',
+  castBg: 'snow', bodyBg: 'study', bodyLoc: 'ss', color: '#9be3c4',
+  roomBg: { ss: 'study', sk: 'kitchen', sh: 'hall', sa: 'attic', sr: 'bedroom', sw: 'storage' },
+  CASE, INTRO, ROLES, ROLE_ORDER, LOCS, BODY, CLUES, ENDING,
+};
+})();
+</script>
+<script>
+/* 「폭설」 장면·아이콘 */
+(() => {
+  const fl = (c1, c2) => `<rect y="330" width="800" height="120" fill="${c1}"/><path d="M0 330 H800" stroke="${c2}" stroke-width="3"/>`;
+  const vig = '<rect width="800" height="450" fill="url(#vig)"/>';
+  const flakes = n => Array.from({ length: n }, (_, i) => `<circle cx="${(i * 197 + i * i * 13) % 800}" cy="${(i * 71 + i * i * 29) % 450}" r="${1 + i % 3}" fill="#fff" opacity="${.3 + (i % 4) * .15}"/>`).join('');
+  const win = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#0c1424" stroke="#5a4636" stroke-width="8"/><path d="M${x + w / 2} ${y} v${h} M${x} ${y + h / 2} h${w}" stroke="#5a4636" stroke-width="4"/>
+    <g opacity=".8">${Array.from({ length: 14 }, (_, i) => `<circle cx="${x + 8 + (i * 37) % (w - 16)}" cy="${y + 8 + (i * 23) % (h - 16)}" r="${1.5 + i % 2}" fill="#fff"/>`).join('')}</g>
+    <path d="M${x} ${y + h - 10} q${w / 4} -12 ${w / 2} -4 t${w / 2} -2 v14 h-${w}z" fill="#e8eef5"/>`;
+  Object.assign(ART.BG, {
+    snow: () => `<rect width="800" height="450" fill="#0b1220"/>${flakes(70)}
+      <path d="M0 330 L160 200 L300 300 L470 150 L640 280 L800 190 V450 H0Z" fill="#1a2436"/><path d="M0 360 Q400 330 800 360 V450 H0Z" fill="#e8eef5"/>
+      <g transform="translate(470,210)"><path d="M-130 80 L0 -20 L130 80Z" fill="#3a2a20"/><path d="M-140 82 L0 -28 L140 82" stroke="#e8eef5" stroke-width="14" fill="none" stroke-linejoin="round"/>
+      <rect x="-110" y="80" width="220" height="90" fill="#4a3426"/><rect x="-80" y="100" width="36" height="30" fill="#ffcf7a"/><rect x="40" y="100" width="36" height="30" fill="#ffcf7a" opacity=".6"/><rect x="-16" y="110" width="32" height="60" fill="#2a1c14"/>
+      <rect x="-14" y="30" width="28" height="24" fill="#ffcf7a" opacity=".85"/><rect x="60" y="-10" width="22" height="50" fill="#3a2a20"/></g>${vig}`,
+    study: () => `<rect width="800" height="450" fill="#2a1d18"/>
+      ${Array.from({ length: 6 }, (_, i) => `<rect x="${30 + i * 18}" y="60" width="14" height="250" fill="${['#6b3b2a', '#3b4a6b', '#6b5a2a'][i % 3]}" opacity=".8"/>`).join('')}
+      <rect x="20" y="50" width="130" height="270" fill="none" stroke="#4a3024" stroke-width="8"/>${win(560, 60, 170, 150)}
+      <rect x="130" y="110" width="70" height="56" fill="#1d140f" stroke="#8a6a3a" stroke-width="5" transform="rotate(-8 165 138)"/>
+      ${fl('#1e1410', '#4a3024')}
+      <path d="M440 330 v-110 q0 -30 40 -30 h60 q40 0 40 30 v110z" fill="#6b2a24"/><rect x="420" y="250" width="180" height="40" rx="14" fill="#7a3029"/>
+      <rect x="470" y="270" width="110" height="10" fill="#4a3024"/><rect x="250" y="250" width="150" height="14" fill="#5a3c28"/><rect x="262" y="264" width="10" height="66" fill="#4a3024"/><rect x="378" y="264" width="10" height="66" fill="#4a3024"/>
+      <rect x="640" y="230" width="100" height="100" fill="#3a2a22"/><rect x="655" y="255" width="70" height="60" fill="#120c0a"/>${vig}`,
+    kitchen: () => `<rect width="800" height="450" fill="#2b2a24"/>${win(470, 50, 200, 140)}
+      <g fill="#3d3a30">${[0, 1, 2, 3].map(i => `<rect x="${60 + i * 95}" y="60" width="85" height="90" stroke="#5a5444" stroke-width="3"/>`).join('')}</g>
+      ${fl('#1f1d18', '#4a4436')}<rect x="40" y="230" width="720" height="30" fill="#7a6a4a"/><rect x="40" y="260" width="720" height="70" fill="#4a4030"/>
+      <rect x="560" y="150" width="90" height="70" fill="#d8d2c0" opacity=".85"/><path d="M570 170 h60 M570 185 h70 M570 200 h45" stroke="#555" stroke-width="3"/>
+      <g transform="translate(300,200)"><rect x="-18" y="0" width="36" height="34" rx="6" fill="#e0a83a"/><rect x="-20" y="-8" width="40" height="10" rx="3" fill="#7a5a2a"/></g>${vig}`,
+    hall: () => `<rect width="800" height="450" fill="#2a1a16"/>
+      <rect x="560" y="120" width="190" height="210" fill="#4a3a30"/><rect x="590" y="200" width="130" height="130" fill="#120a08"/><path d="M610 330 q20 -50 45 -10 q20 -40 40 10z" fill="#c2401f" opacity=".7"/>
+      <rect x="540" y="105" width="230" height="20" fill="#5a4636"/>${win(250, 50, 180, 130)}
+      ${fl('#1c1210', '#4a3024')}<rect x="80" y="260" width="440" height="22" fill="#6b4a32"/><rect x="100" y="282" width="12" height="60" fill="#4a3024"/><rect x="488" y="282" width="12" height="60" fill="#4a3024"/>
+      <g fill="#c9d3e0" opacity=".85"><path d="M180 240 h16 l-4 18 h-8z"/><path d="M300 240 h16 l-4 18 h-8z"/><path d="M420 240 h16 l-4 18 h-8z"/></g>
+      <path d="M60 60 l40 -40 40 40z" fill="#2e5a3a"/><path d="M50 90 l50 -50 50 50z" fill="#2e5a3a"/><rect x="94" y="90" width="12" height="20" fill="#4a3024"/>${vig}`,
+    attic: () => `<rect width="800" height="450" fill="#231a22"/><path d="M0 0 L400 -60 L800 0 V60 L400 0 L0 60Z" fill="#3a2a30"/>
+      <path d="M0 60 L400 0 L800 60" stroke="#5a4048" stroke-width="10" fill="none"/>${win(330, 80, 140, 110)}
+      ${fl('#1a1218', '#4a3040')}
+      <g transform="translate(400,330)"><path d="M-60 0 L0 -190 L60 0 M0 -190 V0" stroke="#7a5a3a" stroke-width="7" fill="none"/><rect x="-75" y="-170" width="150" height="110" fill="#e8eef5"/><path d="M-60 -90 L-20 -140 L20 -100 L60 -150 V-70 H-60Z" fill="#3b6bd8" opacity=".85"/></g>
+      ${Array.from({ length: 8 }, (_, i) => `<circle cx="${560 + i * 22}" cy="${300 + (i % 3) * 8}" r="7" fill="${['#3b6bd8', '#d83b3b', '#e0c03a', '#3bd89a'][i % 4]}"/>`).join('')}
+      <rect x="600" y="250" width="120" height="70" fill="#5a3c28"/><path d="M100 330 l20 -60 h80 l20 60z" fill="#6b5040"/>${vig}`,
+    bedroom: () => `<rect width="800" height="450" fill="#22202c"/>
+      ${[0, 1, 2].map(i => `<rect x="${70 + i * 240}" y="90" width="110" height="240" fill="#3a3040" stroke="#5a4a60" stroke-width="5"/><circle cx="${165 + i * 240}" cy="215" r="6" fill="#d8c07a"/>`).join('')}
+      ${fl('#18161f', '#3a3048')}<path d="M0 330 L800 330 L800 360 L0 360Z" fill="#5a2a32" opacity=".7"/>
+      <rect x="360" y="230" width="80" height="100" fill="#5b6270" stroke="#9aa3b3" stroke-width="4"/><circle cx="400" cy="280" r="16" fill="none" stroke="#cfd5df" stroke-width="4"/>${vig}`,
+    storage: () => `<rect width="800" height="450" fill="#1f2026"/>
+      ${[0, 1, 2].map(i => `<rect x="60" y="${90 + i * 80}" width="300" height="10" fill="#5a4a3a"/>`).join('')}
+      <g fill="#7a6a5a">${[0, 1, 2, 3, 4].map(i => `<rect x="${80 + i * 55}" y="${60 + (i % 3) * 80}" width="30" height="30"/>`).join('')}</g>
+      <rect x="180" y="200" width="40" height="50" fill="#b02a2a"/><text x="200" y="232" text-anchor="middle" font-size="12" font-weight="900" fill="#fff" font-family="Noto Sans KR">쥐약</text>
+      ${fl('#16171c', '#3a3a44')}<rect x="480" y="70" width="220" height="260" fill="#0b1220" stroke="#4a4a54" stroke-width="8"/>${flakes(10).replace(/cx="(\d+)"/g, (m, x) => `cx="${480 + (+x % 220)}"`).replace(/cy="(\d+)"/g, (m, y) => `cy="${70 + (+y % 250)}"`)}
+      <path d="M480 300 q110 -20 220 0 v30 h-220z" fill="#e8eef5"/>${vig}`,
+    terrace: () => `<rect width="800" height="450" fill="#0b1220"/>${flakes(60)}
+      <rect x="380" y="80" width="360" height="250" fill="#3a2a20"/><rect x="420" y="130" width="120" height="100" fill="#ffcf7a" opacity=".85"/><rect x="580" y="130" width="120" height="100" fill="#ffcf7a" opacity=".5"/>
+      <text x="480" y="250" text-anchor="middle" font-size="14" fill="#e8eef5" font-family="Noto Sans KR">부엌</text>
+      <path d="M0 340 Q400 320 800 345 V450 H0Z" fill="#e8eef5"/>${Array.from({ length: 6 }, (_, i) => `<ellipse cx="${120 + i * 50}" cy="${390 - i * 6}" rx="10" ry="5" fill="#b8c4d4"/>`).join('')}${vig}`,
+    redcup: () => `<rect width="800" height="450" fill="#1a0a10"/><rect width="800" height="450" fill="#3b6bd8" opacity=".08"/>
+      <g transform="translate(190,260)"><rect x="-70" y="-60" width="140" height="130" rx="20" fill="#e0a83a"/><rect x="-76" y="-90" width="152" height="34" rx="8" fill="#7a5a2a"/>
+      <path d="M-40 -90 q10 -10 20 0 q10 10 20 0" stroke="#3b6bd8" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M-20 -110 q20 30 40 -10" stroke="#9aa" stroke-width="5" fill="none" opacity=".6"/></g>
+      <g transform="translate(650,200) rotate(18)"><rect x="-26" y="-40" width="52" height="70" fill="#b02a2a"/><text y="4" text-anchor="middle" font-size="14" font-weight="900" fill="#fff" font-family="Noto Sans KR">쥐약</text></g>${vig}`,
+  });
+  Object.assign(ART.I, {
+    cup: '<path d="M8 14 h20 v12 a10 10 0 0 1 -20 0z" fill="#e7e3ee"/><path d="M28 17 h4 a4 4 0 0 1 0 8 h-4" stroke="#e7e3ee" stroke-width="3" fill="none"/><ellipse cx="18" cy="15" rx="9" ry="2.5" fill="#c58a3a"/><ellipse cx="18" cy="36" rx="14" ry="2.5" fill="#b8b2c4"/><path d="M26 33 q3 -2 5 0" stroke="#ff6b8a" stroke-width="2"/>',
+    clock: '<rect x="8" y="6" width="24" height="30" rx="4" fill="#6b4a32"/><circle cx="20" cy="18" r="9" fill="#f0e8dc"/><path d="M20 18 V11 M20 18 l5 1" stroke="#111" stroke-width="2"/>',
+    frame: '<rect x="6" y="6" width="28" height="28" fill="#c9b48a" stroke="#6b5530" stroke-width="3"/><path d="M8 8 L32 32 M30 10 L14 26" stroke="#fff" stroke-width="1.5"/><circle cx="15" cy="17" r="3" fill="#6b5530"/><circle cx="25" cy="17" r="3" fill="#6b5530"/>',
+    steth: '<path d="M10 6 v10 a8 8 0 0 0 16 0 v-10" stroke="#cfd5df" stroke-width="3" fill="none"/><path d="M18 24 v6 a5 5 0 0 0 10 0 v-3" stroke="#cfd5df" stroke-width="3" fill="none"/><circle cx="28" cy="25" r="4" fill="#9aa3b3"/><circle cx="10" cy="6" r="2.5" fill="#333"/><circle cx="26" cy="6" r="2.5" fill="#333"/>',
+    paint: '<path d="M8 30 q-4 -18 12 -22 q16 -2 14 12 q-2 8 -8 6 q-6 -2 -4 6 q2 6 -14 -2z" fill="#e8dcc0"/><circle cx="16" cy="14" r="3" fill="#3b6bd8"/><circle cx="25" cy="13" r="3" fill="#d83b3b"/><circle cx="14" cy="22" r="3" fill="#3b6bd8"/>',
+    ashes: '<path d="M6 30 h28 l-3 6 h-22z" fill="#333"/><path d="M10 28 l6 -14 8 4 6 10z" fill="#e8dcc0"/><path d="M10 28 l6 -14 4 2" fill="#222"/><path d="M14 10 q2 -6 6 -4 q-2 4 2 6" stroke="#e07a3a" stroke-width="2" fill="none"/>',
+    glass: '<path d="M12 6 h16 q0 14 -8 16 q-8 -2 -8 -16z" fill="#7a1a2a"/><path d="M20 22 v10 M13 34 h14" stroke="#cfd5df" stroke-width="2.5"/><rect x="22" y="28" width="12" height="8" fill="#ffe28a" transform="rotate(-10 28 32)"/>',
+    canvas: '<path d="M8 36 L20 4 L32 36 M20 4 V36" stroke="#7a5a3a" stroke-width="2.5" fill="none"/><rect x="7" y="8" width="26" height="18" fill="#e8eef5"/><path d="M9 24 l7 -9 6 6 4 -5 5 8z" fill="#3b6bd8"/>',
+    poison: '<rect x="11" y="10" width="18" height="26" rx="2" fill="#b02a2a"/><rect x="12" y="5" width="16" height="6" fill="#555"/><circle cx="20" cy="22" r="4" fill="#fff"/><path d="M17 28 l6 4 M23 28 l-6 4" stroke="#fff" stroke-width="2"/>',
+    bag: '<rect x="5" y="14" width="30" height="20" rx="4" fill="#2a2a2a"/><path d="M14 14 v-5 h12 v5" stroke="#555" stroke-width="3" fill="none"/><path d="M20 19 v10 M15 24 h10" stroke="#e04040" stroke-width="3"/>',
+    apron: '<path d="M12 6 h16 l2 10 l4 20 h-28 l4 -20z" fill="#cfe0f5"/><path d="M10 14 h20 M9 20 h22 M8 26 h24 M7 32 h26" stroke="#3b6bd8" stroke-width="2"/><rect x="14" y="20" width="12" height="8" fill="#f0e8dc"/>',
+    cig: '<rect x="6" y="22" width="22" height="4" fill="#f0e8dc" transform="rotate(-20 17 24)"/><rect x="8" y="28" width="18" height="4" fill="#f0e8dc" transform="rotate(10 17 30)"/><rect x="24" y="16" width="6" height="4" fill="#d8a060" transform="rotate(-20 27 18)"/><ellipse cx="20" cy="34" rx="14" ry="3" fill="#e8eef5"/>',
+  });
+})();
 </script>
 <script>
 {
@@ -932,6 +1306,7 @@ if (!PID) { PID = 'p' + Math.random().toString(36).slice(2, 10); ses.set('pz_pid
 /* ---------- 테마 ---------- */
 let THEME = null, CASE, INTRO, ROLES, ROLE_ORDER, LOCS, BODY, CLUES, ENDING, ANCH, MAPSVG;
 const THEME_LIST = () => Object.values(THEMES);
+const VT = () => CASE?.vt || '사장';
 function useTheme(id){
   const T = THEMES[id] || THEMES.closing;
   if (THEME === T) return T;
@@ -1093,6 +1468,50 @@ function parkMap(interactive){
 </svg>`;
 }
 ART.BG.park = () => parkMap(false).replace(/^<svg[^>]*>/, '<g transform="translate(0,-40)">').replace(/<\/svg>\s*$/, '</g>');
+THEMES.snow.anch = { ss: [235, 425], sh: [432, 425], sk: [607, 425], sa: [410, 168], sr: [330, 288], sw: [728, 425], body: [200, 392], plaza: [430, 500] };
+THEMES.snow.map = lodgeMap;
+function lodgeMap(interactive){
+  const counts = {};
+  for (const L of LOCS) counts[L.id] = CLUES.filter(c => c.loc === L.id && c.r <= curRound() && !clueState(c.id)).length;
+  const sr = interactive && isSearch(room?.phase);
+  const badge = (id, x, y) => sr ? `<g transform="translate(${x},${y})"><circle r="17" fill="${counts[id] ? '#ffd166' : '#45285a'}"/><text font-family="Black Han Sans" font-size="20" text-anchor="middle" dy="7" fill="#1b0b20">${counts[id]}</text></g>` : '';
+  const lbl = (x, y, t) => `<g transform="translate(${x},${y})"><rect x="${-t.length * 8 - 10}" y="-15" width="${t.length * 16 + 20}" height="28" rx="8" fill="#170a1c" opacity=".85"/><text text-anchor="middle" dy="5" fill="#f7ecf3" font-size="15" font-weight="700" font-family="Noto Sans KR">${t}</text></g>`;
+  const rm = (id, x, y, w, h, fill, inner, name, lx, ly) =>
+    `<g class="loc" data-loc="${id}" ${interactive ? 'tabindex="0" role="button" aria-label="' + name + '(으)로 이동"' : ''}><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="#2a1a14" stroke-width="4"/>${inner}<path class="hit" d="M${x} ${y} h${w} v${h} h-${w}z"/>${lbl(lx, ly, name)}${badge(id, x + w - 16, y + 18)}</g>`;
+  let flakes = ''; for (let i = 0; i < 80; i++) flakes += `<circle cx="${(i * 197 + i * i * 13) % 800}" cy="${(i * 71 + i * i * 29) % 520}" r="${1 + i % 3}" fill="#fff" opacity="${.25 + (i % 4) * .15}"/>`;
+  const win = (x, y) => `<rect x="${x}" y="${y}" width="34" height="30" fill="#ffcf7a" opacity=".75"/><path d="M${x + 17} ${y} v30 M${x} ${y + 15} h34" stroke="#4a3426" stroke-width="3"/>`;
+  let toks = '';
+  if (interactive) {
+    const byLoc = {};
+    players().forEach(p => { const at = p.at || 'plaza'; (byLoc[at] = byLoc[at] || []).push(p); });
+    for (const [at, ps] of Object.entries(byLoc)) {
+      const [ax, ay] = ANCH[at] || ANCH.plaza;
+      ps.forEach((p, i) => {
+        const R = roleOf(p.id); const x = ax - (ps.length - 1) * 14 + i * 28, y = ay - 40;
+        toks += `<g transform="translate(${x},${y})"><circle r="13" fill="${R?.color || '#888'}" stroke="${p.id === PID ? '#fff' : '#000'}" stroke-width="3"/><text text-anchor="middle" dy="5" font-size="13" font-weight="900" fill="#1b0b20" font-family="Noto Sans KR">${esc((R?.name || '?')[0])}</text></g>`;
+      });
+    }
+  }
+  return `<svg viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="nsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#26203a"/></linearGradient></defs>
+  <rect width="800" height="520" fill="url(#nsky)"/>
+  <path d="M0 300 L90 200 L170 290 L0 330Z M640 250 L720 160 L800 240 V300Z" fill="#1a2436"/>
+  <path d="M110 112 L410 20 L710 112Z" fill="#3a2a20"/><path d="M96 116 L410 14 L724 116" stroke="#e8eef5" stroke-width="16" fill="none" stroke-linejoin="round"/>
+  <rect x="600" y="30" width="34" height="70" fill="#3a2a20"/><rect x="594" y="24" width="46" height="12" fill="#e8eef5"/>
+  ${rm('sa', 300, 92, 220, 82, '#2e2230', `${win(320, 108)}<path d="M470 168 L490 118 L510 168" stroke="#7a5a3a" stroke-width="4" fill="none"/><rect x="474" y="124" width="32" height="24" fill="#e8eef5"/><path d="M476 146 l10 -12 8 6 10 -8 v14z" fill="#3b6bd8"/>`, '다락 작업실', 410, 132)}
+  ${rm('sr', 130, 178, 560, 114, '#2b2632', `${[0, 1, 2, 3].map(i => `<rect x="${160 + i * 110}" y="200" width="56" height="88" fill="#3a3040" stroke="#5a4a60" stroke-width="3"/>`).join('')}<rect x="610" y="230" width="44" height="56" fill="#5b6270" stroke="#9aa3b3" stroke-width="3"/><circle cx="632" cy="258" r="9" fill="none" stroke="#cfd5df" stroke-width="3"/>`, '2층 침실', 410, 212)}
+  ${rm('ss', 130, 296, 212, 136, '#3a241c', `${[0, 1, 2, 3, 4].map(i => `<rect x="${140 + i * 12}" y="312" width="9" height="74" fill="${['#6b3b2a', '#3b4a6b', '#6b5a2a'][i % 3]}"/>`).join('')}${win(280, 312)}<path d="M226 430 v-44 q0 -14 18 -14 h26 q18 0 18 14 v44z" fill="#6b2a24"/>`, '서재', 236, 318)}
+  ${rm('sh', 346, 296, 174, 136, '#3a2a22', `<rect x="452" y="330" width="56" height="100" fill="#4a3a30"/><rect x="462" y="370" width="36" height="60" fill="#120a08"/><path d="M468 430 q10 -24 16 -6 q8 -18 14 6z" fill="#e07a3a"/><rect x="360" y="392" width="84" height="8" fill="#6b4a32"/><path d="M372 330 l18 -18 18 18z M366 344 l24 -24 24 24z" fill="#2e5a3a"/>`, '거실·식당', 432, 318)}
+  ${rm('sk', 524, 296, 166, 136, '#34322a', `${win(600, 312)}<rect x="534" y="392" width="146" height="10" fill="#7a6a4a"/><rect x="560" y="374" width="16" height="18" rx="3" fill="#e0a83a"/>`, '부엌', 560, 318)}
+  ${rm('sw', 696, 330, 92, 102, '#1f2026', `<rect x="708" y="350" width="22" height="26" fill="#b02a2a"/><path d="M696 330 l46 -26 46 26" fill="#2a2a32" stroke="#e8eef5" stroke-width="6"/>`, '창고·테라스', 742, 450)}
+  <path d="M0 432 Q200 420 400 434 T800 428 V520 H0Z" fill="#e8eef5"/>
+  ${Array.from({ length: 6 }, (_, i) => `<ellipse cx="${700 - i * 26}" cy="${452 + i * 3}" rx="7" ry="3.5" fill="#b8c4d4"/>`).join('')}
+  ${flakes}
+  ${interactive ? `<g class="loc" data-loc="body" tabindex="0" role="button" aria-label="시신 조사"><rect x="166" y="352" width="70" height="40" rx="8" fill="#000" opacity=".8" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/><text x="201" y="378" text-anchor="middle" fill="#fff" font-size="15" font-weight="900" font-family="Noto Sans KR">시신</text></g>` : ''}
+  ${toks}
+  <text x="20" y="510" fill="#5a6478" font-size="13" font-family="Noto Sans KR">설화장 · 폭설</text>
+</svg>`;
+}
 
 
 /* ---------- 입장 ---------- */
@@ -1189,7 +1608,7 @@ $('#soloBtn').onclick = async () => {
   await BE.update(c, { host: PID, created: t, phase: 'lobby', theme: THEME_LIST()[0].id, solo: 1, players: ps });
   enter(c);
 };
-function claimLine(pid){ const R = roleOf(pid); const [t, x] = pick(R.claim); return pick([`${t}요? ${unq(x)}.`, `분명히 말하는데, ${t}: ${unq(x)}.`, `제 알리바이는 확실해요. ${t}, ${unq(x)}.`]); }
+function claimLine(pid){ const R = roleOf(pid); const [t, x] = pick(V(R.claim)); return pick([`${t}요? ${unq(x)}.`, `분명히 말하는데, ${t}: ${unq(x)}.`, `제 알리바이는 확실해요. ${t}, ${unq(x)}.`]); }
 function botLine(b){
   const others = players().filter(p => p.id !== b.id);
   const o = charName(pick(others).id);
@@ -1421,18 +1840,18 @@ function hashStr(t){ let h = 7; for (const ch of t) h = (h * 31 + ch.charCodeAt(
 function figureSVG(R){ return `<svg viewBox="0 0 80 90" aria-hidden="true"><circle cx="40" cy="28" r="17" fill="${R.color}"/><path d="M12 90 Q14 52 40 50 Q66 52 68 90Z" fill="${R.color}" opacity=".85"/><text x="40" y="35" text-anchor="middle" font-size="18" font-family="Black Han Sans" fill="#1b0b20">${esc(R.name[0])}</text></svg>`; }
 function homeArt(){
   const L = THEME_LIST();
-  $('#homeThemes').innerHTML = L.map((t, i) => `<article class="folder" data-tab="FILE ${String(i + 1).padStart(3, '0')}">
-      <div class="pol">${themeCover(t)}</div>
-      <div class="tag">${esc(t.place)} · ${esc(t.genre)} 사건</div>
-      <h3>${esc(t.title)}</h3><p>${esc(t.tagline)}</p>
-      <div class="typ"><span>${t.minP}~${t.maxP}명</span><span>약 ${t.mins}분</span><span>난이도 ${esc(t.level)}</span></div>
-      <div class="st">미해결</div></article>`).join('') +
-    `<article class="folder locked" data-tab="FILE ${String(L.length + 1).padStart(3, '0')}"><div class="tag">기밀 · 열람 불가</div><h3>다음 사건</h3>
-      <p><span class="redact" style="width:62%"></span> 산장. <span class="redact" style="width:30%"></span>에 갇힌 밤, <span class="redact" style="width:44%"></span> 유언장.</p>
-      <div class="typ"><span>준비 중</span></div></article>`;
+  $('#homeThemes').innerHTML = L.map(t => themeCard(t)).join('') + soonCard();
   $('#fileCount').textContent = `${L.length}건`;
-  const d = new Date(); $('#caseNo').textContent = `No. ${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
 }
+function openFiles(instant){
+  const T = $('#titleScr');
+  if (instant) { T.classList.add('gone'); $('#files').classList.add('show'); return; }
+  T.classList.add('open'); beep(140, .5, 'sawtooth', .12); setTimeout(() => beep(90, .6, 'sawtooth', .1), 180);
+  setTimeout(() => { $('#files').classList.add('show'); $('#nameIn').focus({ preventScroll: true }); }, 350);
+  setTimeout(() => T.classList.add('gone'), 1300);
+  ses.set('pz_open', '1');
+}
+$('#goBtn').onclick = () => openFiles(false);
 let lastSec = -1;
 function renderHud(){
   const ph = room.phase, P = PH[ph];
@@ -1508,6 +1927,7 @@ function goTo(id){
   beep(300, .05); setTimeout(() => beep(340, .05), 250); setTimeout(() => beep(300, .05), 500);
   setTimeout(() => { walking = null; if (room) { renderMap(); open(); } }, 1200);
 }
+let lastRoomHtml = '';
 function openRoomView(id, refresh){
   if (refresh && !$('#ov .roomv')) return;
   openRoom = id;
@@ -1519,11 +1939,14 @@ function openRoomView(id, refresh){
     return `<button class="item ${mine ? 'rel' : ''}" style="left:${c.x0 / 8}%;top:${c.y0 / 4.5}%" data-claim="${c.id}" ${!sr || left <= 0 ? 'disabled' : ''} aria-label="${esc(c.t)}">${ART.icon(c.ico, 34)}<span>${esc(c.t)}</span>${mine ? '<span class="tag">나와 관련</span>' : ''}</button>`;
   }).join('');
   const taken = items.filter(c => clueState(c.id)).map(c => `${esc(c.t)} (${clueState(c.id).by === PID ? '나' : esc(charName(clueState(c.id).by))})`);
-  const m = modal(`<div class="roomv"><div class="mhead"><div><h3>${L.name}</h3><div class="mut" style="font-size:14px">${L.desc}</div></div><button class="ghost" id="rx">지도로</button></div>
-    <div class="room">${ART.scene(ART.ROOMBG[id], { body: id === 'm' })}${btns}<div class="roomtok">${here.map(p => avatar(p.id, 30)).join('')}</div></div>
+  const html = `<div class="roomv"><div class="mhead"><div><h3>${L.name}</h3><div class="mut" style="font-size:14px">${L.desc}</div></div><button class="ghost" id="rx">지도로</button></div>
+    <div class="room">${ART.scene(THEME.roomBg?.[id] || ART.ROOMBG[id], { body: id === (THEME.bodyLoc || 'm') })}${btns}<div class="roomtok">${here.map(p => avatar(p.id, 30)).join('')}</div></div>
     <div class="row" style="margin-top:10px"><span style="flex:1">${sr ? `남은 수색 <b style="color:var(--bulb)">${left}</b>회 · 물건을 누르면 가져갑니다. <span style="color:var(--ac)">빨간 테두리</span>는 나와 관련된 물건이에요.` : '<span class="mut">지금은 수색 시간이 아니라서 둘러보기만 할 수 있어요.</span>'}</span>${id === 'm' ? '<button class="ghost" id="toBody">시신 조사</button>' : ''}</div>
     ${taken.length ? `<div class="taken">이미 가져간 물건: ${taken.join(', ')}</div>` : ''}
-    ${rd === 1 && CLUES.some(c => c.loc === id && c.r === 2) ? '<div class="taken">2차 수색 때 이 방에서 새 물건이 더 나옵니다.</div>' : ''}</div>`, 'wide');
+    ${rd === 1 && CLUES.some(c => c.loc === id && c.r === 2) ? '<div class="taken">2차 수색 때 이 방에서 새 물건이 더 나옵니다.</div>' : ''}</div>`;
+  if (refresh && html === lastRoomHtml) return;
+  lastRoomHtml = html;
+  const m = modal(html, 'wide');
   $('#rx').onclick = closeModal;
   const tb = $('#toBody'); if (tb) tb.onclick = openBody;
   m.querySelectorAll('[data-claim]').forEach(b => b.onclick = () => claim(b.dataset.claim));
@@ -1557,9 +1980,9 @@ function showClue(id){
 function openBody(){
   openRoom = null;
   const m = modal(`<div class="mhead"><div><h3>시신 조사</h3><div class="mut" style="font-size:14px">${CASE.victim.name}(${CASE.victim.age}) · ${CASE.victim.job}. 누구나 언제든 볼 수 있고, 수색 횟수를 쓰지 않아요.</div></div><button class="ghost" id="bx">닫기</button></div>
-    <div class="room">${ART.scene('machine', { body: 1 })}
+    <div class="room">${ART.scene(THEME.bodyBg || 'machine', { body: 1 })}
     ${BODY.items.map((it, i) => `<button class="item free" style="left:${[30, 52, 68, 44][i]}%;top:${[62, 88, 70, 52][i]}%" data-body="${it.id}">${ART.icon(it.ico, 34)}<span>${it.t}</span></button>`).join('')}</div>
-    <div id="bodyOut" style="margin-top:12px"><p class="mut">물건을 눌러 자세히 보세요. 휴대폰에는 사장이 오늘 주고받은 메시지가 있어요.</p></div>`, 'wide');
+    <div id="bodyOut" style="margin-top:12px"><p class="mut">물건을 눌러 자세히 보세요. 휴대폰에는 ${VT()}${J(VT(),'이','가').slice(-1)} 오늘 주고받은 메시지가 있어요.</p></div>`, 'wide');
   $('#bx').onclick = closeModal;
   m.querySelectorAll('[data-body]').forEach(b => b.onclick = () => {
     const it = BODY.items.find(x => x.id === b.dataset.body);
@@ -1572,7 +1995,7 @@ function phoneView(sel){
   const chats = phoneChats(), out = $('#bodyOut');
   if (!out) return;
   if (sel == null) {
-    out.innerHTML = `<div class="phone"><div class="top">사장의 휴대폰 · 메시지<br>파란 말풍선이 사장이 보낸 것</div>${chats.map((c, i) => { const R = ROLES[c.r]; return `<button class="ci" data-chat="${i}"><div class="av" style="background:${R.color}">${R.name[0]}</div><span><b>${R.name}</b><small>${esc(c.msgs[c.msgs.length - 1][1].slice(0, 22))}… · ${c.time}</small></span></button>`; }).join('')}</div>`;
+    out.innerHTML = `<div class="phone"><div class="top">${VT()}의 휴대폰 · 메시지<br>파란 말풍선이 ${VT()}${J(VT(),'이','가').slice(-1)} 보낸 것</div>${chats.map((c, i) => { const R = ROLES[c.r]; return `<button class="ci" data-chat="${i}"><div class="av" style="background:${R.color}">${R.name[0]}</div><span><b>${R.name}</b><small>${esc(c.msgs[c.msgs.length - 1][1].slice(0, 22))}… · ${c.time}</small></span></button>`; }).join('')}</div>`;
   } else {
     const c = chats[sel], R = ROLES[c.r];
     out.innerHTML = `<div class="phone"><div class="top"><button class="ghost" data-chat="back" style="min-height:30px;padding:2px 10px;font-size:12px">← 목록</button> ${R.name} · ${c.time}</div>${c.msgs.map(([w, t]) => `<div class="bub ${w}">${esc(t)}</div>`).join('')}</div>`;
@@ -1668,11 +2091,11 @@ function roleHTML(){
   const q = meP()?.quiz;
   return `<div class="hero"><div class="av" style="background:${R.color}">${R.name[0]}</div><div><div class="mut" style="font-size:13px">나는</div><h3 style="color:${R.color}">${R.name} <span class="mut" style="font-size:18px">${R.age}세</span></h3><div>${R.job}</div></div></div>
     <div class="sec"><div class="box ${R.culprit ? 'red' : 'green'}"><b style="font-size:18px">${R.culprit ? '당신이 범인입니다' : '당신은 범인이 아닙니다'}</b></div></div>
-    <div class="sec"><h4><span class="num">1</span>나는 누구?</h4><div class="box">${R.pub}</div></div>
-    <div class="sec"><h4><span class="num">2</span>사장을 미워할 이유 <small>(동기)</small></h4><div class="box yel">${R.motive}</div></div>
+    <div class="sec"><h4><span class="num">1</span>나는 누구?</h4><div class="box">${V(R.pub)}</div></div>
+    <div class="sec"><h4><span class="num">2</span>${VT()}${J(VT(),'을','를').slice(-1)} 미워할 이유 <small>(동기)</small></h4><div class="box yel">${R.motive}</div></div>
     <div class="sec"><h4><span class="num">3</span>내 비밀</h4><div class="box ${R.culprit ? 'red' : ''}">${V(R.secret)}</div></div>
     <div class="sec"><h4><span class="num">4</span>외울 알리바이 <small>남들에게 이렇게 말하세요</small></h4>
-      <div class="box"><div class="tl">${R.claim.map(([t, x]) => `<b>${t}</b><span>${x}</span>`).join('')}</div>
+      <div class="box"><div class="tl">${V(R.claim).map(([t, x]) => `<b>${t}</b><span>${x}</span>`).join('')}</div>
       <button class="${q == null ? 'pri' : 'ghost'}" id="quizBtn" style="margin-top:10px">${q == null ? '암기 테스트 보기' : `암기 테스트 ${q}/3 · 다시 보기`}</button></div></div>
     <div class="sec"><h4><span class="num">5</span>그날 밤 진짜로 한 일 <small>나만 알아요</small></h4><div class="box"><div class="tl">${V(R.truth).map(([t, x]) => `<b>${t}</b><span>${x}</span>`).join('')}</div></div></div>
     <div class="sec"><h4><span class="num">6</span>전략 힌트</h4><div class="box">${R.tips}</div></div>
@@ -1682,15 +2105,15 @@ function roleHTML(){
 function caseHTML(){
   return `<div class="sec"><h4>사건 개요</h4><dl class="facts">${CASE.facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>
     <div class="sec"><h4>배경</h4><div class="box">${CASE.background}</div></div>
-    <div class="sec"><h4>시신 조사</h4><div class="box">시신 곁의 손목시계, 주머니, <b>사장의 휴대폰 메시지</b>를 볼 수 있어요. 수색 횟수를 쓰지 않아요.<br><button class="pri" id="bodyBtn" style="margin-top:8px">시신 조사하기</button></div></div>
+    <div class="sec"><h4>시신 조사</h4><div class="box">시신 곁의 물건과 <b>${VT()}의 휴대폰 메시지</b>를 볼 수 있어요. 수색 횟수를 쓰지 않아요.<br><button class="pri" id="bodyBtn" style="margin-top:8px">시신 조사하기</button></div></div>
     <div class="sec"><h4>장소</h4>${LOCS.map(l => `<div class="box" style="margin-bottom:6px"><b>${l.name}</b> <span class="mut">${l.desc}</span></div>`).join('')}</div>`;
 }
 function peopleHTML(){
   const R = myRole();
-  return `<p class="mut" style="margin-top:0">모두 사장과 사이가 좋지 않았어요. 노란 글씨 소문은 모두가 아는 이야기예요.</p>` + players().map(p => {
+  return `<p class="mut" style="margin-top:0">모두 ${VT()}${J(VT(),'과','와').slice(-1)} 사이가 좋지 않았어요. 노란 글씨 소문은 모두가 아는 이야기예요.</p>` + players().map(p => {
     const r = roleOf(p.id), me = p.id === PID;
     return `<div class="person">${avatar(p.id)}<div style="flex:1"><b style="color:${r?.color}">${esc(r?.name)}</b> <span class="mut" style="font-size:14px">${r?.age}세 · ${esc(r?.job)} · ${esc(p.name)}${me ? ' (나)' : ''}</span>
-      <div style="font-size:15px">${esc(r?.pub)}</div><div class="rum">소문: ${esc(r?.rumor)}</div>
+      <div style="font-size:15px">${esc(V(r?.pub))}</div><div class="rum">소문: ${esc(r?.rumor)}</div>
       ${!me && R?.rel[p.role] ? `<div class="rel"><b>내가 아는 것</b> · ${R.rel[p.role]}</div>` : ''}</div></div>`;
   }).join('');
 }
@@ -1975,6 +2398,7 @@ setInterval(() => { if (vSid) try { voiceSync(); } catch {} }, 3000);
   $('#nameIn').value = store.get('pz_name') || '';
   useTheme(THEME_LIST()[0].id);
   homeArt();
+  if (QS.get('r') || ses.get('pz_open') || ses.get('pz_room')) openFiles(true);
   BE = getLocal();
   if (ONLINE) {
     try { NET = await initFirebase(); BE = NET; }
