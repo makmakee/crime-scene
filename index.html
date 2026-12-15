@@ -233,7 +233,7 @@ b{color:#fff}
     <div class="card join">
       <input id="nameIn" maxlength="10" placeholder="내 이름 (친구들이 볼 이름)" autocomplete="off">
       <button class="pri" id="createBtn">방 만들기</button>
-      <div class="row"><input id="codeIn" class="code" maxlength="4" placeholder="방 코드 4자리" autocomplete="off"><button id="joinBtn">입장</button></div>
+      <div class="row"><input id="codeIn" class="code" maxlength="12" placeholder="방 코드 4자리" autocomplete="off" autocapitalize="characters" spellcheck="false" lang="en" inputmode="latin"><button id="joinBtn">입장</button></div>
       <div class="mut" style="font-size:14px">4~6명 · 약 25분 · 음성 통화를 켜고 하면 더 재밌어요</div>
       <div class="row" style="border-top:1px solid var(--ln);padding-top:12px"><span style="font-size:15px">친구가 없을 땐</span>
         <select id="botN" aria-label="봇 수"><option value="3">봇 3명 (4인)</option><option value="4">봇 4명 (5인)</option><option value="5">봇 5명 (6인)</option></select>
@@ -751,7 +751,8 @@ const QS = new URLSearchParams(location.search);
 const ONLINE = !!FIREBASE_CONFIG && !QS.has('local');
 
 /* ---------- 저장소 ---------- */
-let BE;
+let BE, NET = null, NETERR = false, LOCAL = null;
+const getLocal = () => LOCAL || (LOCAL = initLocal());
 function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 async function initFirebase(){
   const v='10.12.2';
@@ -956,20 +957,45 @@ function myName(){
   if (!n) { toast('이름을 먼저 적어 주세요'); $('#nameIn').focus(); return null; }
   store.set('pz_name', n); return n;
 }
+function netReady(){
+  if (SOLO) { SOLO = false; BE = NET || BE; }
+  if (ONLINE && !NET) { toast(NETERR ? '서버에 연결하지 못했어요. 새로고침해 주세요' : '서버에 연결하는 중이에요. 잠시 후 다시 눌러 주세요'); return false; }
+  return true;
+}
+// 한글 자판 상태로 친 코드(ㅁㅠㅊㅇ 등)를 영문으로 바꿔 줌
+const KO = {ㅂ:'Q',ㅈ:'W',ㄷ:'E',ㄱ:'R',ㅅ:'T',ㅛ:'Y',ㅕ:'U',ㅑ:'I',ㅐ:'O',ㅔ:'P',ㅁ:'A',ㄴ:'S',ㅇ:'D',ㄹ:'F',ㅎ:'G',ㅗ:'H',ㅓ:'J',ㅏ:'K',ㅣ:'L',ㅋ:'Z',ㅌ:'X',ㅊ:'C',ㅍ:'V',ㅠ:'B',ㅜ:'N',ㅡ:'M',ㅃ:'Q',ㅉ:'W',ㄸ:'E',ㄲ:'R',ㅆ:'T',ㅒ:'O',ㅖ:'P',
+  ㅘ:'HK',ㅙ:'HO',ㅚ:'HL',ㅝ:'NJ',ㅞ:'NP',ㅟ:'NL',ㅢ:'ML',ㄳ:'RT',ㄵ:'SW',ㄶ:'SG',ㄺ:'FR',ㄻ:'FA',ㄼ:'FQ',ㄽ:'FT',ㄾ:'FX',ㄿ:'FV',ㅀ:'FG',ㅄ:'QT'};
+const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ', JUNG='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ', JONG=['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+function normCode(raw){
+  let o = '';
+  for (const ch of String(raw || '')) {
+    const k = ch.charCodeAt(0) - 0xAC00;
+    if (k >= 0 && k < 11172) { o += KO[CHO[Math.floor(k / 588)]] + KO[JUNG[Math.floor(k % 588 / 28)]] + (JONG[k % 28] ? KO[JONG[k % 28]] : ''); }
+    else o += KO[ch] || ch;
+  }
+  return o.replace(/[^A-Za-z]/g, '').toUpperCase().slice(0, 4);
+}
 $('#createBtn').onclick = async () => {
   const n = myName(); if (!n) return;
+  if (!netReady()) return;
   let c; for (let i = 0; i < 6; i++) { c = genCode(); if (!(await BE.exists(c))) break; }
   const t = BE.now();
   await BE.update(c, { host: PID, created: t, phase: 'lobby', players: { [PID]: { name: n, j: t, seen: t } } });
   enter(c);
 };
 $('#joinBtn').onclick = () => join($('#codeIn').value);
-$('#codeIn').addEventListener('keydown', e => e.key === 'Enter' && join($('#codeIn').value));
+$('#codeIn').addEventListener('keydown', e => e.key === 'Enter' && !e.isComposing && join($('#codeIn').value));
+$('#codeIn').addEventListener('blur', () => { const v = normCode($('#codeIn').value); if (v) $('#codeIn').value = v; });
 async function join(raw){
-  const c = String(raw || '').trim().toUpperCase();
-  if (!/^[A-Z]{4}$/.test(c)) { toast('방 코드 4자리를 확인해 주세요'); return; }
+  const c = normCode(raw);
+  if (!/^[A-Z]{4}$/.test(c)) { toast('방 코드 4자리(영어)를 확인해 주세요'); return; }
+  $('#codeIn').value = c;
   const n = myName(); if (!n) return;
-  if (!(await BE.exists(c))) { toast('그런 방이 없어요'); return; }
+  if (!netReady()) return;
+  let ok;
+  try { ok = await Promise.race([BE.exists(c), new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 8000))]); }
+  catch (e) { toast('서버 응답이 없어요. 인터넷 연결을 확인하고 다시 눌러 주세요'); return; }
+  if (!ok) { toast(`${c} 방을 찾을 수 없어요. 코드를 다시 확인해 주세요`); return; }
   enter(c, n);
 }
 function enter(c, joinName){
@@ -996,6 +1022,7 @@ function enter(c, joinName){
 function leave(){
   if (code && room?.phase === 'lobby' && room.players?.[PID] && !room.solo) BE.update(code, { ['players/' + PID]: null });
   unsub && unsub(); unsub = null; code = null; room = null; lastPhase = null; ses.set('pz_room', ''); closeCut(); closeModal();
+  if (SOLO) { SOLO = false; BE = NET || getLocal(); }
   history.replaceState(null, '', location.pathname + (QS.has('local') ? '?local' : ''));
   show('home');
 }
@@ -1007,7 +1034,7 @@ $('#copyBtn').onclick = async () => { try { await navigator.clipboard.writeText(
 const BOTN = ['봇 민지', '봇 준호', '봇 서연', '봇 태민', '봇 하늘'];
 $('#soloBtn').onclick = async () => {
   const n = myName(); if (!n) return;
-  SOLO = true; BE = initLocal();
+  SOLO = true; BE = getLocal();  // 혼자 연습은 이 기기 안에서만
   const c = genCode(), t = BE.now(), k = +$('#botN').value;
   const ps = { [PID]: { name: n, j: t, seen: t } };
   for (let i = 0; i < k; i++) ps['bot' + i] = { name: BOTN[i], j: t + i + 1, seen: 9e15, bot: 1 };
@@ -1583,12 +1610,17 @@ $('#howBtn').onclick = tutorial;
 (async () => {
   $('#nameIn').value = store.get('pz_name') || '';
   homeArt();
-  try { BE = ONLINE ? await initFirebase() : initLocal(); }
-  catch (e) { BE = initLocal(); }
-  $('#modeNote').textContent = ONLINE ? '' : '테스트 모드: 같은 브라우저의 여러 탭끼리만 함께 플레이됩니다.';
+  BE = getLocal();
+  if (ONLINE) {
+    try { NET = await initFirebase(); BE = NET; }
+    catch (e) { NETERR = true; $('#modeNote').textContent = '서버에 연결하지 못했어요. 새로고침해 주세요. (혼자 연습은 가능)'; }
+  }
+  if (!ONLINE) $('#modeNote').textContent = '테스트 모드: 같은 브라우저의 여러 탭끼리만 함께 플레이됩니다.';
   const r = (QS.get('r') || ses.get('pz_room') || '').toUpperCase();
   if (r) {
     $('#codeIn').value = r;
+    let loc = {}; try { loc = JSON.parse(localStorage.getItem('pz_db')) || {}; } catch {}
+    if (ONLINE && loc[r]?.solo) { SOLO = true; BE = getLocal(); }
     if (await BE.exists(r)) {
       const sub = BE.sub(r, x => { setTimeout(sub); if (x?.players?.[PID]) { SOLO = !!x.solo; enter(r); } else { $('#nameIn').focus(); toast('이름을 적고 입장을 누르세요'); } });
     }
