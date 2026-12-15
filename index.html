@@ -251,6 +251,14 @@ button.tcard:hover{border-color:var(--mut)}
 .votepick button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:12px;border:2px solid var(--ln);background:var(--pn2)}
 .votepick button.sel{border-color:var(--ac);background:#3a1030}
 .ingame .sound{display:none}
+.vbar{position:fixed;right:12px;bottom:12px;z-index:31;display:flex;gap:6px;align-items:center;background:#1d0d25f2;border:1px solid var(--ln);border-radius:14px;padding:6px;box-shadow:0 6px 20px #0008}
+.vbar button{min-height:38px;padding:6px 12px;font-size:14px}
+.vinfo{font-size:13px;color:var(--mut);padding:0 6px;white-space:nowrap}
+.vbar.live{border-color:var(--mint)}
+#vMute.off{background:var(--ac);color:#fff}
+.mic{font-size:12px;color:var(--mint);margin-left:4px}.mic.m{color:var(--mut);text-decoration:line-through}
+.mic.talk{text-shadow:0 0 8px var(--mint)}
+body.ingame{padding-bottom:64px}
 .sound{position:fixed;left:12px;bottom:12px;z-index:30;min-height:40px;padding:6px 12px;font-size:13px;background:#000a}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -345,6 +353,8 @@ button.tcard:hover{border-color:var(--mut)}
 <div id="cutHost"></div>
 <div id="bannerHost"></div>
 <button class="sound" id="sndBtn">소리 켬</button>
+<div class="vbar hide" id="vbar" role="group" aria-label="음성 채팅"><span id="vInfo" class="vinfo"></span><button id="vJoin" class="pri">음성 참여</button><button id="vMute" class="hide"></button><button id="vLeave" class="ghost hide">음성 끄기</button></div>
+<div id="vAudio" hidden></div>
 
 <script>
 /* 테마(사건 파일) 모음. 테마 하나 = 사건 하나. */
@@ -1084,6 +1094,7 @@ function enter(c, joinName){
   let first = true;
   unsub = BE.sub(c, r => {
     room = r;
+    try { voiceSync(); } catch (e) { console.warn('voice', e); }
     if (!r) { toast('방이 사라졌어요'); leave(); return; }
     if (first) {
       first = false;
@@ -1099,6 +1110,7 @@ function enter(c, joinName){
   });
 }
 function leave(){
+  voiceLeave(true);
   if (code && room?.phase === 'lobby' && room.players?.[PID] && !room.solo) BE.update(code, { ['players/' + PID]: null });
   unsub && unsub(); unsub = null; code = null; room = null; lastPhase = null; ses.set('pz_room', ''); closeCut(); closeModal();
   if (SOLO) { SOLO = false; BE = NET || getLocal(); }
@@ -1302,7 +1314,7 @@ function renderLobby(){
   $('#linkTxt').textContent = link();
   $('#copyBtn').parentElement.classList.toggle('hide', !!room.solo);
   const ps = players();
-  let h = ps.map(p => `<div><span>${esc(p.name)}${p.id === PID ? ' <span class="mut">(나)</span>' : ''}</span><span class="mut">${p.id === room.host ? '방장' : p.bot ? '봇' : ''}</span></div>`).join('');
+  let h = ps.map(p => `<div><span>${esc(p.name)}${p.id === PID ? ' <span class="mut">(나)</span>' : ''}${micTag(p)}</span><span class="mut">${p.id === room.host ? '방장' : p.bot ? '봇' : ''}</span></div>`).join('');
   for (let i = ps.length; i < MAX_P; i++) h += `<div class="seat"><span class="mut">빈 자리${i < 4 ? ' · 필수' : ''}</span></div>`;
   $('#plist').innerHTML = h;
   const host = amHost(), T = THEME;
@@ -1383,7 +1395,7 @@ function renderCast(){
     const ready = (ph === 'brief' || talk) && p.skip === ph;
     const where = p.at && p.at !== 'plaza' ? ' · ' + (p.at === 'body' ? '시신 곁' : locName(p.at)) : '';
     return `<div class="chip ${me ? 'me' : ''} ${spot && spot.to === p.id ? 'spot' : ''}">${avatar(p.id)}
-      <div><div class="nm">${esc(R.name || '?')}</div><div class="pl">${esc(p.name)}${me ? ' (나)' : ''}${where}</div>
+      <div><div class="nm">${esc(R.name || '?')}</div><div class="pl">${esc(p.name)}${me ? ' (나)' : ''}${micTag(p)}${where}</div>
       ${hc ? `<div class="hid">숨긴 단서 ${hc}</div>` : ''}${ready ? '<div class="ok">넘어가기 OK</div>' : ''}${ph === 'brief' && p.quiz != null ? `<div class="ok">암기 ${p.quiz}/3</div>` : ''}${ph === 'vote' && room.votes?.[p.id] ? '<div class="ok">투표함</div>' : ''}</div>
       ${talk && !me ? `<button data-int="${p.id}">심문</button>` : ''}</div>`;
   }).join('');
@@ -1767,6 +1779,128 @@ function tutorial(){
   draw();
 }
 $('#howBtn').onclick = tutorial;
+
+/* ---------- 음성 채팅 (WebRTC, Firebase로 연결 정보만 주고받음) ---------- */
+const vOK = () => (!!NET && BE === NET) || (QS.has('vtest') && !room?.solo);
+const ICE = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }];
+let vSid = null, vStream = null, vMuted = false;
+const peers = {};   // pid -> { pc, sid, audio, state }
+const micTag = p => p.vc ? `<span class="mic ${p.vm ? 'm' : ''} ${speaking[p.id] ? 'talk' : ''}" title="${p.vm ? '마이크 꺼짐' : '음성 참여 중'}">🎙</span>` : '';
+const speaking = {};
+const pairKey = (a, b) => a < b ? a + '-' + b : b + '-' + a;
+function vUI(){
+  const on = !!code && !room?.solo && vOK();
+  $('#vbar').classList.toggle('hide', !on);
+  if (!on) return;
+  const n = players().filter(p => p.vc).length;
+  const live = !!vSid;
+  $('#vbar').classList.toggle('live', live);
+  $('#vJoin').classList.toggle('hide', live);
+  $('#vMute').classList.toggle('hide', !live || !vStream);
+  $('#vLeave').classList.toggle('hide', !live);
+  $('#vMute').textContent = vMuted ? '마이크 꺼짐' : '마이크 켜짐';
+  $('#vMute').classList.toggle('off', vMuted);
+  const connected = Object.values(peers).filter(x => x.pc.connectionState === 'connected').length;
+  $('#vInfo').textContent = live ? `음성 ${n}명${n > 1 ? ` · 연결 ${connected}/${n - 1}` : ''}${vStream ? '' : ' · 듣기만'}` : n ? `음성 ${n}명 참여 중` : '';
+}
+$('#vJoin').onclick = async () => {
+  if (!code || vSid) return;
+  try { vStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
+  catch (e) { vStream = null; toast('마이크를 쓸 수 없어 듣기만 할게요. 브라우저의 마이크 권한을 확인해 주세요'); }
+  vMuted = false;
+  vSid = Math.random().toString(36).slice(2, 10);
+  if (vStream) watchLevel('me', vStream);
+  await BE.update(code, { ['players/' + PID + '/vc']: vSid, ['players/' + PID + '/vm']: vStream ? null : 1 });
+  vUI();
+};
+$('#vMute').onclick = () => {
+  if (!vStream) return;
+  vMuted = !vMuted; vStream.getAudioTracks().forEach(t => t.enabled = !vMuted);
+  BE.update(code, { ['players/' + PID + '/vm']: vMuted ? 1 : null }); vUI();
+};
+$('#vLeave').onclick = () => voiceLeave(false);
+function dropPeer(pid){
+  const x = peers[pid]; if (!x) return;
+  try { x.pc.close(); } catch {}
+  x.audio?.remove(); delete peers[pid]; delete speaking[pid];
+}
+function voiceLeave(silent){
+  for (const pid in peers) dropPeer(pid);
+  if (vStream) vStream.getTracks().forEach(t => t.stop());
+  const had = vSid; vStream = null; vSid = null; vMuted = false; delete speaking[PID];
+  if (had && code && vOK()) BE.update(code, { ['players/' + PID + '/vc']: null, ['players/' + PID + '/vm']: null });
+  if (!silent) vUI();
+}
+addEventListener('pagehide', () => { if (vSid && code && vOK()) BE.update(code, { ['players/' + PID + '/vc']: null }); });
+function waitIce(pc){
+  if (pc.iceGatheringState === 'complete') return Promise.resolve();
+  return new Promise(ok => { const t = setTimeout(ok, 2500); pc.addEventListener('icegatheringstatechange', () => { if (pc.iceGatheringState === 'complete') { clearTimeout(t); ok(); } }); });
+}
+function newPeer(pid, theirSid){
+  dropPeer(pid);
+  const pc = new RTCPeerConnection({ iceServers: ICE });
+  if (vStream) vStream.getTracks().forEach(t => pc.addTrack(t, vStream)); else pc.addTransceiver('audio', { direction: 'recvonly' });
+  const audio = document.createElement('audio'); audio.autoplay = true; audio.playsInline = true; $('#vAudio').appendChild(audio);
+  pc.ontrack = e => { audio.srcObject = e.streams[0] || new MediaStream([e.track]); audio.play().catch(() => {}); watchLevel(pid, audio.srcObject); };
+  pc.onconnectionstatechange = () => { if (['failed', 'closed'].includes(pc.connectionState) && peers[pid]?.pc === pc) { peers[pid].dead = Date.now(); } vUI(); };
+  return peers[pid] = { pc, sid: theirSid, audio, mySid: vSid, t0: Date.now() };
+}
+async function callPeer(pid, theirSid){
+  const x = newPeer(pid, theirSid); x.role = 'caller';
+  const offer = await x.pc.createOffer(); await x.pc.setLocalDescription(offer); await waitIce(x.pc);
+  if (peers[pid] !== x) return;
+  BE.update(code, { ['rtc/' + pairKey(PID, pid)]: { from: PID, fs: vSid, ts: theirSid, offer: x.pc.localDescription.sdp, t: BE.now() } });
+}
+async function answerPeer(pid, sig){
+  const x = newPeer(pid, sig.fs); x.role = 'callee'; x.offerT = sig.t;
+  await x.pc.setRemoteDescription({ type: 'offer', sdp: sig.offer });
+  const ans = await x.pc.createAnswer(); await x.pc.setLocalDescription(ans); await waitIce(x.pc);
+  if (peers[pid] !== x) return;
+  BE.update(code, { ['rtc/' + pairKey(PID, pid) + '/answer']: x.pc.localDescription.sdp, ['rtc/' + pairKey(PID, pid) + '/as']: vSid });
+}
+function voiceSync(){
+  vUI();
+  if (!room || !vSid || !vOK()) { if (!vSid) for (const pid in peers) dropPeer(pid); return; }
+  if (room.players?.[PID]?.vc !== vSid) { voiceLeave(false); return; }
+  const others = players().filter(p => p.id !== PID && !p.bot);
+  for (const pid in peers) if (!others.some(p => p.id === pid && p.vc === peers[pid].sid)) dropPeer(pid);
+  for (const p of others) {
+    if (!p.vc) continue;
+    const key = pairKey(PID, p.id), sig = room.rtc?.[key], x = peers[p.id];
+    const iCall = PID < p.id;
+    if (x?.dead && Date.now() - x.dead > 4000) { dropPeer(p.id); if (iCall) callPeer(p.id, p.vc); continue; }
+    if (iCall) {
+      if (!x) callPeer(p.id, p.vc);
+      else if (x.role === 'caller' && !x.answered && sig?.from === PID && sig.fs === vSid && sig.as === p.vc && sig.answer && x.pc.signalingState === 'have-local-offer') {
+        x.answered = true; x.pc.setRemoteDescription({ type: 'answer', sdp: sig.answer }).catch(e => console.warn(e));
+      } else if (x.role === 'caller' && !x.answered && Date.now() - x.t0 > 10000) callPeer(p.id, p.vc);   // 답이 안 오면 다시 걸기
+    } else if (sig?.from === p.id && sig.ts === vSid && sig.fs === p.vc && sig.offer && (!x || x.offerT !== sig.t)) {
+      answerPeer(p.id, sig);
+    }
+  }
+}
+/* 말하는 사람 표시 */
+let LVAC = null; const meters = {};
+function watchLevel(pid, stream){
+  try {
+    LVAC = LVAC || new (window.AudioContext || window.webkitAudioContext)();
+    const src = LVAC.createMediaStreamSource(stream), an = LVAC.createAnalyser(); an.fftSize = 512; src.connect(an);
+    meters[pid] = { an, buf: new Uint8Array(an.fftSize) };
+  } catch {}
+}
+setInterval(() => {
+  let changed = false;
+  for (const [pid, m] of Object.entries(meters)) {
+    if (pid !== 'me' && !peers[pid]) { delete meters[pid]; continue; }
+    m.an.getByteTimeDomainData(m.buf); let v = 0; for (const b of m.buf) v = Math.max(v, Math.abs(b - 128));
+    const id = pid === 'me' ? PID : pid, on = v > 12 && !(pid === 'me' && vMuted);
+    if (!!speaking[id] !== on) { speaking[id] = on; changed = true; }
+  }
+  if (changed && room) { if (room.phase === 'lobby') renderLobby(); else if (room.phase !== 'pick') renderCast(); }
+  if (vSid) vUI();
+}, 300);
+
+setInterval(() => { if (vSid) try { voiceSync(); } catch {} }, 3000);
 
 /* ---------- 시작 ---------- */
 (async () => {
